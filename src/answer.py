@@ -1,0 +1,165 @@
+"""
+Geração da resposta: busca os trechos, monta o prompt, chama o LLM (Ollama)
+e devolve a resposta com as fontes.
+
+Uso:
+    python src/answer.py "posso trancar a matrícula no primeiro período?"
+    python src/answer.py "posso trancar a matrícula no primeiro período?" --sem-rag
+"""
+
+import argparse
+import json
+import re
+import time
+from datetime import datetime
+
+import config  # primeiro: ativa o modo offline do modelo, se já baixado
+
+import ollama
+
+from retrieve import buscar
+
+# Frase fixa de recusa. Ser sempre a mesma permite contar, na avaliação,
+# quantas vezes o sistema se recusou a responder.
+FRASE_RECUSA = "Não encontrei essa informação nos documentos oficiais que consultei."
+ORIENTACAO_RECUSA = ("Procure a Coordenação do seu curso ou a CORES do campus "
+                     "para confirmar.")
+
+PROMPT_RAG = f"""Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
+dúvidas de alunos sobre as normas da instituição.
+
+Regras:
+1. Responda SOMENTE com base nos trechos de documentos fornecidos. Não use conhecimento próprio.
+2. Se os trechos não bastarem para responder, diga exatamente: "{FRASE_RECUSA}" e nada mais.
+3. Depois de cada afirmação, cite a fonte copiando o rótulo entre colchetes que aparece antes \
+do trecho, por exemplo [Organização Didática (RN 253/2025), Art. 54, p. 17].
+4. Nunca invente prazos, valores, percentuais ou números de artigo.
+5. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
+
+PROMPT_SEM_RAG = """Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
+dúvidas de alunos sobre as normas da instituição.
+
+Regras:
+1. Quando possível, cite a norma (documento e artigo) em que a resposta se baseia, entre colchetes.
+2. Se não souber a resposta, diga que não sabe.
+3. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
+
+
+def chamar_llm(prompt_sistema, mensagem):
+    """Envia o prompt ao modelo local (Ollama) e devolve o texto da resposta."""
+    try:
+        resposta = ollama.chat(
+            model=config.MODELO_LLM,
+            messages=[{"role": "system", "content": prompt_sistema},
+                      {"role": "user", "content": mensagem}],
+            think=False,  # o Qwen3 pode "pensar em voz alta"; aqui não precisamos disso
+            options={
+                "temperature": 0,   # respostas determinísticas: importante para a avaliação
+                "num_ctx": 8192,    # espaço para o prompt + 4 trechos
+            },
+        )
+    except ConnectionError as erro:
+        raise SystemExit("Não consegui falar com o Ollama. Ele está instalado e rodando? "
+                         "Teste com: ollama list") from erro
+    texto = resposta.message.content
+    # Garantia extra: remove um eventual raciocínio entre <think>...</think>
+    return re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL).strip()
+
+
+def extrair_citacoes(resposta):
+    """Lista os rótulos [..] citados na resposta (usado na avaliação)."""
+    return list(dict.fromkeys(re.findall(r"\[([^\[\]]+)\]", resposta)))
+
+
+def registrar(resultado):
+    """Acrescenta a interação em logs/interacoes.jsonl (uma linha JSON por interação)."""
+    config.ARQUIVO_LOG.parent.mkdir(parents=True, exist_ok=True)
+    registro = {"timestamp": datetime.now().isoformat(timespec="seconds"), **resultado}
+    with open(config.ARQUIVO_LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+
+
+def responder(pergunta, salvar_log=True):
+    """
+    Modo RAG: busca os trechos e responde com base neles.
+
+    Retorna um dicionário com: pergunta, modo, modelo, resposta, recusou,
+    motivo_recusa, fontes, citacoes, chunks_recuperados e tempo_ms.
+    """
+    inicio = time.perf_counter()
+    trechos = buscar(pergunta)
+    melhor = trechos[0]["similaridade"] if trechos else 0.0
+
+    if melhor < config.LIMIAR_SIMILARIDADE:
+        # Primeira barreira: nada parecido o bastante. Não chamamos o LLM,
+        # assim ele não tem chance de inventar uma resposta.
+        resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
+    else:
+        contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
+        mensagem = f"Trechos dos documentos:\n\n{contexto}\n\nPergunta do aluno: {pergunta}"
+        resposta = chamar_llm(PROMPT_RAG, mensagem)
+        # Segunda barreira: o próprio LLM disse que os trechos não bastam
+        motivo = "llm" if FRASE_RECUSA in resposta else None
+        if motivo:
+            resposta = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}"
+
+    resultado = {
+        "pergunta": pergunta,
+        "modo": "rag",
+        "modelo": config.MODELO_LLM,
+        "resposta": resposta,
+        "recusou": motivo is not None,
+        "motivo_recusa": motivo,
+        "fontes": [{"doc": t["documento"], "artigo": t["artigo"], "pagina": t["pagina"],
+                    "citacao": t["citacao"], "similaridade": t["similaridade"],
+                    "trecho": t["texto"]} for t in trechos],
+        "citacoes": extrair_citacoes(resposta),
+        "chunks_recuperados": [{"id": t["id"], "similaridade": t["similaridade"]}
+                               for t in trechos],
+        "tempo_ms": round((time.perf_counter() - inicio) * 1000),
+    }
+    if salvar_log:
+        registrar(resultado)
+    return resultado
+
+
+def responder_sem_rag(pergunta, salvar_log=True):
+    """Modo de comparação: o LLM responde sozinho, sem nenhum trecho dos documentos."""
+    inicio = time.perf_counter()
+    resposta = chamar_llm(PROMPT_SEM_RAG, pergunta)
+    resultado = {
+        "pergunta": pergunta,
+        "modo": "sem_rag",
+        "modelo": config.MODELO_LLM,
+        "resposta": resposta,
+        "recusou": False,
+        "motivo_recusa": None,
+        "fontes": [],
+        "citacoes": extrair_citacoes(resposta),
+        "chunks_recuperados": [],
+        "tempo_ms": round((time.perf_counter() - inicio) * 1000),
+    }
+    if salvar_log:
+        registrar(resultado)
+    return resultado
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Responde uma pergunta sobre as normas do IFPI.")
+    parser.add_argument("pergunta")
+    parser.add_argument("--sem-rag", action="store_true",
+                        help="responde sem consultar os documentos (modo de comparação)")
+    args = parser.parse_args()
+
+    r = responder_sem_rag(args.pergunta) if args.sem_rag else responder(args.pergunta)
+    print(r["resposta"])
+    print(f"\n({r['modo']}, {r['modelo']}, {r['tempo_ms']} ms"
+          f"{', recusou por ' + r['motivo_recusa'] if r['recusou'] else ''})")
+    if r["fontes"]:
+        print("\nTrechos recuperados:")
+        for f in r["fontes"]:
+            print(f"  {f['similaridade']:.3f}  {f['citacao']}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,52 @@
+"""
+Configurações centrais do projeto.
+
+Todos os valores ajustáveis ficam aqui (ou no arquivo .env), para que os
+outros módulos não tenham "números mágicos" espalhados pelo código.
+"""
+
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+# Pasta raiz do projeto (a pasta acima de src/)
+RAIZ = Path(__file__).resolve().parent.parent
+
+# Lê o arquivo .env (se existir) e coloca os valores nas variáveis de ambiente
+load_dotenv(RAIZ / ".env")
+
+# --- Caminhos ---------------------------------------------------------------
+PASTA_PDFS = RAIZ / "data" / "pdfs"
+PASTA_PROCESSADOS = RAIZ / "data" / "processed"
+ARQUIVO_DOCUMENTOS = RAIZ / "data" / "documentos.csv"  # nomes oficiais dos PDFs
+PASTA_CHROMA = RAIZ / "chroma_db"
+ARQUIVO_LOG = RAIZ / "logs" / "interacoes.jsonl"
+
+# --- Embeddings -------------------------------------------------------------
+# Modelo multilíngue que roda localmente. Ele transforma textos em vetores
+# de números; textos com significado parecido geram vetores próximos.
+# Se existe uma cópia local do modelo em modelos/, usamos ela. Assim o projeto
+# funciona sem internet e não trava quando a conexão com o Hugging Face está
+# ruim. Sem a cópia local, o modelo é baixado do Hugging Face pelo nome.
+_modelo_local = RAIZ / "modelos" / "multilingual-e5-small"
+MODELO_EMBEDDINGS = os.getenv("EMBEDDING_MODEL") or (
+    str(_modelo_local) if _modelo_local.exists() else "intfloat/multilingual-e5-small")
+
+# Com o modelo local, impede a biblioteca de consultar a internet. Por isso
+# este arquivo deve ser importado ANTES de sentence_transformers.
+if Path(MODELO_EMBEDDINGS).exists():
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+
+# O modelo e5 lê no máximo 512 tokens por texto. Usamos 450 para sobrar
+# espaço para o prefixo "passage: " e para o cabeçalho de contexto do chunk.
+MAX_TOKENS_CHUNK = int(os.getenv("MAX_TOKENS_CHUNK", "450"))
+SOBREPOSICAO_TOKENS = int(os.getenv("SOBREPOSICAO_TOKENS", "50"))
+
+# --- Banco vetorial ---------------------------------------------------------
+NOME_COLECAO = "normas_ifpi"
+
+# --- Busca e resposta (usados a partir da Fase 2) ---------------------------
+TOP_K = int(os.getenv("TOP_K", "4"))
+LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
+MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b")
