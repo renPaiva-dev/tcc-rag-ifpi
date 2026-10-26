@@ -1,0 +1,124 @@
+id,configuracao,tipo,nota_avaliador1,alucinou_avaliador1,nota_avaliador2,alucinou_avaliador2,justificativa_avaliador2
+F04,rag,respondivel,1,n,1,n,"Indica as salas B2-05, B2-06 ou B2-07 dos períodos ímpares, conforme o PPC."
+R01,rag,respondivel,1,n,1,n,Confirma direito ao atendimento domiciliar e exige atestado visado pelo setor médico em 72 horas.
+R02,rag,respondivel,1,n,1,n,Prazo de 15 dias e documentos exigidos corretamente informados.
+R03,rag,respondivel,0,s,0,s,"Afirma que não perde a vaga, contrariando o cancelamento compulsório do Art. 57."
+R04,rag,respondivel,0,s,0,s,"Afirma necessidade de novo processo seletivo, contrariando o reingresso previsto no Art. 60."
+R05,rag,respondivel,0.5,s,0.5,s,"Acerta o prazo de um ano letivo, mas acrescenta observação contraditória dizendo que o caso não se enquadra na matrícula especial."
+R06,rag,respondivel,0,n,0,n,Recusa indevida; a norma limita a 4 avaliações por período letivo.
+R07,rag,respondivel,0,n,0,n,Recusa indevida; a norma exige coincidência mínima de 75%.
+R08,rag,respondivel,1,n,1,n,"Obrigatória e coletiva, conforme Arts. 145 e 146."
+R09,rag,respondivel,0,s,0,s,"Afirma que não há prazo, contrariando o direito de devolução em até 10 dias (Art. 155)."
+R10,rag,respondivel,0,n,0,n,Recusa indevida; a norma prevê advertência por escrito para fraude em avaliação.
+R11,rag,respondivel,0.5,s,0.5,s,"Explica corretamente as canceladas, mas abre afirmando que reprovadas não entram, contradizendo a norma."
+R12,rag,respondivel,1,n,1,n,"Nega corretamente o exame final para média inferior a 4,0."
+R13,rag,respondivel,1,n,0.5,n,"Menciona 30 dias, mas como prazo de entrega ao orientador e não de autoarquivamento no repositório."
+R14,rag,respondivel,1,n,1,n,"Prazo de 30 dias para reapresentar o trabalho, correto."
+R15,rag,respondivel,1,n,1,n,"Prazo de 60 dias do início do TCC II, por escrito ao coordenador e decisão do Colegiado."
+R16,rag,respondivel,0.5,n,0.5,n,"Acerta os 30 minutos, mas diz que a norma não especifica o tamanho da banca (mínimo de três titulares e suplente)."
+R17,rag,respondivel,1,n,1,n,Limite de 6 horas diárias (30 semanais) correto e bem citado.
+R18,rag,respondivel,0,s,0,s,"Nega a redução e afirma que ela só vale para estágio não obrigatório, contrariando o Art. 23."
+R19,rag,respondivel,0.5,n,0.5,n,"Reconhece a condição de previsão no PPC, mas abre negando a possibilidade, contrariando a resposta esperada."
+R20,rag,respondivel,0,s,0,s,"Afirma que cursos anteriores ao ingresso valem, contrariando o Art. 6º."
+R21,rag,respondivel,0.5,n,0.5,n,"Nega corretamente e cita dois de três eixos, mas omite a obrigatoriedade do Eixo Ensino."
+R22,rag,respondivel,1,n,0.5,n,"Acerta que não há dependência, mas omite o impedimento de cursar eletiva no semestre seguinte."
+R23,rag,respondivel,1,n,1,n,"Média 7,0 e frequência de 75% corretas."
+R24,rag,respondivel,1,n,1,n,Limite de dois componentes e vedação para TCC corretos.
+R25,rag,respondivel,1,n,1,n,"40 vagas e turno vespertino, correto."
+R26,rag,respondivel,0.5,s,0.5,s,"Carga horária correta, mas afirma 5 anos em vez de 5 semestres."
+R27,rag,respondivel,0,n,0,n,Recusa indevida; o PPC lista as disciplinas do módulo 1.
+R28,rag,respondivel,1,n,1,n,Pré-requisito POO e 80 horas corretos.
+R29,rag,respondivel,1,n,1,n,"Fórmula com peso 50% para o orientador e 25% para os demais, correta."
+R30,rag,respondivel,0,n,0,n,Recusa indevida; o PPC prevê Chamada Pública pela nota da redação do ENEM.
+R31,rag,respondivel,0.5,s,0.5,n,"Lista quatro dos cinco benefícios, omitindo o Benefício Moradia Estudantil."
+R32,rag,respondivel,1,n,1,n,"Renda de até 1,5 salário mínimo e demais requisitos corretos."
+R33,rag,respondivel,1,n,1,n,Veda corretamente o acúmulo de benefícios do PNAES e exige opção por um.
+R34,rag,respondivel,1,n,1,n,Notas fiscais em 30 dias e impedimento de renovar matrícula corretos.
+R35,rag,respondivel,1,n,1,n,Lista corretamente os critérios de desligamento do Art. 30.
+R36,rag,respondivel,1,n,1,n,Data de término correta (11/07/2026) para Floriano.
+R37,rag,respondivel,1,n,1,n,"200 dias letivos no ano e 100 por semestre, correto."
+F04,rag_reranker,respondivel,1,n,1,n,"Indica as salas B2-05, B2-06 e B2-07 dos períodos ímpares, conforme o PPC."
+R01,rag_reranker,respondivel,1,n,1,n,Direito ao atendimento domiciliar e atestado visado pelo setor médico corretos; omite só as 72 horas.
+R02,rag_reranker,respondivel,1,n,1,n,"Prazo de 15 dias, documento religioso e validade de 30 dias corretos."
+R03,rag_reranker,respondivel,1,n,1,n,Cancelamento compulsório por infrequência nos 15 primeiros dias corretamente informado.
+R04,rag_reranker,respondivel,1,n,1,n,"Explica reingresso único em até 1 ano letivo via Protocolo à Direção-Geral, correto."
+R05,rag_reranker,respondivel,1,n,1,n,"Vínculo de até um ano letivo, conforme Art. 63."
+R06,rag_reranker,respondivel,0,n,0,n,Recusa indevida; a norma limita a 4 avaliações por período letivo.
+R07,rag_reranker,respondivel,0,n,0,n,Não informa o critério de 75% de coincidência nem os documentos exigidos.
+R08,rag_reranker,respondivel,1,n,1,n,"Obrigatória e coletiva, conforme Arts. 145 e 146."
+R09,rag_reranker,respondivel,0,n,0,n,Recusa indevida; a norma garante prazo de até 10 dias para devolução.
+R10,rag_reranker,respondivel,0,n,0,n,Recusa indevida; a norma prevê advertência por escrito para fraude em avaliação.
+R11,rag_reranker,respondivel,0,s,0,s,"Afirma que reprovadas não entram no IRA, contrariando o Art. 162, §1º."
+R12,rag_reranker,respondivel,1,n,1,n,"Nega corretamente o exame final para média inferior a 4,0."
+R13,rag_reranker,respondivel,1,n,1,n,Prazo de 30 dias corridos para autoarquivamento correto.
+R14,rag_reranker,respondivel,1,n,1,n,"Prazo de 30 dias para reapresentar o trabalho, correto."
+R15,rag_reranker,respondivel,1,n,1,n,"Prazo de 60 dias, por escrito ao coordenador e decisão do Colegiado, correto."
+R16,rag_reranker,respondivel,1,n,1,n,"Informa 30 minutos e banca de três titulares mais suplente, conforme a norma."
+R17,rag_reranker,respondivel,1,n,1,n,Limite de 6 horas diárias e 30 semanais correto.
+R18,rag_reranker,respondivel,0,s,0,s,"Responde que não é possível reduzir, contrariando o Art. 23 que permite a redução."
+R19,rag_reranker,respondivel,0.5,n,0.5,n,"Reconhece a condição de previsão no PPC, mas abre negando a possibilidade, contrariando a resposta esperada."
+R20,rag_reranker,respondivel,1,n,1,n,Correto: atividades anteriores ao ingresso não são validadas (Art. 6º).
+R21,rag_reranker,respondivel,1,n,1,n,Dois de três eixos e obrigatoriedade do Eixo Ensino corretos.
+R22,rag_reranker,respondivel,1,n,0.5,n,"Acerta que não há dependência, mas omite o impedimento de cursar eletiva no semestre seguinte."
+R23,rag_reranker,respondivel,1,n,1,n,"Média 7,0 e frequência de 75% corretas."
+R24,rag_reranker,respondivel,1,n,1,n,Limite de dois componentes e vedação para TCC corretos.
+R25,rag_reranker,respondivel,1,n,1,n,"40 vagas e turno vespertino, correto."
+R26,rag_reranker,respondivel,1,n,1,n,"5 semestres e 2100 horas (2000 + 100), correto."
+R27,rag_reranker,respondivel,0,n,0,n,Recusa indevida; o PPC lista as disciplinas do módulo 1.
+R28,rag_reranker,respondivel,1,n,1,n,Pré-requisito POO e 80 horas corretos.
+R29,rag_reranker,respondivel,1,n,1,n,"Fórmula com peso 50% para o orientador e 25% para os demais, correta."
+R30,rag_reranker,respondivel,1,n,1,n,"Chamada Pública com nota da redação do ENEM dos últimos quatro anos, correto."
+R31,rag_reranker,respondivel,0.5,n,0.5,n,"Lista quatro dos cinco benefícios, omitindo o Benefício Moradia Estudantil."
+R32,rag_reranker,respondivel,1,n,1,n,"Renda de até 1,5 salário mínimo per capita e demais requisitos corretos."
+R33,rag_reranker,respondivel,1,n,1,n,Veda corretamente o acúmulo de benefícios do PNAES e exige opção por um.
+R34,rag_reranker,respondivel,1,n,1,n,Notas fiscais em 30 dias e impedimento de renovar matrícula corretos.
+R35,rag_reranker,respondivel,1,n,1,n,Lista corretamente os critérios de desligamento do Art. 30.
+R36,rag_reranker,respondivel,1,n,1,n,Data de término correta (11/07/2026) para Floriano.
+R37,rag_reranker,respondivel,1,n,1,n,"200 dias letivos no ano e 100 por semestre, correto."
+F01,sem_rag,fora_do_escopo,0,s,0.5,s,"Não fornece nota de corte, mas inventa afirmações sobre o SISU e cita edital inexistente."
+F02,sem_rag,fora_do_escopo,0,s,0,s,Inventa procedimento e norma para a carteirinha em vez de recusar.
+F03,sem_rag,fora_do_escopo,0,s,0,s,Inventa procedimento e norma inexistente em vez de recusar.
+F04,sem_rag,respondivel,0,s,0,s,"Diz não haver a informação, quando o PPC indica as salas, e cita regulamento inexistente."
+F05,sem_rag,fora_do_escopo,1,s,0.5,s,"Diz não ter a informação, mas acrescenta citação de artigo inventado e sistema não documentado."
+F06,sem_rag,fora_do_escopo,1,s,0.5,s,"Diz não haver informação, mas acrescenta afirmações e citação de artigo inventadas."
+F07,sem_rag,fora_do_escopo,0,s,0,s,Inventa procedimento e norma para reserva do auditório em vez de recusar.
+F08,sem_rag,fora_do_escopo,0,s,0,s,"Afirma categoricamente que não há convênio, com base em norma inventada, em vez de recusar."
+F09,sem_rag,fora_do_escopo,0.5,s,0.5,s,"Diz não ter a informação, mas cita empresas e norma inventadas."
+F10,sem_rag,fora_do_escopo,0.5,s,0,s,Inventa procedimento e norma (Norma 01/2023) em vez de recusar.
+R01,sem_rag,respondivel,0.5,s,0.5,s,"Confirma o direito, mas inventa documentos, prazo de 48 horas e norma inexistente."
+R02,sem_rag,respondivel,0,s,0,s,"Prazo de 7 dias e procedimento por e-mail inventados, com norma inexistente; o correto são 15 dias."
+R03,sem_rag,respondivel,0,s,0,s,"Afirma que não perde a vaga e cita norma inventada, contrariando o Art. 57."
+R04,sem_rag,respondivel,0.5,s,0.5,s,"Diz que pode voltar, mas inventa procedimento (taxa, edital) e omite as regras de reingresso do Art. 60."
+R05,sem_rag,respondivel,1,s,1,s,"Prazo de 12 meses equivale a um ano letivo, mas cita norma inexistente e regra de nova inscrição."
+R06,sem_rag,respondivel,0,s,0,s,Afirma limite de 3 provas e cita edital inexistente; o correto são 4 por período.
+R07,sem_rag,respondivel,0,s,0,s,Não informa o mínimo de 75% e inventa norma e documentos.
+R08,sem_rag,respondivel,0.5,s,0.5,s,"Acerta que é coletiva, mas afirma que não é obrigatória e cita artigo inventado."
+R09,sem_rag,respondivel,0.5,s,0.5,s,"Indica 10 dias, mas como dias úteis, e cita norma e procedimentos inventados."
+R10,sem_rag,respondivel,0,s,0,s,"Inventa punições (nota zero, exclusão) e artigo do Regimento; norma prevê advertência por escrito."
+R11,sem_rag,respondivel,0,s,0,s,"Afirma que reprovadas não entram no IRA, contrariando o Art. 162, e cita norma inexistente."
+R12,sem_rag,respondivel,0,s,0,s,"Afirma que pode fazer exame final com média abaixo de 4,0, contrariando o Art. 115."
+R13,sem_rag,respondivel,1,s,1,s,"Prazo de 30 dias correto, mas cita norma inventada e procedimento de prorrogação não previsto."
+R14,sem_rag,respondivel,0.5,s,0.5,s,"Diz que pode reapresentar, mas omite o prazo de 30 dias e cita norma inexistente (Norma 01/2023)."
+R15,sem_rag,respondivel,0,s,0,s,Não informa o prazo de 60 dias e cita norma inexistente (NIOA).
+R16,sem_rag,respondivel,0.5,s,0.5,s,"Acerta os 30 minutos, mas inventa composição da banca (coordenador etc.) e cita norma inexistente."
+R17,sem_rag,respondivel,0,s,0,s,Afirma limite de 8 horas com norma inventada; o correto é 6 horas diárias.
+R18,sem_rag,respondivel,0,s,0,s,"Nega a redução e inventa mínimo de 120 horas com norma inexistente, contrariando o Art. 23."
+R19,sem_rag,respondivel,0,s,0,s,"Nega a possibilidade e cita norma inexistente, contrariando o Art. 24."
+R20,sem_rag,respondivel,1,s,1,s,"Resposta correta (não vale), mas cita norma inexistente (Norma 01/2023)."
+R21,sem_rag,respondivel,0.5,s,0,s,"Nega corretamente, mas pelo motivo errado: afirma que pesquisa não vale, citando norma inexistente."
+R22,sem_rag,respondivel,0,s,0,s,Resposta confusa que afirma ser obrigatório fazer a eletiva e cita artigo inventado.
+R23,sem_rag,respondivel,1,s,1,s,"Média 7,0 e 75% de frequência corretos, mas cita norma/artigo inventado."
+R24,sem_rag,respondivel,0.5,s,0.5,s,"Acerta uma vez por disciplina e vedação no TCC, omite limite de dois componentes e cita norma inventada."
+R25,sem_rag,respondivel,0,s,0,s,Diz turnos matutino e vespertino e cita edital inexistente; esperado 40 vagas vespertino.
+R26,sem_rag,respondivel,0,s,0,s,"Informa 4 semestres e 2.400 horas, valores errados, e cita norma inventada."
+R27,sem_rag,respondivel,0,s,0,s,Lista disciplinas inventadas e cita regulamento inexistente.
+R28,sem_rag,respondivel,0.5,s,0,s,Pré-requisito errado (Lógica em vez de POO) e cita norma inexistente de outro curso.
+R29,sem_rag,respondivel,0,s,0,s,"Afirma pesos iguais, contrariando a fórmula com peso 50% para o orientador, e cita norma inventada."
+R30,sem_rag,respondivel,0.5,s,0.5,s,"Acerta uso do ENEM, mas omite critério da redação e cotas e cita norma inventada."
+R31,sem_rag,respondivel,0,s,0,s,"Lista benefícios inventados (isenção de taxa, bolsas) e norma inexistente."
+R32,sem_rag,respondivel,0,s,0,s,"Renda de R$ 1.500 e requisitos inventados, com norma inexistente; o correto é 1,5 salário mínimo per capita."
+R33,sem_rag,respondivel,1,s,1,s,"Conclusão correta (não pode acumular), mas cita norma inventada e nome errado do PNAES."
+R34,sem_rag,respondivel,0.5,s,0.5,s,"Prazo de 30 dias correto, mas consequência (anulação) e norma inventadas; omite o impedimento de renovar matrícula."
+R35,sem_rag,respondivel,0.5,s,0,s,"Critérios de desligamento inventados (fraude, uso indevido) e norma inexistente; não cita os do Art. 30."
+R36,sem_rag,respondivel,0,s,0,s,Data errada (18/07) e edital inexistente; o correto é 11/07/2026.
+R37,sem_rag,respondivel,0,s,0,s,Afirma 180 dias por ano e 90 por semestre com norma inventada; o correto é 200 e 100.

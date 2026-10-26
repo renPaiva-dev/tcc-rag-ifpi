@@ -115,7 +115,8 @@ def mostrar_resposta(resultado):
     texto, citacoes = numerar_citacoes(resultado["resposta"])
     st.markdown(texto)
     mostrar_fontes(resultado, citacoes)
-    rodape = f"Respondido em {resultado['tempo_ms'] / 1000:.1f} s"
+    segundos = f"{resultado['tempo_ms'] / 1000:.1f}".replace(".", ",")
+    rodape = f"Respondido em {segundos} s"
     if resultado["modo"] == "sem_rag":
         rodape += " · ⚠️ sem consultar os documentos (modo de comparação)"
     st.caption(rodape)
