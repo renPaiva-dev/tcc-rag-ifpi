@@ -101,7 +101,7 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
     """
     inicio = time.perf_counter()
     trechos = buscar(pergunta, curso=curso)
-    melhor = trechos[0]["similaridade"] if trechos else 0.0
+    melhor = max((t["similaridade"] for t in trechos), default=0.0)
 
     if melhor < config.LIMIAR_SIMILARIDADE:
         # Primeira barreira: nada parecido o bastante. Não chamamos o LLM,

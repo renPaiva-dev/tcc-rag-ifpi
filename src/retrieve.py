@@ -12,13 +12,24 @@ from functools import lru_cache
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+import torch
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 
 @lru_cache(maxsize=1)
 def carregar_modelo():
     """Carrega o modelo de embeddings uma única vez (é lento para carregar)."""
     return SentenceTransformer(config.MODELO_EMBEDDINGS)
+
+
+@lru_cache(maxsize=1)
+def carregar_reranker():
+    """Carrega o reranker (cross-encoder), se configurado. Na GPU, em meia precisão."""
+    if not config.MODELO_RERANKER:
+        return None
+    gpu = torch.cuda.is_available()
+    return CrossEncoder(config.MODELO_RERANKER, max_length=512,
+                        model_kwargs={"torch_dtype": torch.float16 if gpu else torch.float32})
 
 
 @lru_cache(maxsize=1)
@@ -68,11 +79,30 @@ def buscar(pergunta, k=None, curso=None):
     modelo = carregar_modelo()
     # O e5 espera o prefixo "query: " nas perguntas (e "passage: " nos textos)
     vetor = modelo.encode("query: " + pergunta, normalize_embeddings=True)
+    reranker = carregar_reranker()
 
-    trechos = _consultar(vetor, k, {"curso": ""})
+    def melhores(n, n_candidatos, filtro):
+        if not reranker:
+            return _consultar(vetor, n, filtro)
+        return reordenar(reranker, pergunta, _consultar(vetor, n_candidatos, filtro))[:n]
+
+    trechos = melhores(k, config.CANDIDATOS, {"curso": ""})
     if curso:
-        trechos += _consultar(vetor, config.TOP_K_PPC, {"curso": curso})
-    return sorted(trechos, key=lambda t: t["similaridade"], reverse=True)
+        trechos += melhores(config.TOP_K_PPC, config.CANDIDATOS_PPC, {"curso": curso})
+    chave = "relevancia" if reranker else "similaridade"
+    return sorted(trechos, key=lambda t: t[chave], reverse=True)
+
+
+def reordenar(reranker, pergunta, trechos):
+    """
+    O cross-encoder lê a pergunta e cada trecho juntos e dá uma nota de
+    relevância. É mais preciso que comparar embeddings, mas lento demais para
+    o banco inteiro; por isso só reordena os candidatos que a busca trouxe.
+    """
+    notas = reranker.predict([(pergunta, t["texto"]) for t in trechos])
+    for t, nota in zip(trechos, notas):
+        t["relevancia"] = round(float(nota), 4)
+    return sorted(trechos, key=lambda t: t["relevancia"], reverse=True)
 
 
 def _consultar(vetor, n, filtro):

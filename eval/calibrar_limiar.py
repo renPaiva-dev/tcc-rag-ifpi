@@ -59,7 +59,7 @@ CURSO = "Tecnologia em Análise e Desenvolvimento de Sistemas (Teresina Central)
 
 
 def melhor_similaridade(pergunta):
-    return buscar(pergunta, k=1, curso=CURSO)[0]["similaridade"]
+    return max(t["similaridade"] for t in buscar(pergunta, curso=CURSO))
 
 
 def main():

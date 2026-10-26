@@ -66,6 +66,18 @@ SECOES_FORA_DO_ESCOPO = {
 # --- Busca e resposta (usados a partir da Fase 2) ---------------------------
 TOP_K = int(os.getenv("TOP_K", "4"))          # trechos das normas gerais
 TOP_K_PPC = int(os.getenv("TOP_K_PPC", "2"))  # vagas extras para o PPC do curso do aluno
+
+# Reranker: a busca por embeddings traz CANDIDATOS trechos (CANDIDATOS_PPC do
+# PPC) e um modelo cross-encoder, que lê pergunta e trecho juntos, escolhe os
+# TOP_K (e TOP_K_PPC) melhores. RERANKER= (vazio) desliga: só embeddings.
+# Escolhido no conjunto de desenvolvimento (eval/dev_busca.py): recall 13/20
+# sem reranker, 16/20 com mmarco-mMiniLMv2 e 17/20 com bge-reranker-v2-m3.
+# Usa a cópia em modelos/<nome> se existir; senão baixa do Hugging Face.
+_reranker = os.getenv("RERANKER", "BAAI/bge-reranker-v2-m3")
+_reranker_local = RAIZ / "modelos" / Path(_reranker).name
+MODELO_RERANKER = str(_reranker_local) if _reranker and _reranker_local.exists() else _reranker
+CANDIDATOS = int(os.getenv("CANDIDATOS", "20"))
+CANDIDATOS_PPC = int(os.getenv("CANDIDATOS_PPC", "10"))
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
