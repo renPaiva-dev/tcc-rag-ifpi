@@ -45,23 +45,34 @@ Regras:
 3. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
 
 
-def chamar_llm(prompt_sistema, mensagem):
-    """Envia o prompt ao modelo local (Ollama) e devolve o texto da resposta."""
+def chamar_llm(prompt_sistema, mensagem, ao_receber=None):
+    """
+    Envia o prompt ao modelo local (Ollama) e devolve o texto da resposta.
+
+    Se `ao_receber` for passado, a resposta chega aos poucos (streaming) e a
+    função é chamada com o texto parcial a cada pedaço, para a interface ir
+    mostrando. O texto final é o mesmo nos dois casos (temperatura 0).
+    """
     try:
-        resposta = ollama.chat(
+        partes = ollama.chat(
             model=config.MODELO_LLM,
             messages=[{"role": "system", "content": prompt_sistema},
                       {"role": "user", "content": mensagem}],
             think=False,  # o Qwen3 pode "pensar em voz alta"; aqui não precisamos disso
             options={
                 "temperature": 0,   # respostas determinísticas: importante para a avaliação
-                "num_ctx": 8192,    # espaço para o prompt + 4 trechos
+                "num_ctx": 8192,    # espaço para o prompt + até 6 trechos
             },
+            stream=True,
         )
+        texto = ""
+        for parte in partes:
+            texto += parte.message.content
+            if ao_receber:
+                ao_receber(texto)
     except ConnectionError as erro:
         raise SystemExit("Não consegui falar com o Ollama. Ele está instalado e rodando? "
                          "Teste com: ollama list") from erro
-    texto = resposta.message.content
     # Garantia extra: remove um eventual raciocínio até o </think> (o <think> de
     # abertura às vezes vem do próprio template do modelo e não aparece no texto)
     return re.sub(r"^.*?</think>", "", texto, flags=re.DOTALL).strip()
@@ -80,15 +91,16 @@ def registrar(resultado):
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
-def responder(pergunta, salvar_log=True):
+def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
     """
-    Modo RAG: busca os trechos e responde com base neles.
+    Modo RAG: busca os trechos e responde com base neles. `ao_receber`: ver chamar_llm.
+    `curso` ('Curso (Campus)'): inclui o PPC desse curso na busca (ver buscar).
 
-    Retorna um dicionário com: pergunta, modo, modelo, resposta, recusou,
+    Retorna um dicionário com: pergunta, curso, modo, modelo, resposta, recusou,
     motivo_recusa, fontes, citacoes, chunks_recuperados e tempo_ms.
     """
     inicio = time.perf_counter()
-    trechos = buscar(pergunta)
+    trechos = buscar(pergunta, curso=curso)
     melhor = trechos[0]["similaridade"] if trechos else 0.0
 
     if melhor < config.LIMIAR_SIMILARIDADE:
@@ -97,8 +109,10 @@ def responder(pergunta, salvar_log=True):
         resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
     else:
         contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
-        mensagem = f"Trechos dos documentos:\n\n{contexto}\n\nPergunta do aluno: {pergunta}"
-        resposta = chamar_llm(PROMPT_RAG, mensagem)
+        mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n"
+                    f"Curso do aluno: {curso or 'não informado'}\n"
+                    f"Pergunta do aluno: {pergunta}")
+        resposta = chamar_llm(PROMPT_RAG, mensagem, ao_receber)
         # Segunda barreira: o próprio LLM disse que os trechos não bastam
         motivo = "llm" if FRASE_RECUSA in resposta else None
         if motivo:
@@ -106,6 +120,7 @@ def responder(pergunta, salvar_log=True):
 
     resultado = {
         "pergunta": pergunta,
+        "curso": curso,
         "modo": "rag",
         "modelo": config.MODELO_LLM,
         "resposta": resposta,
@@ -124,10 +139,10 @@ def responder(pergunta, salvar_log=True):
     return resultado
 
 
-def responder_sem_rag(pergunta, salvar_log=True):
+def responder_sem_rag(pergunta, salvar_log=True, ao_receber=None):
     """Modo de comparação: o LLM responde sozinho, sem nenhum trecho dos documentos."""
     inicio = time.perf_counter()
-    resposta = chamar_llm(PROMPT_SEM_RAG, pergunta)
+    resposta = chamar_llm(PROMPT_SEM_RAG, pergunta, ao_receber)
     resultado = {
         "pergunta": pergunta,
         "modo": "sem_rag",
@@ -150,9 +165,14 @@ def main():
     parser.add_argument("pergunta")
     parser.add_argument("--sem-rag", action="store_true",
                         help="responde sem consultar os documentos (modo de comparação)")
+    parser.add_argument("--curso", help="curso do aluno, ex.: 'Tecnologia em Análise e "
+                                        "Desenvolvimento de Sistemas (Teresina Central)'")
     args = parser.parse_args()
 
-    r = responder_sem_rag(args.pergunta) if args.sem_rag else responder(args.pergunta)
+    if args.sem_rag:
+        r = responder_sem_rag(args.pergunta)
+    else:
+        r = responder(args.pergunta, curso=args.curso)
     print(r["resposta"])
     print(f"\n({r['modo']}, {r['modelo']}, {r['tempo_ms']} ms"
           f"{', recusou por ' + r['motivo_recusa'] if r['recusou'] else ''})")

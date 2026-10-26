@@ -45,22 +45,41 @@ def rotulo_citacao(trecho):
     return "[" + ", ".join(partes) + "]"
 
 
-def buscar(pergunta, k=None):
+def cursos_disponiveis():
+    """Lista dos cursos que têm PPC no banco, no formato 'Curso (Campus)'."""
+    metadados = carregar_colecao().get(where={"curso": {"$ne": ""}}, include=["metadatas"])
+    return sorted({m["curso"] for m in metadados["metadatas"]})
+
+
+def buscar(pergunta, k=None, curso=None):
     """
-    Retorna os k trechos mais parecidos com a pergunta, do mais para o
-    menos parecido. Cada trecho é um dicionário com os metadados, o texto
-    e a "similaridade" (de 0 a 1; quanto maior, mais parecido).
+    Retorna os trechos mais parecidos com a pergunta, do mais para o menos
+    parecido. Cada trecho é um dicionário com os metadados, o texto e a
+    "similaridade" (de 0 a 1; quanto maior, mais parecido).
+
+    Sempre traz os k melhores trechos das normas gerais (valem para todos os
+    cursos). Com `curso` ('Curso (Campus)'), traz também os TOP_K_PPC melhores
+    do PPC desse curso, em vagas reservadas: as normas gerais muitas vezes só
+    remetem ao PPC ("conforme o PPC do curso"), e sem as vagas o trecho do PPC
+    com o número certo perde para o da norma geral. Sem curso, nenhum PPC
+    entra; o PPC de um curso nunca responde pela regra de outro.
     """
     k = k or config.TOP_K
     modelo = carregar_modelo()
     # O e5 espera o prefixo "query: " nas perguntas (e "passage: " nos textos)
     vetor = modelo.encode("query: " + pergunta, normalize_embeddings=True)
 
+    trechos = _consultar(vetor, k, {"curso": ""})
+    if curso:
+        trechos += _consultar(vetor, config.TOP_K_PPC, {"curso": curso})
+    return sorted(trechos, key=lambda t: t["similaridade"], reverse=True)
+
+
+def _consultar(vetor, n, filtro):
     resultado = carregar_colecao().query(
-        query_embeddings=[vetor.tolist()], n_results=k,
+        query_embeddings=[vetor.tolist()], n_results=n, where=filtro,
         include=["documents", "metadatas", "distances"],
     )
-
     trechos = []
     for id_, texto, meta, distancia in zip(resultado["ids"][0], resultado["documents"][0],
                                            resultado["metadatas"][0], resultado["distances"][0]):
@@ -75,9 +94,11 @@ def main():
     parser = argparse.ArgumentParser(description="Busca trechos parecidos com a pergunta.")
     parser.add_argument("pergunta")
     parser.add_argument("-k", type=int, default=config.TOP_K, help="quantos trechos trazer")
+    parser.add_argument("--curso", help="inclui o PPC deste curso, ex.: 'Tecnologia em "
+                                        "Análise e Desenvolvimento de Sistemas (Teresina Central)'")
     args = parser.parse_args()
 
-    for i, t in enumerate(buscar(args.pergunta, args.k), start=1):
+    for i, t in enumerate(buscar(args.pergunta, args.k, args.curso), start=1):
         print("=" * 80)
         print(f"{i}. similaridade {t['similaridade']:.3f}  {t['citacao']}")
         print("-" * 80)

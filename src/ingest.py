@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import re
+from collections import Counter
 
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
@@ -51,6 +52,11 @@ def carregar_catalogo():
     """Lê data/documentos.csv, que diz o nome oficial de cada PDF."""
     with open(config.ARQUIVO_DOCUMENTOS, encoding="utf-8") as f:
         return {linha["arquivo"]: linha for linha in csv.DictReader(f)}
+
+
+def rotulo_curso(info):
+    """'Curso (Campus)' para os PPCs; vazio para as normas que valem para todos os cursos."""
+    return f"{info['curso']} ({info['campus']})" if info.get("curso") else ""
 
 
 def linhas_da_tabela(pagina, tabela, memoria, continuacao):
@@ -262,13 +268,17 @@ INICIOS_VALIDOS = {"bl", "br", "cl", "cr", "ch", "dr", "fl", "fr", "gl", "gr", "
 
 
 def montar_vocabulario(lista_de_linhas):
-    """Conjunto das palavras (em minúsculas) que aparecem SEM defeito nos textos."""
-    vocabulario = set()
+    """
+    Palavras (em minúsculas) que aparecem SEM defeito nos textos, com quantas
+    vezes aparecem. A contagem desempata as correções: "científica" é muito
+    mais frequente que o erro de digitação "cientifica" de algum PPC.
+    """
+    vocabulario = Counter()
     for linhas in lista_de_linhas:
         for linha in linhas:
             for palavra in RE_PALAVRA.findall(linha["texto"]):
                 if not RE_LETRA_SUSPEITA.search(palavra):
-                    vocabulario.add(palavra.lower())
+                    vocabulario[palavra.lower()] += 1
     return vocabulario
 
 
@@ -299,11 +309,18 @@ def corrigir_ligaduras(linhas, vocabulario):
 
     correcoes = {}
     for letra, palavras in quebradas.items():
+        def corrigir(candidato, p):
+            return RE_LETRA_SUSPEITA.sub(lambda m: candidato if m.group(1) == letra
+                                         else m.group(1), p).lower()
+
         def acertos(candidato):
-            return sum(1 for p in palavras
-                       if RE_LETRA_SUSPEITA.sub(lambda m: candidato if m.group(1) == letra
-                                                else m.group(1), p).lower() in vocabulario)
-        melhor = max(CANDIDATOS_LIGADURA, key=acertos)
+            return sum(1 for p in palavras if corrigir(candidato, p) in vocabulario)
+
+        def frequencia(candidato):
+            return sum(vocabulario[corrigir(candidato, p)] for p in palavras)
+
+        # Mais palavras consertadas; no empate, as palavras resultantes mais frequentes
+        melhor = max(CANDIDATOS_LIGADURA, key=lambda c: (acertos(c), frequencia(c)))
         # Exige que a troca "conserte" pelo menos 30% das palavras dessa letra
         if acertos(melhor) >= max(1, 0.3 * len(palavras)):
             correcoes[letra] = melhor
@@ -629,6 +646,8 @@ def processar_documento(arquivo, linhas, catalogo, vocabulario, contar_tokens):
         chunk["id"] = f"{arquivo}#{n:04d}"
         chunk["arquivo"] = arquivo
         chunk["documento"] = nome
+        # PPC vale só para um curso; normas gerais ficam com curso vazio (valem para todos)
+        chunk["curso"] = rotulo_curso(info)
         chunk["texto_indexado"] = montar_texto_indexado(chunk, nome)
         chunk["n_tokens"] = contar_tokens(chunk["texto"])
         chunk["fora_do_escopo"] = any(
@@ -704,7 +723,7 @@ def main():
                             normalize_embeddings=True, batch_size=32,
                             show_progress_bar=True)
 
-    campos_metadados = ["arquivo", "documento", "parte", "capitulo", "secao",
+    campos_metadados = ["arquivo", "documento", "curso", "parte", "capitulo", "secao",
                         "artigo", "pagina", "pagina_fim", "n_tokens"]
     colecao.add(
         ids=[c["id"] for c in todos],

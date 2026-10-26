@@ -1,0 +1,207 @@
+"""
+Interface de chat do assistente acadêmico (Streamlit).
+
+Uso:
+    streamlit run src/app.py
+
+Cada pergunta é respondida de forma independente (o assistente não lembra
+das perguntas anteriores), igual ao que é medido na avaliação.
+"""
+
+import csv
+import re
+
+import config  # primeiro: ativa o modo offline do modelo, se já baixado
+
+import streamlit as st
+
+from answer import extrair_citacoes, responder, responder_sem_rag
+from retrieve import carregar_colecao, carregar_modelo, cursos_disponiveis
+
+st.set_page_config(page_title="Assistente Acadêmico IFPI", page_icon="🎓",
+                   layout="centered")
+
+# Perguntas de exemplo da tela inicial. Só entram perguntas cuja resposta foi
+# conferida contra os documentos.
+SUGESTOES = [
+    "Posso trancar a matrícula no primeiro período?",
+    "Quantas horas de atividades complementares preciso fazer?",
+    "Perdi uma prova, posso fazer segunda chamada?",
+    "Como peço quebra de pré-requisito?",
+]
+
+SOBRESCRITOS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+st.markdown("""
+<style>
+.cabecalho {
+    background: linear-gradient(135deg, #2F9E41 0%, #1E6B2B 100%);
+    color: white; border-radius: 12px; padding: 1.1rem 1.4rem; margin-bottom: 1.2rem;
+}
+.cabecalho h1 { color: white; font-size: 1.55rem; margin: 0; padding: 0; }
+.cabecalho p { color: #E3F4E6; margin: .25rem 0 0; font-size: .95rem; }
+.cabecalho .faixa { display: inline-block; width: 28px; height: 4px;
+                    background: #CD191E; border-radius: 2px; margin-bottom: .5rem; }
+.fontes { font-size: .85rem; border-top: 1px solid rgba(128,128,128,.3);
+          margin-top: .6rem; padding-top: .5rem; }
+.fontes a { text-decoration: none; }
+</style>
+""", unsafe_allow_html=True)
+
+
+@st.cache_resource(show_spinner="Carregando o modelo de busca...")
+def preparar():
+    """Carrega o modelo de embeddings e o banco uma vez, ao abrir o app."""
+    carregar_modelo()
+    carregar_colecao()
+
+
+@st.cache_data
+def links_dos_documentos():
+    """Nome de citação do documento -> link do PDF oficial (data/documentos.csv)."""
+    with open(config.ARQUIVO_DOCUMENTOS, encoding="utf-8") as f:
+        return {linha["nome_citacao"]: linha["url_fonte"] for linha in csv.DictReader(f)}
+
+
+def numerar_citacoes(resposta):
+    """
+    Troca os rótulos [Documento, Art. X, p. Y] do texto por números sobrescritos
+    (¹ ²...) e devolve o texto limpo e a lista de citações na ordem dos números.
+    """
+    citacoes = extrair_citacoes(resposta)
+    for n, citacao in enumerate(citacoes, start=1):
+        resposta = re.sub(r"\s*\[" + re.escape(citacao) + r"\]",
+                          str(n).translate(SOBRESCRITOS), resposta)
+    return resposta, citacoes
+
+
+def link_da_citacao(citacao):
+    """Liga a citação ao PDF oficial do documento citado."""
+    for documento, link in links_dos_documentos().items():
+        if citacao.startswith(documento):
+            return f'<a href="{link}" target="_blank">{citacao}</a>'
+    return citacao
+
+
+def reformatar_trecho(texto):
+    """
+    Deixa o trecho legível: tira o cabeçalho técnico da primeira linha e junta
+    as linhas quebradas pelo PDF, mantendo as quebras antes de §, incisos e alíneas.
+    """
+    cabecalho, _, corpo = texto.partition("\n")
+    corpo = re.sub(r"\n(?!(§|Art\.|Parágrafo|[IVXLC]+\s*[-–—]|[a-z]\)))", " ", corpo)
+    secao = cabecalho.split(" | ")[-1] if " | " in cabecalho else ""
+    return secao, corpo.replace("\n", "  \n")
+
+
+def mostrar_fontes(resultado, citacoes):
+    if citacoes:
+        linhas = "<br>".join(f"{str(n).translate(SOBRESCRITOS)} {link_da_citacao(c)}"
+                             for n, c in enumerate(citacoes, start=1))
+        st.markdown(f'<div class="fontes"><b>Fontes</b><br>{linhas}</div>',
+                    unsafe_allow_html=True)
+    if resultado["fontes"]:
+        with st.expander("Ver os trechos das normas que foram consultados"):
+            for fonte in resultado["fontes"]:
+                secao, corpo = reformatar_trecho(fonte["trecho"])
+                st.markdown(f"**{fonte['citacao'].strip('[]')}**")
+                if secao:
+                    st.caption(secao)
+                st.markdown(corpo)
+                st.divider()
+
+
+def mostrar_resposta(resultado):
+    texto, citacoes = numerar_citacoes(resultado["resposta"])
+    st.markdown(texto)
+    mostrar_fontes(resultado, citacoes)
+    rodape = f"Respondido em {resultado['tempo_ms'] / 1000:.1f} s"
+    if resultado["modo"] == "sem_rag":
+        rodape += " · ⚠️ sem consultar os documentos (modo de comparação)"
+    st.caption(rodape)
+
+
+def boas_vindas():
+    st.markdown(
+        "Tire dúvidas sobre as **normas da graduação do IFPI**: matrícula e trancamento, "
+        "avaliação e aprovação, segunda chamada, TCC, estágio, atividades complementares, "
+        "calendário acadêmico e assistência estudantil. Toda resposta mostra o artigo "
+        "de onde veio.")
+    st.markdown("**Experimente perguntar:**")
+    colunas = st.columns(2)
+    for i, sugestao in enumerate(SUGESTOES):
+        if colunas[i % 2].button(sugestao, use_container_width=True, key=f"sug{i}"):
+            st.session_state.pendente = sugestao
+            st.rerun()
+
+
+preparar()
+
+with st.sidebar:
+    st.subheader("Seu curso")
+    curso = st.selectbox(
+        "Seu curso", cursos_disponiveis(), index=None, label_visibility="collapsed",
+        placeholder="Escolha seu curso",
+        help="Com o curso escolhido, as respostas também usam o Projeto Pedagógico "
+             "(PPC) dele: matriz curricular, carga horária, TCC, estágio etc.")
+    if not curso:
+        st.caption("Sem curso escolhido, o assistente usa só as normas que valem "
+                   "para todos os cursos de graduação.")
+    st.subheader("Sobre o assistente")
+    st.markdown(
+        "Responde com base nos documentos oficiais do IFPI:\n"
+        "- Organização Didática (RN 253/2025)\n"
+        "- Regulamentos de TCC, estágio, atividades complementares, "
+        "quebra de pré-requisito e eletivas\n"
+        "- Calendário Acadêmico 2026\n"
+        "- Política de Assistência Estudantil\n"
+        "- PPCs dos cursos superiores do campus Teresina Central")
+    st.info("As respostas são geradas por IA. Para decisões importantes, "
+            "confirme com a Coordenação do seu curso.", icon="ℹ️")
+    st.divider()
+    sem_rag = st.toggle("Modo de comparação (sem RAG)",
+                        help="A IA responde só com o que já sabe, sem consultar os "
+                             "documentos. Usado no TCC para mostrar a diferença que o "
+                             "RAG faz.")
+    if st.button("Nova conversa", use_container_width=True):
+        st.session_state.historico = []
+        st.rerun()
+
+st.markdown("""
+<div class="cabecalho">
+  <div class="faixa"></div>
+  <h1>🎓 Assistente Acadêmico IFPI</h1>
+  <p>Respostas sobre as normas da graduação, com a fonte de cada informação</p>
+</div>
+""", unsafe_allow_html=True)
+
+if "historico" not in st.session_state:
+    st.session_state.historico = []  # lista de resultados de responder()
+
+pergunta = st.chat_input("Digite sua dúvida sobre as normas do IFPI...")
+pergunta = pergunta or st.session_state.pop("pendente", None)
+
+if not st.session_state.historico and not pergunta:
+    boas_vindas()
+
+for resultado in st.session_state.historico:
+    with st.chat_message("user"):
+        st.markdown(resultado["pergunta"])
+    with st.chat_message("assistant", avatar="🎓"):
+        mostrar_resposta(resultado)
+
+if pergunta:
+    with st.chat_message("user"):
+        st.markdown(pergunta)
+    with st.chat_message("assistant", avatar="🎓"):
+        area = st.empty()
+        area.markdown("_Consultando as normas..._")
+        # Mostra o texto enquanto a IA escreve; no fim, troca pela versão formatada
+        ao_receber = lambda parcial: area.markdown(numerar_citacoes(parcial)[0] + " ▌")
+        if sem_rag:
+            resultado = responder_sem_rag(pergunta, ao_receber=ao_receber)
+        else:
+            resultado = responder(pergunta, ao_receber=ao_receber, curso=curso)
+        area.empty()
+        mostrar_resposta(resultado)
+    st.session_state.historico.append(resultado)

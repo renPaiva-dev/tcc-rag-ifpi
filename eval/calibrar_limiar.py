@@ -54,8 +54,12 @@ FORA_DO_ESCOPO = [
 ]
 
 
+# As perguntas simulam um aluno de ADS (algumas são sobre o PPC do curso)
+CURSO = "Tecnologia em Análise e Desenvolvimento de Sistemas (Teresina Central)"
+
+
 def melhor_similaridade(pergunta):
-    return buscar(pergunta, k=1)[0]["similaridade"]
+    return buscar(pergunta, k=1, curso=CURSO)[0]["similaridade"]
 
 
 def main():

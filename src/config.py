@@ -64,7 +64,8 @@ SECOES_FORA_DO_ESCOPO = {
 }
 
 # --- Busca e resposta (usados a partir da Fase 2) ---------------------------
-TOP_K = int(os.getenv("TOP_K", "4"))
+TOP_K = int(os.getenv("TOP_K", "4"))          # trechos das normas gerais
+TOP_K_PPC = int(os.getenv("TOP_K_PPC", "2"))  # vagas extras para o PPC do curso do aluno
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.

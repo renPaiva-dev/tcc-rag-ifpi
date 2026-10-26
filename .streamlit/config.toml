@@ -1,0 +1,7 @@
+# Cores institucionais dos Institutos Federais: verde e vermelho
+[theme]
+primaryColor = "#2F9E41"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
