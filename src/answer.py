@@ -62,8 +62,9 @@ def chamar_llm(prompt_sistema, mensagem):
         raise SystemExit("Não consegui falar com o Ollama. Ele está instalado e rodando? "
                          "Teste com: ollama list") from erro
     texto = resposta.message.content
-    # Garantia extra: remove um eventual raciocínio entre <think>...</think>
-    return re.sub(r"<think>.*?</think>", "", texto, flags=re.DOTALL).strip()
+    # Garantia extra: remove um eventual raciocínio até o </think> (o <think> de
+    # abertura às vezes vem do próprio template do modelo e não aparece no texto)
+    return re.sub(r"^.*?</think>", "", texto, flags=re.DOTALL).strip()
 
 
 def extrair_citacoes(resposta):

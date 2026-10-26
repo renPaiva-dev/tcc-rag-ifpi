@@ -49,4 +49,6 @@ NOME_COLECAO = "normas_ifpi"
 # --- Busca e resposta (usados a partir da Fase 2) ---------------------------
 TOP_K = int(os.getenv("TOP_K", "4"))
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
-MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b")
+# A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
+# de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
+MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b-instruct")
