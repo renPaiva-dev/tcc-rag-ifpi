@@ -195,7 +195,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021)\nMinistério da Educação\nSecretaria de Educação Profissional e Tecnológica\nInstituto Federal de Educação, Ciência e Tecnologia do Piauí\nIFPI\nAV. JÂNIO QUADROS, 330, Santa Isabel, TERESINA / PI, CEP 64053-390\nFone: None Site: www.ifpi.edu.br\nRESOLUÇÃO NORMATIVA 35/2021 - CONSUP/OSUPCOL/REI/IFPI\nTERESINA, 19 de maio de 2021.\nAprova a consolidação e atualização da Política de Assistência Estudantil\n(POLAE), no âmbito do Instituto Federal de Educação, Ciência e Tecnologia\ndo Piauí (IFPI), e dá outras providências.\nO Presidente do Conselho Superior do Instituto Federal de Educação, Ciência e Tecnologia do Piauí, no uso de suas atribuições\nconferidas no Estatuto deste Instituto Federal, aprovado pela Resolução Normativa nº 8, de 3 de março de 2021, publicada no Diário Oficial da União de\n4 de março de 2021, e considerando Decreto nº 10.139, de 28 de novembro de 2019,\nRESOLVE:",
-      "n_tokens": 229
+      "n_tokens": 229,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -209,7 +210,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021)\nArt. 1º Aprovar, ad referendum, a consolidação e atualização da Política de Assistência Estudantil (POLAE), no IFPI, conforme\nanexo.",
-      "n_tokens": 36
+      "n_tokens": 36,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -223,7 +225,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021)\nArt. 2º Ficam revogadas:\nI – a Resolução nº 03/2010 – CONSELHO SUPERIOR, de 10 de março de 2010;\nII – a Resolução nº 14/2014 – CONSELHO SUPERIOR, de 08 de abril de 2014;\nIII – a Resolução nº 31/2014 – CONSELHO SUPERIOR, de 10 de junho de 2014; e\nIV – a Resolução nº 27/2016 – CONSELHO SUPERIOR, de 19 de abril de 2016.",
-      "n_tokens": 98
+      "n_tokens": 98,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -237,7 +240,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021)\nArt. 3º Esta Resolução entra em vigor na data da sua publicação.",
-      "n_tokens": 16
+      "n_tokens": 16,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -251,7 +255,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo\n32778\na196eea574\nPOLÍTICA DE ASSISTÊNCIA ESTUDANTIL DO IFPI\nTeresina\n2021\nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ\nREITOR\nProf. Dr. Paulo Henrique Gomes de Lima\nPRÓ-REITOR DE DESENVOLVIMENTO INSTITUCIONAL\nProf. Antônio de Pádua Alves Pinto\nPRÓ-REITOR DE PLANEJAMENTO E ADMINISTRAÇÃO\nProf. Dr. Paulo Borges da Cunha\nPRÓ-REITORA DE ENSINO\nProf.ª Me. Laura Maria Andrade de Sousa\nPRÓ-REITORA DE EXTENSÃO\nProf.ª Dr.ª Divamélia de Oliveira Bezerra Gomes\nPRÓ-REITOR DE PESQUISA, PÓS-GRADUAÇÃO E INOVAÇÃO TECNOLÓGICA\nProf. Dr. José Luís de Oliveira e Silva\nCOMISSÃO DE ELABORAÇÃO DA POLÍTICA\nZilda de Brito Lima\nAssistente Social – Reitoria/PROEX\nAmanda Marques de Oliveira\nAssistente Social - Campus Piripiri\nMembro\nJuliana Reis Lima\nAssistente Social - Campus Teresina Zona Sul\nMembro\nVirgínia do Nascimento Barbosa da Rocha\nAssistente Social – Reitoria/PROEX\nMembro",
-      "n_tokens": 270
+      "n_tokens": 270,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -265,7 +270,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\n1 INTRODUÇÃO\nO Brasil é um país que apresenta índices desproporcionais quando se fala da socialização das\nriquezas produzidas. Essa realidade impõe às instituições e aos cidadãos um amplo debate sobre a\nnecessidade de se construírem mecanismos adequados para promover o equilíbrio entre as\npossibilidades de desenvolvimento humano, pois, segundo Rousseau (1983, p. 235),\na desigualdade tende a se acumular. Os que vêm de família modesta têm,\nem média, menos probabilidade de obter um nível alto de instrução. Os que\npossuem baixo nível de escolaridade têm menos probabilidade de chegar a\num status social elevado, de exercer profissão de prestígio e ser bem\nremunerado.\nNo contexto da Política de Educação, as lutas sociais pela sua efetivação, enquanto direito,\napontam que, no caso brasileiro, o equilíbrio não se concretizou ainda como um direito universal\nconfigurando-se como “espaço que também enseja contradições e disputas, e que se altera\nhistórica e politicamente mediante a ação dos sujeitos sociais” (ALMEIDA, 2011).\nDados do Ministério da Educação (MEC) denotam que o número de estudantes que evadem\ndo sistema de ensino federal é substancial e, dentre as causas elencadas como razão dessa\nrealidade, encontram-se os fatores de ordem socioeconômica.\nAs ações e programas de Assistência Estudantil, enquanto instrumento de garantia do\ndireito à educação, são instituídos pelo Fórum Nacional de Pró-Reitores de Assuntos Comunitários e\nEstudantis (FONAPRACE) com Programa Nacional de Assistência Estudantil, através do Decreto nº\n7.234, de 2010. Tais ações devem consolidar-se como estratégias de acesso, permanência e\nconclusão de curso dos estudantes no percurso formativo.\nA Assistência Estudantil, enquanto instrumento de garantia de acesso e permanência, em\nespecial, das classes trabalhadoras, apresenta às instituições de ensino o desafio de constituí-la\ncomo uma política que viabilize universalização e inclusão social.",
-      "n_tokens": 433
+      "n_tokens": 433,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -279,7 +285,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nespecial, das classes trabalhadoras, apresenta às instituições de ensino o desafio de constituí-la\ncomo uma política que viabilize universalização e inclusão social.\nOs Institutos Federais de Educação, Ciência e Tecnologia ofertam a Educação Técnica de\nNível Médio e Educação Superior nas seguintes formas: Ensino Médio Integrado ao Técnico, Ensino\nTécnico Concomitante/Subsequente, Cursos de Tecnologia, Licenciaturas e Bacharelados,\nconstituindo-se em uma instituição pluricurricular e multicampi que recebe estudantes com um\nperfil bastante diversificado, das mais variadas e longínquas regiões, oriundos das cidades, do\ncampo, inclusive pertencentes às comunidades indígenas e quilombolas, e das diversas classes\nsociais e faixas etárias, trazendo com isso a necessidade de uma articulação das ações no contexto\ndos processos sociais em curso.\nEsse fato impõe uma série de desafios, dentre os quais se destacam a capacidade das\ninstituições educacionais em manter estudantes em seu interior, favorecer o seu sucesso escolar e\nrealizar uma educação voltada para a cidadania e respeito às diferenças. É necessário o\ndesenvolvimento de ações que minimizem as desigualdades entre os estudantes, possibilitando que\ntodos tenham as mesmas condições de acesso, permanência e êxito escolar.\nNesse sentido, o Instituto Federal de Educação, Ciência e Tecnologia do Piauí (IFPI) propõe a\nimplantação e implementação de uma Política de Assistência Estudantil visando a dois objetivos\nprincipais: reduzir as desigualdades educacionais entre os estudantes, através de programas\nvoltados àqueles, especialmente, oriundos de famílias em situação de vulnerabilidade social; e\npropiciar a formação integral dos estudantes a partir de programas diversificados que assistam os\nestudantes na sua complexidade frente às distintas necessidades.\nDestaca-se que as proposições e análises acerca do processo de institucionalização da\nPolítica de Assistência Estudantil, no âmbito do IFPI, foram construídas a partir da avaliação das\nexperiências profissionais das equipes multiprofissionais integrantes dos setores ligados à",
-      "n_tokens": 439
+      "n_tokens": 439,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -293,7 +300,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nPolítica de Assistência Estudantil, no âmbito do IFPI, foram construídas a partir da avaliação das\nexperiências profissionais das equipes multiprofissionais integrantes dos setores ligados à\nAssistência Estudantil dos campi e Pró-Reitoria de Extensão, por meio do Departamento de\nExtensão Comunitária, bem como na metodologia implementada por outros Institutos Federais, em\nespecial, o Instituto Federal de Santa Catarina (IFSC), no que se refere à organização dos benefícios\ndo Programa de Atendimento ao Estudante em Vulnerabilidade Social. Para essa organização, a\nanálise parte da identificação do perfil do público a partir da renda per capita e do direito do\nestudante, não condicionando sua demanda de forma fragmentada de acordo com a necessidade\nimediata (IFSC, 2010).\n2 REFERENCIAIS TEÓRICOS E LEGAIS\nO processo de democratização da sociedade brasileira tem como ápice a década de 80,\népoca de efervescência dos movimentos sociais que lutaram por direitos e por uma maior\nparticipação da sociedade civil nas decisões políticas do país. Como fruto desse processo, o Brasil\npromulgou a chamada Constituição Cidadã, a Constituição da República Federativa do Brasil de\n1988, que assegura uma série de direitos sociais aos cidadãos em seu art. 6º: “São direitos sociais: a\neducação, a saúde, a alimentação, o trabalho, a moradia, o lazer, a segurança, a previdência social,\na proteção à maternidade e à infância, a assistência aos desamparados, na forma desta\nConstituição” (nova redação dada pela Emenda Constitucional nº 64, de 2010) (BRASIL, 2010a).\nNo campo educacional, o processo de transição democrática foi provavelmente responsável\npela regulamentação do art. 205 da Constituição Federal, que preconiza: “A educação, direito de\ntodos e dever do Estado e da família, será promovida e incentivada com a colaboração da\nsociedade, visando ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania\ne sua qualificação para o trabalho” (BRASIL, 1988).",
-      "n_tokens": 441
+      "n_tokens": 441,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -307,7 +315,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nsociedade, visando ao pleno desenvolvimento da pessoa, seu preparo para o exercício da cidadania\ne sua qualificação para o trabalho” (BRASIL, 1988).\nO texto representa a conquista de um direito para a sociedade civil, inclusive para aqueles\ncidadãos que não tinham, até então, o acesso ao ensino público, ou seja, o direito e a liberdade de\nensino com qualidade como meio de crescimento pessoal e de cidadania, onde o Estado tem a\nplena responsabilidade de garantir educação para todos.\nEntretanto, observa-se que, no Brasil, ainda não existe igualdade de acesso e permanência\nno ensino a toda a população interessada, uma vez que o sistema educacional atende às demandas\ndo capital, por ser um meio de a classe dominante transmitir sua ideologia.\nO sistema educacional é elitizado, falho e excludente, todavia a educação não deixa de ter\n“por finalidade a formação de sujeitos capazes de pensarem por si mesmos a partir do domínio dos\nbens culturais produzidos socialmente” (BACKX, 2006, p.122).\nÀ luz dessas reflexões, emerge a necessidade da democratização do ensino em nosso país,\nespecialmente quando se fala em ensino profissionalizante. Essa democratização deve ser voltada\nnão apenas a ações de acesso à rede de ensino, como também à implantação de mecanismos que\npropiciem a permanência, reduzindo os efeitos das desigualdades apresentadas por um conjunto de\nestudantes, provenientes de segmentos sociais cada vez mais pauperizados e que apresentam\ndificuldades concretas de prosseguir sua vida estudantil com sucesso.\nPara que possa desenvolver suas habilidades e potencialidades, alçando, assim, o êxito\nescolar, o estudante precisa de um ensino de qualidade, mas também de uma política efetiva de\nassistência que viabilize elementos imprescindíveis ao processo educacional. E, por conseguinte,\nrealizar ações que garantam a permanência dos estudantes torna-se extremamente necessário.\nPortanto, as ações de assistência estudantil devem considerar a necessidade de viabilizar a\nigualdade de oportunidades, contribuir para a melhoria do desempenho acadêmico e agir,",
-      "n_tokens": 437
+      "n_tokens": 437,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -321,7 +330,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nPortanto, as ações de assistência estudantil devem considerar a necessidade de viabilizar a\nigualdade de oportunidades, contribuir para a melhoria do desempenho acadêmico e agir,\npreventivamente, nas situações de retenção e evasão decorrentes da insuficiência de condições\nfinanceiras de estudantes das classes populares, especialmente os oriundos do meio rural,\npertencentes a comunidades indígenas e quilombolas.\nO Decreto Presidencial nº 7.234, de 19 de julho de 2010, dispõe sobre o Programa Nacional\nde Assistência Estudantil (PNAES), regulando no seu art. 4º:\nAs ações de assistência estudantil serão executadas por instituições federais\nde ensino superior, abrangendo os Institutos Federais de Educação, Ciência e\nTecnologia, considerando suas especificidades, as áreas estratégicas de\nensino, pesquisa e extensão e aquelas que atendam às necessidades\nidentificadas por seu corpo discente (BRASIL, 2010b).\nO § 1° do artigo 3º do Decreto nº 7.234 dispõe sobre as áreas de ação da assistência\nestudantil, quais sejam: moradia estudantil, alimentação, transporte, atenção à saúde, inclusão\ndigital, cultura, esporte, creche, apoio pedagógico e acesso, participação e aprendizagem de\nestudantes com deficiência, transtornos globais do desenvolvimento, altas habilidades e\nsuperdotação.\nTorna-se imperativo sensibilizar as autoridades, os legisladores e a comunidade acadêmica\npara a importância da assistência estudantil como parte de um projeto que tem como função\nfundamental, formar cidadãos qualificados e competentes. Nesse sentido, a Assistência Estudantil é\ncompreendida como um investimento salutar no interior do sistema educacional de um país.\nEntende-se que os programas e projetos de assistência estudantil devam ser desenvolvidos\ncomo instrumentos de acesso, permanência e sucesso dos estudantes nas instituições públicas,\ntendo, como pressuposto, que a Assistência Estudantil é uma política essencial no contexto do\nensino, da extensão e da pesquisa.\nPartindo de tal compreensão de assistência estudantil, o Instituto Federal de Educação,",
-      "n_tokens": 434
+      "n_tokens": 434,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -335,7 +345,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\ntendo, como pressuposto, que a Assistência Estudantil é uma política essencial no contexto do\nensino, da extensão e da pesquisa.\nPartindo de tal compreensão de assistência estudantil, o Instituto Federal de Educação,\nCiência e Tecnologia do Estado do Piauí, no quadro de profunda expansão da educação profissional\ne tecnológica entre os diversos segmentos sociais, propõe a implementação de uma Política de\nAssistência Estudantil que vise minimizar os efeitos das diferenças socioeconômicas e culturais\nexistentes entre os membros da comunidade estudantil e que favoreça o pleno desenvolvimento de\ntodos os estudantes, abrindo espaço ao efetivo exercício da cidadania.\n3 A CONCEPÇÃO DE ASSISTÊNCIA ESTUDANTIL\nA Assistência Estudantil é entendida numa perspectiva de educação como direito e\ncompromisso com a formação integral do sujeito. Configura-se como uma política pública que\nestabelece um conjunto de ações que buscam reduzir as desigualdades socioeconômicas, e\npromover a justiça social no percurso formativo dos estudantes. Transita em todas as áreas dos\ndireitos humanos, compreendendo ações que proporcionem desde as ideais condições de saúde, o\nacesso aos instrumentais pedagógicos necessários à formação profissional, o acompanhamento às\nnecessidades educativas específicas, até o provimento de recursos financeiros ao estudante\n(SOUZA, 2005, p. 3).\nNeste sentido, destina-se aos estudantes matriculados na Rede EPCT, prioritariamente aos\nque se encontram em situação de vulnerabilidade social.\nNessa perspectiva, a escola se redefine como o espaço democrático de elaboração de\nvalores, de tolerância e respeito às diferenças, de produção e disseminação de conhecimento e de\nconvivência humana, social, cultural e política.\n4 ASSISTÊNCIA ESTUDANTIL NO IFPI\nO registro histórico das ações relacionadas à Assistência Estudantil no IFPI é pautado em\nrelatos profissionais, legislações, documentos e publicações institucionais. A partir destes,\nidentificou-se que, ao longo de sua história, o IFPI não dispunha de uma regulamentação específica",
-      "n_tokens": 434
+      "n_tokens": 434,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -349,7 +360,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nrelatos profissionais, legislações, documentos e publicações institucionais. A partir destes,\nidentificou-se que, ao longo de sua história, o IFPI não dispunha de uma regulamentação específica\nnem de recursos orçamentários próprios nas ações de Assistência Estudantil, sendo a oferta de\nbenefícios aos estudantes mantidos com recursos de diversos setores ou departamentos.\nConforme levantamento histórico realizado por Rêgo e Rodrigues (2009), desde a\nimplantação da antiga Escola de Aprendizes e Artífices do Piauí, em 1910, identificam-se ações\nvoltadas ao atendimento ao estudante. Através do Programa de Alimentação, era ofertado aos\nestudantes um lanche e posteriormente, em 1913, almoço e lanche. O primeiro refeitório data de\n1930, marcando a oferta de três refeições, quais sejam: café, almoço e jantar. O programa passou\npor uma redução na oferta entre os anos de 1964 a 1966 e por algumas mudanças, entre elas houve\no estabelecimento de parcerias com a Fundação Nacional de Merenda Escolar sendo desativada e\nretomada a partir do Programa de Atendimento Alimentar com sua operacionalização realizada pela\nGerência de Apoio ao Ensino, em 1998.\nNo que se refere à oferta de incentivo financeiro direto ao estudante para fins de\npermanência, Rêgo e Rodrigues (2009, p. 63) relatam que, em 1950, foi criado o Caixa Escolar com\nobjetivo de “proporcionar ajuda financeira e assistencial a alunos carentes, bem como colaborar\ncom excursões, visitas, passeios, festividades e promoções escolares com fins educativos.”\nDestaca-se, ainda, a implantação do Programa de Bolsas Escolares nos anos 70 com sua\nexecução garantida com recursos do Departamento de Assistência ao Educando do MEC/DAE\ndestinado à bolsa-trabalho.\nA partir do ano de 1997, tem-se a implantação do Programa de Atendimento ao Educando\n(PAE) implementado pela Gerência de Apoio ao Ensino, cuja finalidade era “atender alunos oriundos\nde famílias de baixa renda, tendo em vista proporcionar ações minimizadoras das disparidades",
-      "n_tokens": 445
+      "n_tokens": 445,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -363,7 +375,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\n(PAE) implementado pela Gerência de Apoio ao Ensino, cuja finalidade era “atender alunos oriundos\nde famílias de baixa renda, tendo em vista proporcionar ações minimizadoras das disparidades\nsociais existentes na comunidade estudantil” (RÊGO e RODRIGUES, 2009).\nO Programa previa, ainda, a complementação de recursos financeiros através de bolsas, bem\ncomo assistência psicossocial e pedagógica. As ações eram executadas por professores e\nprofissionais da área da Pedagogia, conforme Relatório do II Encontro de Assistentes Sociais do IFPI\n(IFPI, 2013), que aponta que, nesse período, a Assistência Estudantil era vinculada ao Ensino e foi\ndesenvolvida pelos mesmos profissionais que já atuavam através da Coordenação de Apoio ao\nEducando, cuja Coordenadora era docente do IFPI e tinha formação em Serviço Social. O processo\nde operacionalização da Assistência Estudantil era marcado por algumas dificuldades, inclusive no\nprocesso de seleção dos alunos. Nessa época, as entrevistas eram realizadas com apoio dos\npróprios alunos que eram bolsistas nos setores. Tais ações foram regulamentadas no Regimento\nInterno da instituição e foram desenvolvidas até 2004.\nA Assistência Estudantil, orientada por políticas ou programas governamentais, como o\nPNAES, é institucionalizada no IFPI de forma integrada às ações relacionadas à inclusão social e\nações afirmativas, conforme se identifica no Plano de Desenvolvimento Institucional.\nXI- Implantar um programa institucional de assistência estudantil que\npossibilite condições mínimas de atenção aos alunos provenientes das\nclasses sociais desfavorecidas, visando ao desenvolvimento de atividades\nrelacionadas ao acesso e permanência dos estudantes nos Campi (IFPI, 2009,\np. 22).\nNo ano de 2010, o Programa de Atendimento ao Educando (PAE) foi reestruturado e\ndefinido na estrutura organizacional como ação a ser coordenada pela Pró-Reitoria de Extensão e\nexecutada pelas Diretorias de Extensão por meio das Comissões Multidisciplinares de Assistência\nEstudantil.",
-      "n_tokens": 437
+      "n_tokens": 437,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -377,7 +390,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\ndefinido na estrutura organizacional como ação a ser coordenada pela Pró-Reitoria de Extensão e\nexecutada pelas Diretorias de Extensão por meio das Comissões Multidisciplinares de Assistência\nEstudantil.\nO PAE realiza-se conforme orientações do Decreto nº 7.234, de 19 de julho de 2010, que\ndispõe sobre o Programa Nacional de Assistência Estudantil (PNAES). Entre as ações previstas, estão\na concessão de auxílio financeiro aos alunos de comprovada vulnerabilidade socioeconômica, tais\ncomo: iniciação ao trabalho, transporte, alimentação, moradia, apoio à aprendizagem; e oferta de\nprojetos de apoio técnico-científico e profissional1, tais como: monitoria, Programa Nacional de\nIntegração da Educação Profissional com a Educação Básica na Modalidade de Educação de Jovens e\nAdultos (PROEJA), Programas de Iniciação Científica (PIBIC e PIBIC Jr.) e Projetos de Extensão (PAE,\n2010).\nOs programas e projetos de assistência estudantil, ao serem delineados, tinham como\nobjetivo consolidar-se como estratégias de acesso, permanência e conclusão de curso dos\nestudantes nas instituições públicas. Os desafios para o ordenamento das ações envolvem a análise\ndos processos sociais em curso e ainda a integração pelas Instituições de Ensino dessas ações na\ngestão administrativo-financeiro, legitimando-as como parte da Política de Educação e articulando-\nas ao ensino, à pesquisa e à extensão.\n5 FINALIDADES\nPromover a ampliação das condições de acesso, permanência e êxito acadêmico por meio\ndo desenvolvimento de ações que interferem no processo de ensino aprendizagem, apoiando a\nformação de estudantes e contribuir com a igualdade de oportunidades e prevenção da evasão\nescolar.\nÉ importante ressaltar que a seleção dos alunos nos benefícios de Monitoria, PROEJA, PIBIC, PIBIC Jr, e\nProjetos de Extensão dar-se-á através dos critérios instituídos pelo Programa Institucional de Bolsas",
-      "n_tokens": 428
+      "n_tokens": 428,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -391,7 +405,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU DA COMISSÃO\nProjetos de Extensão dar-se-á através dos critérios instituídos pelo Programa Institucional de Bolsas\nAcadêmicas – PIBAC, em editais específicos, utilizando-se da dotação orçamentária da Assistência\nEstudantil.\nPOLÍTICA DE ASSISTÊNCIA ESTUDANTIL DO INSTITUTO FEDERAL DO PIAUÍ",
-      "n_tokens": 78
+      "n_tokens": 78,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -405,7 +420,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO I – DA DEFINIÇÃO\nArt. 1º A Política de Assistência Estudantil do Instituto Federal de Educação, Ciência e\nTecnologia do Piauí é um conjunto de princípios e diretrizes que norteia a implantação de\nprogramas que visam garantir o acesso, a permanência e o êxito acadêmico na perspectiva da\ninclusão social, formação ampliada, produção do conhecimento e melhoria do desempenho\nacadêmico.",
-      "n_tokens": 86
+      "n_tokens": 86,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -419,7 +435,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO II – DOS PRINCÍPIOS\nArt. 2º A Política de Assistência Estudantil do IFPI obedecerá aos princípios de:\nI- gratuidade do ensino;\nII- garantia de igualdade de condições para o acesso, permanência e conclusão do curso no\nIFPI;\nIII- formação ampliada na promoção do desenvolvimento integral dos estudantes;\nIV- garantia da democratização e da qualidade dos serviços prestados à comunidade\nestudantil;\nV- defesa em favor da justiça social, respeito à diversidade e eliminação de todas as formas\nde preconceitos e/ou discriminação por questões de classe social, gênero, etnia/cor, religião,\nnacionalidade, orientação sexual, idade e condição mental, física e psicológica;\nVI- promoção da inclusão social pela educação;\nVII- divulgação ampla dos serviços, programas e projetos assistenciais, bem como dos\nrecursos oferecidos pelo Poder Público e dos critérios para sua concessão;\nVIII- orientação humanística para o exercício pleno da cidadania; e\nIX – participação política dos estudantes a quem se destina esta Política, na perspectiva de\ncidadania.",
-      "n_tokens": 224
+      "n_tokens": 224,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -433,7 +450,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO III – DOS OBJETIVOS\nArt. 3º A Política de Assistência Estudantil do IFPI, em consonância com os princípios\nestabelecidos anteriormente, tem por objetivos:\nI- promover condições para o acesso, a permanência e a conclusão do curso pelos\nestudantes do IFPI, na perspectiva da inclusão social e democratização do ensino, conforme\npreconizam os artigos: 206 da CF; 3º da LDB (Lei nº 9.394/96); Lei 8069/90 (ECA); Lei 12852/13 -\nEstatuto da Juventude e Decreto 7.234/10 – PNAES;\nII- assegurar aos estudantes igualdade de oportunidade no exercício das atividades\nacadêmicas;\nIII- proporcionar ao estudante com necessidades educacionais específicas as condições\nbásicas para o seu desenvolvimento acadêmico;\nIV – contribuir para a melhoria do processo ensino-aprendizagem, com vistas à redução da\nevasão e retenção escolar;\nV- contribuir para redução dos efeitos das desigualdades socioeconômicas e culturais;\nVI - identificar anualmente o perfil socioeconômico educacional dos estudantes de cursos\nregulares do IFPI;\nVII- fomentar o protagonismo dos estudantes, assegurando sua representação no\nacompanhamento e avaliação das ações da Política de Assistência Estudantil;\nVIII- propor um sistema de avaliação dos Programas e Projetos de Assistência Estudantil; e\nIX- implantar um sistema de informação de coleta de dados socioeconômicos dos estudantes\ndo IFPI.",
-      "n_tokens": 300
+      "n_tokens": 300,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -447,7 +465,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IV – DO PÚBLICO-ALVO\nArt. 4º A Política de Assistência Estudantil do IFPI é direcionada para os estudantes\nmatriculados nos cursos presenciais da oferta regular do IFPI.\nParágrafo único. Considera-se oferta regular nesta Política o Ensino Técnico Integrado ao\nMédio, Ensino Técnico Concomitante/Subsequente e Ensino Superior em nível de Graduação.",
-      "n_tokens": 77
+      "n_tokens": 77,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -461,7 +480,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS\nArt. 5º As ações da Política de Assistência Estudantil serão realizadas por meio de programas\nque preveem atendimento universal (Programas Universais) e programa que prevê atendimento aos\nestudantes em situação de vulnerabilidade social (Programa de Atendimento ao Estudante em\nVulnerabilidade Social).\nI- Entende-se por Vulnerabilidade Social2 um conjunto de incertezas,\ninseguranças e riscos enfrentados quanto à fragilização de vínculos familiares\ne o acesso e atendimento às necessidades básicas de bem-estar social, que\nenvolvem condições habitacionais, sanitárias, educacionais, de trabalho, de\nrenda, e de bens de consumo",
-      "n_tokens": 137
+      "n_tokens": 137,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -475,7 +495,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS\nArt. 6º Os Programas Universais são voltados aos estudantes do IFPI, nos termos do Art. 4º\ndesta política, e têm como objetivo contribuir com ações de atendimento às necessidades básicas e\nde incentivo à formação acadêmica, visando ao desenvolvimento integral dos mesmos no processo\neducacional. Os Programas Universais são organizados em 03 (três) categorias, quais sejam:\nI- Atendimento ao Estudante: oferta de ações e serviços de acompanhamento\nbiopsicossocial e pedagógico no processo de ensino, incentivo à organização política estudantil, à\ncultura e ao esporte, além de provimento de alimentação básica aos estudantes. São ações e\nserviços de atendimento ao estudante:\na) alimentação estudantil;\nb) assistência à Saúde do Estudante;\nA construção do conceito de Vulnerabilidade Socioeconômica fundamenta-se na Política Nacional de\nAssistência Social - PNAS/2004\nc) acompanhamento e Suporte ao Ensino; e\nd) apoio à Organização Política Estudantil.\nII - Desenvolvimento Técnico-científico: são programas desenvolvidos pelas áreas\nestratégicas do Ensino, Pesquisa e Extensão, cuja finalidade principal é o desenvolvimento de ações\nde natureza técnico-científica que possam contribuir com a formação cultural, científica e ética do\nestudante. Fomento ao desenvolvimento técnico-científico dos estudantes por meio de benefícios\npecuniários que estimulem a produção do conhecimento, bem como o incentivo financeiro à\nparticipação em eventos acadêmicos, sejam eles científicos, culturais ou desportivos. São\nconsiderados Programas/Projetos/Ações de Desenvolvimento Técnico Científico:\na) programa de Acolhimento ao Estudante Ingressante – PRAEI;\nb) monitoria de ensino;\nc) monitoria NAPNE;\nd) projetos de Iniciação Científica: PIBIC, PIBIC Jr, PIBIC IT e PIBIC Jr. IT;\ne) projetos de visitas técnicas; e\nf) eventos acadêmicos.\n§ 1º Os estudantes participantes desta categoria deverão submeter-se a processo de seleção",
-      "n_tokens": 433
+      "n_tokens": 433,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -489,7 +510,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS\ne) projetos de visitas técnicas; e\nf) eventos acadêmicos.\n§ 1º Os estudantes participantes desta categoria deverão submeter-se a processo de seleção\natravés de editais específicos, sob a responsabilidade dos setores competentes, exceto Projetos de\nVisitas Técnicas e participação em Eventos Acadêmicos que serão analisados de acordo com a\ndemanda e a disponibilidade de recursos.\n§ 2º Os Programas/Projetos/Ações de Desenvolvimento Técnico-científico seguirão os\nvalores discriminados nos quadros abaixo:\nQUADRO I – VALORES DOS BENEFÍCIOS DOS PROGRAMAS/PROJETOS\nPROGRAMA/PROJETO: PRAEI; VALOR MENSAL: R$ 350,00\nPROGRAMA/PROJETO: Monitoria de Ensino; VALOR MENSAL: R$ 350,00\nPROGRAMA/PROJETO: Monitoria NAPNE; VALOR MENSAL: R$ 400,00\nPROGRAMA/PROJETO: PIBIC; VALOR MENSAL: R$ 400,00\nPROGRAMA/PROJETO: PIBIC JR; VALOR MENSAL: R$ 300,00\nPROGRAMA/PROJETO: PIBIC IT; VALOR MENSAL: R$ 400,00\nPROGRAMA/PROJETO: PIBIC JR IT; VALOR MENSAL: R$ 300,00\nPROGRAMA/PROJETO: Projeto de Extensão PNAES; VALOR MENSAL: Com base na demanda e dotação orçamentária\nQUADRO II – VALORES DO AUXÍLIO FINANCEIRO\nPROGRAMA/PROJETO: PROJETO; VALOR MENSAL: VALOR\nPROGRAMA/PROJETO: Visita técnica; VALOR MENSAL: 50,00 a diária (cidades do interior do Piauí) 80,00 a diária (Teresina) 100,00 a diária (demais capitais e outras regiões)\nPROGRAMA/PROJETO: Evento acadêmico; VALOR MENSAL: Com base na demanda e dotação orçamentária\nIII- Necessidades Específicas: apoio às atividades de inclusão social a estudantes com",
-      "n_tokens": 447
+      "n_tokens": 447,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -503,7 +525,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS\nPROGRAMA/PROJETO: Evento acadêmico; VALOR MENSAL: Com base na demanda e dotação orçamentária\nIII- Necessidades Específicas: apoio às atividades de inclusão social a estudantes com\nnecessidades específicas3.",
-      "n_tokens": 54
+      "n_tokens": 54,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -517,7 +540,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção I – Do Atendimento ao Estudante\nArt. 7º Alimentação Estudantil: tem como objetivo oportunizar aos estudantes o\natendimento às necessidades básicas de alimentação, de forma gratuita, através da utilização do\nRestaurante Estudantil. Para tanto, propõe:\nI - garantir o fornecimento de uma alimentação equilibrada/balanceada e saudável para a\ncomunidade estudantil, por meio dos restaurantes institucionais, com a supervisão de um\nNutricionista, contribuindo para permanência dos estudantes nos campi; e\nII - promover a saúde alimentar dos estudantes e o desenvolvimento de hábitos alimentares\nsaudáveis.\nParágrafo único. As ações referentes ao funcionamento dos restaurantes institucionais nos\ncampi serão acompanhadas pelo Nutricionista, que deverá informar sobre os quantitativos e gastos\nregistrando-os mensalmente no Sistema de Fluxo de Atendimento ao Estudante - SIFAE.",
-      "n_tokens": 173
+      "n_tokens": 173,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -531,7 +555,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção I – Do Atendimento ao Estudante\nArt. 8º Assistência à Saúde do Estudante: tem como foco central a promoção e a prevenção\nda saúde, na perspectiva da educação em saúde por meio da adoção de hábitos de vida saudáveis,\ncolaborando com o bem-estar físico, psíquico e social dos estudantes. Para tanto, propõe:\nI - fomentar o protagonismo estudantil na prevenção e promoção da saúde;\nNesta Política entende-se por Estudantes com Necessidades Educacionais Específicas, àqueles que têm impedimentos de\nlongo prazo, de natureza física, mental, intelectual ou sensorial, discentes com transtornos globais do desenvolvimento,\ncom altas habilidades/superdotação e transtornos funcionais específicos como: dislexia, disortografia, disgrafia,\ndiscalculia, transtorno de atenção e hiperatividade e que necessitam de ações específicas e adequadas que possam\nfacilitar as suas dificuldades frente ao processo de ensino-aprendizagem, segundo a Política Nacional de Educação\nEspecial (BRASIL, 2008).\nII- ofertar assistência médica, odontológica e psicológica para atendimento básico dos\nalunos regularmente matriculados;\nIII- realizar os encaminhamentos necessários à Rede de Saúde Pública ou Privada;\nIV– incentivar a cultura de paz, prevenindo as diferentes expressões de violência;\nV – prevenir o uso e/ou abuso de álcool e outras drogas;\nVI – abordar questões relativas à sexualidade e à prevenção das DSTs/HIV/AIDS;\nVII – inserir no cotidiano educacional questões relativas à saúde mental; e\nVIII - identificar e investigar as condições de saúde dos estudantes.\nParágrafo único. As ações referentes ao funcionamento do Departamento de Saúde/Setor de\nSaúde nos campi serão acompanhadas por um profissional responsável da área, que deverá\ninformar os quantitativos e gastos, registrando-os mensalmente no Sistema de Fluxo de\nAtendimento ao Estudante – SIFAE.",
-      "n_tokens": 411
+      "n_tokens": 411,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -545,7 +570,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção I – Do Atendimento ao Estudante\nArt. 9º Acompanhamento e Suporte ao Ensino: tem como objetivo a orientação educacional,\nno sentido de preparar o estudante para enfrentar os desafios cotidianos da vida acadêmica e atuar\ncomo protagonista do seu processo educativo, considerando as diversidades de gênero, raça, etnia,\nreligião e renda. Para tanto, propõe:\n§ 1º O acompanhamento dos beneficiários será realizado pela Coordenação de Assistência\nEstudantil/Comissão de Assistência Estudantil dos campi, com auxílio das Coordenações de Curso,\nEquipe Pedagógica, NAPNE, Coordenação de Saúde e demais setores que prestam atendimento ao\nestudante.\n§ 2º Os atendimentos prestados aos estudantes serão registrados no Sistema de Fluxo de\nAtendimentos ao Estudante (SIFAE) continuamente, pelos respectivos profissionais.\n§ 3º O acompanhamento será realizado conforme segue:\nI - identificação dos índices de frequência dos estudantes às aulas, por meio de:\na) levantamento da frequência mensal em sistema utilizado, atas de Conselhos de Classe e\nencaminhamentos e/ou demandas dos setores dos campi, estudantes, pais e/ou responsáveis.\nII - identificação das dificuldades que interferem no processo de ensino-aprendizagem, por\nmeio de:\na) pesquisa do perfil socioeducacional dos ingressantes; e\nb) levantamento de dados do rendimento acadêmico bimestral no boletim acadêmico e por\nencaminhamentos dos setores dos campi, estudantes e responsáveis.\nIII – promoção de atividades de apoio e de orientação pedagógica, psicossocial e de saúde\nque estimulem a permanência dos estudantes na Instituição, por meio de:\na) atendimento pedagógico, psicológico, social, nutricional, médico, odontológico e de\nenfermagem;\nb) atividades socioeducativas;\nc) atendimento docente;\nd) monitorias; e\ne) Programa de Atendimento ao Estudante Ingressante (PRAEI).\nIV - mobilizar as famílias para que participem do processo educativo dos estudantes, por\nmeio de:\na) reunião com pais e/ou responsáveis; e",
-      "n_tokens": 450
+      "n_tokens": 450,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -559,7 +585,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção I – Do Atendimento ao Estudante\ne) Programa de Atendimento ao Estudante Ingressante (PRAEI).\nIV - mobilizar as famílias para que participem do processo educativo dos estudantes, por\nmeio de:\na) reunião com pais e/ou responsáveis; e\nb) atendimento pedagógico, psicológico e social.",
-      "n_tokens": 58
+      "n_tokens": 58,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -573,7 +600,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção I – Do Atendimento ao Estudante\nArt. 10. Apoio à Organização Política Estudantil: refere-se a ações que procuram estimular a\nparticipação de estudantes nas suas instâncias de caráter representativo do IFPI, nos espaços de\ncontrole social da instituição, com vistas à promoção de uma gestão participativa.",
-      "n_tokens": 61
+      "n_tokens": 61,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -587,7 +615,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 11. O Programa de Acolhimento ao Estudante Ingressante – PRAEI, regulamentado pela\nResolução 51/2013, propõe acolher o aluno ingressante no Ensino Médio Integrado nas suas\nespecificidades e principalmente nas suas dificuldades de aprendizagem, como forma de promover\no seu êxito e sua permanência.\n§ 1º Objetiva minimizar deficiências em relação à aprendizagem de conteúdos fundamentais\nda Educação Básica nas disciplinas de Matemática, Física, Química e Língua Portuguesa, com vistas a\nfavorecer um melhor desempenho acadêmico.\n§ 2º As ações referentes ao funcionamento do PRAEI nos campi serão acompanhadas pela\nDiretoria de Ensino/Coordenação Pedagógica, que deverá informar junto ao Sistema de Fluxo de\nAtendimento ao Estudante em Vulnerabilidade Social (SIFAE) o quantitativo de atendimento e as\ndespesas de pagamento mensal dos monitores, bem como apresentar os resultados do Programa\njunto à Pró-reitoria de Ensino - PROEN.",
-      "n_tokens": 211
+      "n_tokens": 211,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -601,7 +630,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 12. Monitoria de Ensino, regulamentada pela Resolução 12/2016, é desenvolvida como\nestratégia institucional para a melhoria do processo ensino-aprendizagem, através de experiências\npedagógicas e cooperação mútua entre estudantes e docentes com finalidade de fortalecer a\narticulação entre teoria e prática, além de favorecer a integração curricular em seus diferentes\naspectos. A monitoria de ensino é uma atividade discente que auxilia o professor, monitorando\ngrupos de estudantes em projeto acadêmico ou com dificuldade de aprendizagem.\n§ 1º As ações referentes ao funcionamento das Monitorias nos campi serão acompanhadas\npela Diretoria de Ensino/Coordenação Pedagógica, que deverá informar, junto ao Sistema de Fluxo\nde Atendimento ao Estudante em Vulnerabilidade Social (SIFAE), o quantitativo de atendimento e as\ndespesas de pagamento mensal dos monitores, bem como apresentar os resultados do Programa\njunto à Pró-reitoria de Ensino - PROEN.\n§ 2º A seleção dos monitores ocorrerá através de editais ou processos seletivos sob a\ngerência da Pró-reitoria de Ensino e Diretoria de Ensino dos campi.",
-      "n_tokens": 234
+      "n_tokens": 234,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -615,7 +645,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 13. Monitoria NAPNE: é uma atividade discente desenvolvida como estratégia\ninstitucional para a melhoria do processo ensino-aprendizagem dos estudantes com necessidades\nespecíficas, matriculados nos cursos presenciais, auxiliando na comunicação dos conteúdos\nministrados pelos docentes em sala de aula dos cursos e/ou disciplinas ofertadas pelo campus.\n§ 1º As ações referentes ao funcionamento da Monitoria NAPNE nos campi serão\nacompanhadas pela Diretoria de Ensino/NAPNE, devendo informar junto ao Sistema de Fluxo de\nAtendimento ao Estudante (SIFAE) o quantitativo de atendimento e as despesas de pagamento\nmensal dos monitores, bem como apresentar os resultados do Programa junto à Pró-reitoria de\nEnsino - PROEN.\n§ 2º A seleção dos monitores ocorrerá através de Editais ou processos seletivos sob a\ngerência da Pró-reitoria de Ensino e Diretoria de Ensino/NAPNE dos campi.",
-      "n_tokens": 196
+      "n_tokens": 196,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -629,7 +660,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 14. Programas Institucionais de Iniciação Científica – regulamentados pela Resolução nº\n24/2019, permitem colocar os estudantes de cursos técnicos e de graduação em contato direto com\na atividade científica e de pesquisa. Nesse processo, espera-se proporcionar ao estudante bolsista,\norientado por pesquisador qualificado, a aprendizagem de técnicas e métodos de pesquisa, bem\ncomo estimular o desenvolvimento do pensar cientificamente e da criatividade, decorrentes das\ncondições criadas pelo confronto direto com os problemas de pesquisa.\n§ 1º São Programas Institucionais de Iniciação Científica:\nI - Programa Institucional de Bolsas de Iniciação Científica (PIBIC): vinculado à área\nestratégica de pesquisa, sua finalidade é incentivar a participação de estudantes em projetos de\npesquisa. Participam dele estudantes do Ensino Superior;\nII - Programa Institucional de Bolsas de Iniciação Científica Júnior (PIBIC JR): vinculado à área\nestratégica de pesquisa, sua finalidade é incentivar a participação de estudantes em projetos de\npesquisa. Participam estudantes do Ensino Médio Integrado e Técnico Concomitante/Subsequente;\nIII - Programa Institucional de Bolsas de Iniciação Científica em Inovação Tecnológica do IFPI\n(PIBIC IT): é voltado para o desenvolvimento do pensamento científico em Inovação Tecnológica.\nParticipam estudantes do Ensino Superior; e\nIV - Programa Institucional de Bolsas de Iniciação Científica Júnior em Inovação Tecnológica\ndo IFPI (PIBIC Jr IT): é voltado para o desenvolvimento do pensamento científico em Inovação\nTecnológica com a participação de estudantes do Ensino Médio Integrado e Técnico\nConcomitante/Subsequente.\n§ 2º A participação dos estudantes nos Projetos PIBIC/PIBIC Jr./PIBIC IT e PIBIC Jr IT ocorrerá\natravés de editais ou processos seletivos sob a responsabilidade da Pró-Reitoria de Pesquisa.\n§ 3º As ações referentes aos Projetos de Iniciação Científica serão gerenciadas pela Pró-",
-      "n_tokens": 435
+      "n_tokens": 435,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -643,7 +675,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\natravés de editais ou processos seletivos sob a responsabilidade da Pró-Reitoria de Pesquisa.\n§ 3º As ações referentes aos Projetos de Iniciação Científica serão gerenciadas pela Pró-\nReitoria de Pesquisa que deverá informar anualmente à Pró-Reitoria de Extensão/Pró-Reitoria de\nAdministração as despesas de pagamento dos estudantes bolsistas, bem como apresentar os\nresultados dos respectivos projetos.\n§ 4º As ações referentes aos Projetos de Iniciação Científica nos campi serão executadas e\nacompanhadas pelas Coordenações de Pesquisa/Núcleo de pesquisa que deverão informar\nanualmente à Pró-Reitoria de Pesquisa as despesas de pagamento dos estudantes bolsistas\nenvolvidos, bem como apresentar os resultados dos respectivos projetos.\n§ 5º As informações sobre os quantitativos e gastos deverão ser registrados mensalmente no\nSistema de Fluxo de Atendimento ao Estudante – SIFAE, pela diretoria/coordenação de pesquisa do\ncampus.\n§ 6º Caso sejam implementados outros programas dessa natureza, deverão ser incorporados\na esta Política.",
-      "n_tokens": 230
+      "n_tokens": 230,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -657,7 +690,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 15. Projetos de Extensão da AE: têm o objetivo de contribuir para a formação acadêmica,\nprofissional e cidadã do estudante, viabilizando a participação efetiva de estudantes em Projetos de\nExtensão que venham intervir para o benefício da comunidade externa do IFPI, bem como para o\ncrescimento acadêmico do estudante.\n§ 1º A participação dos estudantes nos Projetos de Extensão da AE ocorrerá através de\neditais ou processos seletivos sob a responsabilidade da Diretoria de Extensão e/ou Coordenação de\nExtensão.\n§ 2º Os projetos de extensão a que se refere o caput deste artigo são aqueles cujos recursos\nsão oriundos do Programa Nacional de Assistência Estudantil – PNAES.",
-      "n_tokens": 160
+      "n_tokens": 160,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -671,7 +705,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 16. Projetos de Visitas Técnicas: são os que preveem a participação do estudante em\nvisitas técnicas ocorridas em território nacional que apresentam uma relação teórico-prática do\nensino a partir de experiência em outras instituições e/ou espaços educativos, atendendo às\nnecessidades dos respectivos cursos, proporcionando a troca de experiência e/ou enriquecimento\ncurricular. Refere-se ao auxílio financeiro aos estudantes, a fim de subsidiar sua participação nas\nrespectivas visitas.\n§ 1º Os Projetos de Visitas Técnicas são propostos pelos docentes responsáveis pelo\nacompanhamento dos estudantes durante as visitas. O fluxo do procedimento para realização da\nvisita técnica ocorre conforme Resolução 062/2014/CONSUP.\n§ 2º As ações referentes a Visitas Técnicas nos campi serão acompanhadas pela\nDiretoria/Coordenação de Extensão, que deverá informar sobre os quantitativos e gastos\nregistrando-os mensalmente no Sistema de Fluxo de Atendimento ao Estudante – SIFAE.\n§ 3º O valor do auxílio financeiro referido no Art. 6º, § 2º, pago ao estudante em visita\ntécnica, com recurso da Assistência Estudantil equivale a um subsídio, como forma de apoio\nmonetário concedido pelo Instituto Federal do Piauí, no sentido de fomentar o desenvolvimento de\numa determinada atividade.\n§ 4º O valor do auxílio financeiro da visita técnica, estabelecido no Quadro II, refere-se ao\nvalor pago por dia ao estudante, quando este contar com o apoio no deslocamento através do\ntransporte institucional.\n§ 5º Quando não houver disponibilidade de transporte para o estudante em visita técnica, o\ncampus poderá complementar o auxílio financeiro, para subsidiar as passagens garantindo seu\ndeslocamento.",
-      "n_tokens": 360
+      "n_tokens": 360,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -685,7 +720,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção II – Do Desenvolvimento Técnico-Científico\nArt. 17. Participação em Eventos Acadêmicos: objetiva fortalecer e incentivar a formação\nacadêmica por meio de incentivo à participação do estudante, em eventos de caráter técnico-\ncientífico, culturais e/ou desportivos realizados no território nacional, que apresentam uma relação\nteórico-prática com a área de formação do estudante.\n§ 1° Para participação em eventos acadêmicos, o estudante receberá auxílio financeiro,\nconforme discriminado no Quadro II, que poderá ser utilizado para viabilização de inscrição no\nevento, confecção de banner para apresentação de trabalhos, deslocamento, alimentação ou\nhospedagem.\n§ 2º Considerar-se-á, para o recebimento do auxílio financeiro, o estudante que se enquadrar\nem um dos seguintes critérios:\nI - representar o IFPI através de apresentação de trabalhos técnico-científicos;\nII - representar o IFPI em eventos desportivos; e\nIII - representar o IFPI em eventos culturais.\n§ 3º Para participação em Eventos Acadêmicos, o professor orientador deverá requerer o\nauxílio financeiro para o estudante, através de abertura de processo junto ao protocolo do campus,\napresentando os devidos documentos comprobatórios da participação do estudante nos referidos\neventos indicados nas alíneas do § 2º.\n§ 4º O processo é direcionado à Coordenação do curso tramitando nos demais setores do\nEnsino, na Direção-Geral, na Extensão e na administração, para fins de pagamento do auxílio.\n§ 5º Realizada a participação, o estudante deverá entregar cópia de seu certificado de\napresentação de trabalho na Coordenação de Curso que encaminhará ao setor de Administração\npara finalização do processo.\n§ 6º A Coordenação de Extensão deverá informar sobre os quantitativos e gastos referentes à\nparticipação do estudante em eventos, registrando-os mensalmente no Sistema de Fluxo de\nAtendimento ao Estudante – SIFAE.\n§ 7º O auxílio financeiro está condicionado à dotação orçamentária do campus.",
-      "n_tokens": 421
+      "n_tokens": 421,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -699,7 +735,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção III – Das Necessidades Específicas\nArt. 18. Tem por finalidade garantir aos estudantes com necessidades específicas, conforme\nitem III do Art. 6º, as condições específicas que permitam o acompanhamento das atividades de\nensino, pesquisa e extensão na Instituição, em conformidade com a Política de Diversidade e\nInclusão do IFPI.\nParágrafo único. As ações a que se refere o caput deste artigo serão operacionalizadas pelo\nNúcleo de Atendimento às Pessoas com Necessidades Específicas – NAPNE em conjunto com\nsetores afins.",
-      "n_tokens": 109
+      "n_tokens": 109,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -713,7 +750,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção I – DOS PROGRAMAS UNIVERSAIS / Subseção III – Das Necessidades Específicas\nArt. 19. São critérios para participar dos Programas Universais, da Política de Assistência\nEstudantil do IFPI:\nI – estar regularmente matriculado; e\nII- apresentar frequência mínima de 75% do total das aulas.\n§ 1º Além desses critérios, deverão também apresentar coeficiente de rendimento\nacadêmico satisfatório os estudantes selecionados para o recebimento de benefícios dos Programas\ne Projetos de Desenvolvimento Técnico Científico como PRAEI, Monitorias, PIBIC, PIBIC Jr, PIBIC IT,\nPIBIC IT Jr e Projetos de Extensão PNAES, para que se mantenham nos programas.\n§ 2º Serão observados, também, os critérios estabelecidos nos editais específicos dos\nprogramas acima referidos.",
-      "n_tokens": 164
+      "n_tokens": 164,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -727,7 +765,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 20. O Programa de Atendimento ao Estudante em Vulnerabilidade Social (PAEVS) é\ndirecionado ao estudante que se encontra em situação de vulnerabilidade social. Este Programa\nsurgiu frente à “necessidade de viabilizar a igualdade de oportunidades, contribuir para melhoria do\ndesempenho acadêmico e agir, preventivamente, nas situações de retenção e evasão decorrentes da\ninsuficiência de condições financeiras” (Parágrafo Único do Art. 4º, Decreto 7.234, de 19 de julho de\n2010) e agravantes sociais (BRASIL, 2010).\n§ 1º São critérios para ingressar no Programa de Atendimento ao Estudante em\nVulnerabilidade Social:\nI – estar regularmente matriculado;\nII – possuir renda familiar per capita de até um salário mínimo e meio;\nIII- apresentar condições de vulnerabilidade social; e\nIV- estar na iminência de evasão escolar em razão das condições socioeconômicas.\n§ 2º Para permanência do estudante no Programa de Atendimento ao Estudante em\nVulnerabilidade Social, obrigatoriamente ele passará por uma reavaliação feita pela\ncoordenação/comissão de Assistência Estudantil, na qual serão consideradas algumas condições,\nentre elas:\nI – manter os critérios para ingressar, conforme discriminado no § 1º;\nII - possuir frequência mínima de 75% das aulas, de acordo com a forma/modalidade de\nensino, conforme orienta a Organização Didática;\nIII - estar regularmente matriculado, cursando duas disciplinas ou mais;\nIV - ter participado de atendimentos, espontaneamente ou quando convocado, junto à\nCoordenação/Comissão de Assistência Estudantil ou de outras ações promovidas por esta;\nV - cumprir seus deveres condizentes com a organização didática; e\nVI - apresentar compromisso com o processo educacional, tendo buscado serviços que\nfavoreçam o processo de aprendizagem, como PRAEI, monitoria, atendimento pedagógico e/ou\npsicológico, e atividades extraclasses, dentre outros, com vistas à evolução no rendimento\nacadêmico.",
-      "n_tokens": 447
+      "n_tokens": 447,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -741,7 +780,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nfavoreçam o processo de aprendizagem, como PRAEI, monitoria, atendimento pedagógico e/ou\npsicológico, e atividades extraclasses, dentre outros, com vistas à evolução no rendimento\nacadêmico.\n§ 3º Em caso de inassiduidade, ocorrerá suspensão de pagamentos de benefícios referentes\nao período em que houver faltas não justificadas, devendo ainda o estudante passar por processo\nextraordinário de reavaliação para permanência no programa.\n§ 4º Caso seja transferido para outro campus, o estudante considerará a análise\nsocioeconômica do campus de origem; entretanto, a continuidade do benefício estará condicionada\nà disponibilidade de recurso financeiro.\n§ 5º Se for desligado, o estudante somente retornará ao Programa se contemplado em novo\nprocesso de seleção.\n§ 6º Caso mude de curso, o estudante deverá passar por reavaliação extraordinária da\ncomissão de assistência estudantil para continuidade ou não do benefício.\n§ 7º Se o estudante beneficiário com Benefício Atleta ou Cultura interromper suas atividades\ndesportivas ou culturais, passará por uma reavaliação extraordinária da Comissão de Assistência\nEstudantil para sua continuidade no PAEVS pelo Benefício Permanente.\n§ 8º Nos casos em que o estudante beneficiário com Benefício Permanente iniciar atividades\ndesportivas ou culturais, ele passará por uma reavaliação extraordinária da Comissão de Assistência\nEstudantil que analisará a possibilidade de mudança para o Benefício Atleta ou Cultura, conforme\ndisponibilidade orçamentária.",
-      "n_tokens": 332
+      "n_tokens": 332,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -755,7 +795,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 21. O Programa de Atendimento ao Estudante em Vulnerabilidade Social é\nimplementado através de fomento, denominado benefício, repassado ao estudante de forma direta\nou indireta.\nParágrafo único. Os benefícios são divididos da seguinte forma: Benefício Permanente,\nBenefício Eventual, Benefício Atleta, Benefício Cultura e Benefício Moradia Estudantil.",
-      "n_tokens": 86
+      "n_tokens": 86,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -769,7 +810,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 22. Do Benefício Permanente: trata-se de benefício concedido ao estudante durante o\npercurso acadêmico, a partir do resultado do processo seletivo por edital sendo reavaliado no final\ndo período letivo ou no início do período letivo subsequente, pela Coordenação/Comissão de\nAssistência Estudantil, conforme orienta o parágrafo 2º do art. 20.\n§ 1º Estudante identificado pela Comissão de Assistência Estudantil em situação de extrema\nvulnerabilidade social, que não esteja sendo atendido pelo PAEVS, extraordinariamente será\nanalisada sua situação pelo Serviço Social para possível inserção no programa, por meio de abertura\nde processo.\n§ 2º O benefício permanente obedecerá aos seguintes valores: R$ 100,00 (cem reais), R$ 150\n(cento e cinquenta reais), R$ 200 (duzentos reais), R$ 300 (trezentos reais) e R$ 400,00\n(quatrocentos reais), estabelecidos a partir de análise socioeconômica, considerando a renda per\ncapita familiar e os agravantes sociais4.\n§ 3º A identificação do estudante que se enquadra nesse perfil será diagnosticada através de\nestudo socioeconômico, realizado por Assistente Social.\n§ 4º O ingresso de estudantes por meio do sistema de cotas será considerado, para efeito de\nanálise socioeconômica, um indicador de agravante social.\n§ 5º No processo de reavaliação também será analisada a disponibilidade de recursos para\nfins de ajuste nos valores dos respectivos benefícios, conforme sinaliza o art. 57 desta Política.\n4Para efeitos da Política de Assistência Estudantil do IFPI, agravantes sociais correspondem às situações de\nordem biopsicossocial, econômica, cultural e política que interferem no contexto de sociabilidade do\nestudante, tais como: alimentação – despesas com alimentação, falta de alimentação; transporte – despesas\nde deslocamento (urbano ou rural), tipo de transporte; moradia – situação de habitabilidade; Saúde –\nnecessidade de gastos ou cuidados com saúde física ou mental (gastos próprios ou de familiar);",
-      "n_tokens": 439
+      "n_tokens": 439,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -783,7 +825,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nde deslocamento (urbano ou rural), tipo de transporte; moradia – situação de habitabilidade; Saúde –\nnecessidade de gastos ou cuidados com saúde física ou mental (gastos próprios ou de familiar);\ndependência química (família ou aluno); transtornos emocionais, psicológicos na família ou no aluno;\nsituação familiar – composição, desagregação, violência, pessoas com deficiência; condições de trabalho\n(família ou do aluno); cotistas - rede pública, pessoas com deficiência, etnia, raça e cor; outros.\n§ 6º Considera-se percurso acadêmico, nesta política, o período de aulas em conformidade\ncom o tempo de duração do curso registrado no Projeto Pedagógico de Curso (PPC) acrescido de 02\n(dois) semestres.\n§ 7º O percurso acadêmico de que trata o parágrafo 6º terá como base a matrícula do curso\nque originou sua inserção no processo de seleção.\n§ 8º Exclui-se, para o recebimento do benefício, o período de férias escolar, exceto nos casos\nem que, após avaliação socioeconômica, seja imprescindível a manutenção do pagamento do\nbenefício neste período.\n§ 9º Ao estudante atendido pelos Programas de Atendimento ao Estudante em\nVulnerabilidade Social, conforme previsto na Política de Assistência Estudantil, que se encontra em\nsituação de atendimento domiciliar e/ou atestado médico será garantida a permanência de seu\natendimento pelos referidos programas.",
-      "n_tokens": 316
+      "n_tokens": 316,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -797,7 +840,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 23. Benefício Atleta: corresponde ao repasse financeiro ao estudante atleta, como\nincentivo a sua participação em atividades desportivas de representação do IFPI, oportunizando a\nsua socialização e fomentando as suas potencialidades.\nParágrafo único. O Benefício Atleta será concedido, a partir do resultado do processo\nseletivo por edital, ao estudante durante seu percurso acadêmico e enquanto comprovar\nsemestralmente a sua participação em atividades desportivas de representação do IFPI e será\nconcedido e reavaliado sob as mesmas condições exigidas para o Benefício Permanente, conforme\norientam os parágrafos 1º e 2º do art. 20.",
-      "n_tokens": 144
+      "n_tokens": 144,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -811,7 +855,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 24. Benefício Cultura: corresponde ao repasse financeiro ao estudante, como incentivo a\nsua participação em atividades culturais de representação do IFPI, oportunizando a sua socialização\ne fomentando as suas potencialidades.\nParágrafo único. O Benefício Cultura será concedido, a partir do resultado do processo\nseletivo por edital, ao estudante durante seu percurso acadêmico e enquanto comprovar a sua\nparticipação em atividades culturais de representação do IFPI e será concedido e reavaliado com as\nmesmas condições exigidas para o Benefício Permanente, conforme orientam os parágrafos 1º e 2º\ndo art. 20.",
-      "n_tokens": 134
+      "n_tokens": 134,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -825,7 +870,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 25. A seleção dos candidatos aos benefícios Atleta e Cultura será realizada por meio de\nprocesso seletivo, desde que sejam considerados os critérios de análise socioeconômica e\nvulnerabilidade, conforme estabelecido no Art. 22 e comprovação da participação do estudante em\natividades desportivas ou culturais.",
-      "n_tokens": 62
+      "n_tokens": 62,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -839,7 +885,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 26. O valor dos benefícios de que trata os artigos 23 e 24 obedecerá à escala de valores\nestabelecidos no art. 22.",
-      "n_tokens": 27
+      "n_tokens": 27,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -853,7 +900,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 27. Benefício Moradia Estudantil: trata-se de recursos financeiros repassados aos campi,\npara assegurar o funcionamento e a manutenção da moradia ou alojamento estudantil nos campi\nque já dispõem desse serviço ou para aqueles que, dependendo da disponibilidade de recurso\nfinanceiro, estrutura física e recursos humanos, comprovar tal necessidade junto à Reitoria.\n§ 1º Os estudantes alojados são, obrigatoriamente, migrantes em vulnerabilidade\nsocioeconômica e são selecionados através de edital ou processo seletivo de acordo com o número\nde vagas oferecidas e será concedido e reavaliado sob as mesmas condições exigidas para o\nBenefício Permanente, conforme orientam os parágrafos 1º e 2º do Art. 20.\n§ 2º O acompanhamento dos estudantes alojados será realizado através da Comissão de\nAssistência Estudantil com a participação da família desses discentes e, quando necessário, por\nórgãos de defesa da criança e do adolescente.\n§ 3º A moradia estudantil será regida por estatuto próprio devendo estudantes e familiares\nassumir a responsabilidade pela permanência e obediência às regras de convivência mediante\nassinatura de termo de compromisso.\n§ 4º Os alojamentos obrigatoriamente deverão ser organizados em sua estrutura física para\nconvivência separada por sexo feminino ou masculino.\n§ 5º Ao estudante contemplado com os demais benefícios do Programa de Atendimento ao\nEstudante em Vulnerabilidade Social poderá ser concedido o Benefício Moradia Estudantil.",
-      "n_tokens": 324
+      "n_tokens": 324,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -867,7 +915,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 28. Benefício Eventual: disponibilizado ao estudante que vivencia situação extraordinária\nde vulnerabilidade socioeconômica agravante que possa interferir no contexto acadêmico. O\nbenefício busca suprir necessidades temporárias e urgentes de materiais que sejam de apoio ao\ndesenvolvimento das atividades educacionais, bem como de acesso a serviços.\n§ 1º A concessão do Benefício Eventual está condicionada aos seguintes requisitos:\nI - disponibilidade de recursos financeiros para tal fim;\nII - comprovação de que o estudante possui renda per capita familiar de até meio salário\nmínimo;\nIII - apresentação de documentos comprobatórios que justifiquem a necessidade do\nbenefício;\nIV - relevância do benefício solicitado para o desenvolvimento acadêmico do estudante; e\nV – atendimento aos incisos I, III e IV do § 1º, do art. 20;\n§ 2º Excepcionalmente através desse benefício, poderão ser concedidos recursos para\ncompra de medicamentos ou gêneros alimentícios, mediante atendimento aos seguintes requisitos:\nI – apresentação de receita médica e/ou relatórios atualizados e o parecer favorável do\nserviço médico do IFPI;\nII – expiração da possibilidade da concessão do recurso através da rede socioassistencial e\nconsiderando a urgência da solicitação para não prejudicar o estudante em suas atividades\nacadêmicas; e\nIII – disponibilidade de recursos financeiros.\n§ 3º A solicitação do Benefício Eventual deverá ser feita pelo requerente ou representante\nlegal, no caso de o estudante ter idade inferior a 18 anos, através de abertura de processo\nendereçado ao Serviço Social de cada campus, obedecendo às seguintes orientações:\nI - preencher formulário próprio especificando a demanda que possibilite ao estudante\nefetiva execução de suas atividades acadêmicas; e\nII – apresentar os documentos que se façam necessários ao seu pleito;\n§ 4º No caso de recebimento do recurso financeiro, o estudante deverá apresentar notas\nfiscais referentes aos recursos liberados, no prazo máximo de 30 dias. Em caso de pendência, o\nestudante ficará impossibilitado de renovar a matrícula até regularizar sua situação.",
-      "n_tokens": 441
+      "n_tokens": 441,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -881,7 +930,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nfiscais referentes aos recursos liberados, no prazo máximo de 30 dias. Em caso de pendência, o\nestudante ficará impossibilitado de renovar a matrícula até regularizar sua situação.\n§ 5º Ao estudante contemplado com os demais benefícios do Programa de Atendimento ao\nEstudante em Vulnerabilidade Social poderá ser concedido o Benefício Eventual.",
-      "n_tokens": 73
+      "n_tokens": 73,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -895,7 +945,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 29. Não será permitido ao estudante o acúmulo de recebimento de benefício/projeto,\ncujo recurso seja oriundo do Programa Nacional de Assistência Estudantil – PNAES, devendo o\nestudante, neste caso, fazer a opção por sua participação em apenas um, exceto nos casos previstos\nno Art. 27, § 5º e no Art. 28, § 5º.\n§ 1º Identificado o acúmulo de benefícios, o estudante será notificado para que faça a opção\npor um deles. Uma vez ciente da notificação e não efetuar a sua opção, o estudante será\nautomaticamente desligado dos benefícios.\n§ 2º Quanto ao acúmulo de benefícios ou bolsas cujos recursos NÃO sejam oriundos do\nPNAES, deve-se respeitar a normativa do programa ou edital que o estudante está pleiteando.",
-      "n_tokens": 182
+      "n_tokens": 182,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -909,7 +960,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 30. São critérios para o desligamento do estudante para recebimento de\nbenefícios/auxílio financeiro:\nI - trancar matrícula ou evadir-se da escola;\nII- cometer ato indisciplinar sobre o qual seja aplicada a penalidade de suspensão e\ncancelamento de matrícula de acordo com a Organização Didática da Instituição; e\nIII - permanecer na reiterada falta sem justificativa.",
-      "n_tokens": 87
+      "n_tokens": 87,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -923,7 +975,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO V – DA ORGANIZAÇÃO DOS PROGRAMAS | Seção II – DO PROGRAMA DE ATENDIMENTO AO ESTUDANTE EM VULNERABILIDADE SOCIAL\nArt. 31. A reprovação do estudante, no período letivo vigente, será considerada critério para\ndesligamento no Programa se:\nI - for caso de reincidência de reprovação por notas; ou\nII - for caso de reprovação por faltas sem justificativas; ou\nIII - for acompanhada por ocorrência de ato indisciplinar, com aplicação da penalidade de\nsuspensão ou cancelamento de matrícula durante o período letivo vigente; ou\nIV - for verificado pela Comissão que ocorreu a reprovação concomitantemente ao\ndescumprimento das demais condicionalidades para permanência no Programa.\n§ 1º O Art. 31 será aplicado somente quando esgotadas todas as estratégias de\nacompanhamento pela equipe multiprofissional, com a ciência dos pais ou responsáveis, no caso de\no estudante ter idade inferior a 18 anos.\n§ 2º A qualquer tempo, a seu interesse, o estudante poderá solicitar seu desligamento da\nPolítica.\n§ 3º Caso seja desligado do benefício, o estudante deverá passar por novo processo de\nseleção para sua reinserção em benefícios.",
-      "n_tokens": 227
+      "n_tokens": 227,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -937,7 +990,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO\nArt. 32. A Política de Assistência Estudantil do IFPI será gerenciada pela Diretoria de\nAssistência Estudantil vinculada diretamente à Pró-Reitoria de Extensão e, vinculada à referida\nDiretoria, estará uma Coordenação de Assistência Estudantil.",
-      "n_tokens": 64
+      "n_tokens": 64,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -951,7 +1005,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO\nArt. 33. Nos campi, a Política de Assistência Estudantil do IFPI será executada por uma\nCoordenação de Assistência Estudantil, conforme disposição de função gratificada ou por uma\nComissão de Assistência Estudantil, nomeada por meio de portaria pela Diretoria-Geral.\n§ 1º A Comissão de Assistência Estudantil será vinculada à Diretoria-Geral. Nos campi que\ninstituíram a Coordenação de Assistência Estudantil, ela também será vinculada à Diretoria-Geral,\nexceto no campus em que houver uma Diretoria de Extensão. Nesse caso, a referida Coordenação\nserá vinculada a essa Diretoria.\n§ 2º A Coordenação de Assistência Estudantil ou a Comissão de Assistência Estudantil deverá\nser preferencialmente presidida por um(a) Assistente Social e composta por, no mínimo, um(a)\nPedagogo(a) e um(a) Psicólogo(a).",
-      "n_tokens": 219
+      "n_tokens": 219,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -965,7 +1020,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção I – DA COMPETÊNCIA DA DIRETORIA DE ASSISTÊNCIA ESTUDANTIL\nArt. 34. A Diretoria de Assistência Estudantil é a unidade organizacional responsável por\nplanejar, desenvolver, orientar e monitorar a Política de Assistência Estudantil do IFPI.",
-      "n_tokens": 42
+      "n_tokens": 42,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -979,7 +1035,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção I – DA COMPETÊNCIA DA DIRETORIA DE ASSISTÊNCIA ESTUDANTIL\nArt. 35. Compete à Diretoria de Assistência Estudantil:\nI – definir e organizar as ações de assistência estudantil;\nII – estabelecer políticas e regras para concessão de benefícios de assistência estudantil;\nIII – planejar, orientar e monitorar metas estabelecidas pertinentes às alternativas relativas à\nPolítica de Assistência Estudantil;\nIV – identificar as prioridades, os recursos físicos, humanos e os materiais didático-\npedagógicos a serem utilizados na Política de Assistência Estudantil;\nV – monitorar dados e informações da área; e\nVI – desenvolver outras atribuições afins.",
-      "n_tokens": 132
+      "n_tokens": 132,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -993,7 +1050,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção II – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL\nArt. 36. A Coordenação de Assistência Estudantil é a unidade organizacional subordinada à\nDiretoria de Assistência Estudantil, responsável por planejar, organizar, executar, coordenar e\ncontrolar as atividades da Política de Assistência Estudantil.",
-      "n_tokens": 57
+      "n_tokens": 57,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1007,7 +1065,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção II – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL\nArt. 37. Compete à Coordenação de Assistência Estudantil na Diretoria de Assistência\nEstudantil:\nI – acompanhar a execução da Política de Assistência Estudantil;\nII– monitorar as ações de assistência estudantil que viabilizem a permanência e êxito dos\nestudantes do programa de vulnerabilidade socioeconômica;\nIII – propor as políticas e regras para concessão de assistência estudantil e outros;\nIV – coordenar e controlar as ações de caráter educativo e preventivo, viabilizando a\nsocialização de informações relacionadas aos direitos humanos junto à comunidade estudantil;\nV – estimular a implantação de parcerias de assistência estudantil, através de programas e\nprojetos de inclusão social;\nVI - coordenar e acompanhar os recursos necessários para a execução dos projetos e\nprogramas de assistência estudantil;\nVII – controlar as ações/atividades relativas à assistência estudantil junto às coordenações\nde AE nos campi;\nVIII - promover anualmente encontros para avaliação desta Política com as equipes das\nCoordenações/Comissões de Assistência Estudantil;\nIX – monitorar dados e informações da área; e\nX- desenvolver outras atribuições afins.",
-      "n_tokens": 254
+      "n_tokens": 254,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1021,7 +1080,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU COMISSÃO DE\nArt. 38. A Coordenação de Assistência Estudantil ou Comissão de Assistência Estudantil é,\nnos campi, responsável por organizar, executar, coordenar e controlar as atividades da Política de\nAssistência Estudantil.",
-      "n_tokens": 51
+      "n_tokens": 51,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1035,7 +1095,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU COMISSÃO DE\nArt. 39. Compete à Coordenação de Assistência Estudantil ou Comissão de Assistência\nEstudantil dos Campi:\nI – gerenciar as ações da Política de Assistência Estudantil;\nII– realizar o acompanhamento periódico da execução da Política de Assistência Estudantil\nnos campi;\nIII – realizar avaliação sistemática a fim de analisar os resultados de permanência e êxito\nescolar dos estudantes beneficiários do Programa de Vulnerabilidade socioeconômica desta Política;\nIV – elaborar Plano de Trabalho anual de ações na área da Assistência Estudantil;\nV – verificar e acompanhar a frequência mensal e o aproveitamento escolar bimestral dos\nusuários do Programa de Vulnerabilidade socioeconômica desta Política;\nVI – informar à Diretoria de Assistência Estudantil a demanda de recursos necessários para a\nexecução da Política de Assistência Estudantil;\nVII - encaminhar ao Setor de Contabilidade do campus folha de pagamento mensal dos\nestudantes beneficiários do Programa de Atendimento ao Estudante em Vulnerabilidade\nSocioeconômica;\nVIII – Informar periodicamente ao Setor de Contabilidade do campus a aplicação dos\nrecursos para a Assistência Estudantil;\nIX – prestar esclarecimentos sobre a Política de Assistência Estudantil no campus aos\nestudantes e demais membros da comunidade escolar;\nX - realizar periodicamente Fóruns de Assistência Estudantil nos campi com a participação da\ncomunidade estudantil, para fins de discussões das ações, avaliação e análise de novas propostas\npara a temática;\nXI – divulgar, junto à comunidade estudantil, os programas previstos na política de assistência\nestudantil;\nXII – acompanhar a execução do orçamento do Programa Nacional de Assistência Estudantil -\nPNAES;\nXIII - solicitar aos setores responsáveis a atualização de cadastro dos estudantes atendidos\npelos programas de assistência estudantil;\nXIV - articular os setores comprometidos com a exequibilidade da política de assistência\nestudantil;\nXV - elaborar relatórios dos programas em atividade em parceria com demais setores\nresponsáveis;",
-      "n_tokens": 439
+      "n_tokens": 439,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1049,7 +1110,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção III – DA COMPETÊNCIA DA COORDENAÇÃO DE ASSISTÊNCIA ESTUDANTIL OU COMISSÃO DE\npelos programas de assistência estudantil;\nXIV - articular os setores comprometidos com a exequibilidade da política de assistência\nestudantil;\nXV - elaborar relatórios dos programas em atividade em parceria com demais setores\nresponsáveis;\nXVI- dar visibilidade às ações desenvolvidas no campo da Assistência Estudantil na\nperspectiva de consolidá-la;\nXVII - planejar e executar o acompanhamento educacional e sociofamiliar dos estudantes; e\nXVIII – desenvolver outras atribuições afins.\nParágrafo único. A Coordenação de Assistência Estudantil ou a Comissão de Assistência\nEstudantil do campus encaminhará anualmente à Diretoria de Assistência Estudantil e à Pró-Reitoria\nde Extensão o quantitativo de estudantes atendidos por esta Política, bem como o resultado das\nações de permanência.",
-      "n_tokens": 179
+      "n_tokens": 179,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1063,7 +1125,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção IV – DOS RECURSOS HUMANOS\nArt. 40. A Coordenação de Assistência Estudantil/Comissão de Assistência Estudantil nos\ncampi operacionalizará os programas juntamente com uma equipe multiprofissional, podendo ser\ncomposta pelos seguintes profissionais:\nI – Assistente Social;\nII – Psicólogo;\nIII – Pedagogo;\nIV- Técnico em Assuntos Educacionais;\nV – Nutricionista;\nVI- Médico;\nVII – Enfermeiro;\nVIII – Odontólogo;\nIX – Docente; e\nX – outros profissionais de áreas afins",
-      "n_tokens": 113
+      "n_tokens": 113,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1077,7 +1140,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 41. O Serviço Social, no contexto educacional, atua na perspectiva da garantia dos\ndireitos dos estudantes.\nParágrafo único. Ao Assistente Social no uso de suas atribuições, compete:\nI – coordenar a política de assistência estudantil no campus onde atua;\nII - traçar, anualmente, o perfil socioeconômico da comunidade estudantil do IFPI;\nIII - traçar, anualmente, o perfil socioeconômico dos beneficiários dos programas previstos\nnesta Política;\nIV – diagnosticar as questões sociais que interferem no processo ensino-aprendizagem;\nV – identificar os estudantes em situação de vulnerabilidade social;\nVI – contribuir com a divulgação junto à comunidade estudantil dos programas previstos na\npolítica de assistência estudantil;\nVII – realizar estudo socioeconômico para fins de concessão de benefícios previstos no\nPrograma de Atendimento ao Estudante em Vulnerabilidade Social – PAEVS;\nVIII - gerenciar os benefícios previstos no Programa de Atendimento ao Estudante em\nVulnerabilidade Social;\nIX – propor alternativas de atendimento às demandas relacionadas à assistência estudantil;\nX – participar da avaliação, através de pesquisa, do impacto dos programas de assistência\nestudantil no percurso acadêmico dos estudantes;\nXI- contribuir com a formação integral dos estudantes através de atividades socioeducativas;\nXII- prestar orientações e encaminhamentos aos estudantes e famílias viabilizando o acesso\naos seus direitos; e\nXIII- promover o fortalecimento da Rede de Proteção Social através da articulação da Política\nde Educação com as demais políticas sociais.",
-      "n_tokens": 330
+      "n_tokens": 330,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1091,7 +1155,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 42. A Psicologia, no contexto educacional, contribuirá para o desenvolvimento integral\ndo estudante.\nParágrafo único. Ao Psicólogo, na assistência estudantil, compete:\nI – contribuir com o bem-estar biopsicossocial e condições para a aprendizagem dos\nestudantes através de ações de natureza preventiva e interventiva e de promoção de saúde, que\nrespeitem a ética e os direitos humanos e priorizem a multidisciplinaridade;\nII - atuar na prevenção de comportamentos e situações de risco, como vulnerabilidade social,\nas diversas formas de violência, uso e abuso de substâncias psicoativas, dentre outras, considerando\nsuas intercorrências psicológicas;\nIII - promover ações sistemáticas visando facilitar o relacionamento intra e interpessoal entre\nos membros da comunidade escolar, contribuindo, assim, para o processo ensino-aprendizagem;\nIV – participar dos projetos político-pedagógicos da Instituição no sentido de contribuir com\nas discussões e subsidiar a intervenção profissional junto aos atores envolvidos no processo de\nensino e aprendizagem;\nV - realizar atividades individuais ou grupais direcionadas à orientação profissional para\nestudantes;\nVI - desenvolver atividades voltadas à preparação do estudante para o ingresso no mundo\ndo trabalho;\nVII - promover ações que visem ao acolhimento, à adaptação e à integração dos estudantes à\nInstituição;\nVIII– colaborar com o levantamento do perfil de entrada e de saída dos estudantes da\nInstituição, sobretudo quanto aos aspectos psicossociais;\nIX - acompanhar e orientar estudantes e docentes que apresentem dificuldades no processo\nde ensino-aprendizagem;\nX - avaliar e acompanhar estudantes que apresentem transtornos cognitivos e\ncomportamentais, realizando orientações, encaminhamento externo e discussões com equipe\nmultidisciplinar, sempre que necessário;\nXI - realizar trabalhos com estudantes, individualmente ou em grupos, para a prevenção e\nredução de sinais e sintomas psicológicos;\nXII- criar ou participar de espaços de discussão sobre identidade, sexualidade, questões de\ngênero e étnico-raciais e seus impactos psicossociais; e",
-      "n_tokens": 438
+      "n_tokens": 438,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1105,7 +1170,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nredução de sinais e sintomas psicológicos;\nXII- criar ou participar de espaços de discussão sobre identidade, sexualidade, questões de\ngênero e étnico-raciais e seus impactos psicossociais; e\nXIII – criar propostas de trabalho que não estejam previstas expressamente na Política, mas\nque não contrariem suas diretrizes e visem ao desenvolvimento e à formação dos estudantes.",
-      "n_tokens": 82
+      "n_tokens": 82,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1119,7 +1185,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 43. A Equipe Pedagógica atuará dando suporte às questões relacionadas ao processo\nensino-aprendizagem.\nParágrafo único. Aos representantes da equipe pedagógica, ao pedagogo e ao técnico em\nassuntos educacionais, no âmbito da assistência estudantil, compete:\nI – promover a comunicação entre os agentes do processo educativo para viabilizar o\ntrabalho pedagógico coletivo;\nII - estudar e propor medidas que visem aperfeiçoar os processos pedagógicos em estreita\narticulação com os demais componentes do sistema educacional;\nIII - elaborar e desenvolver, em parceria com os demais membros da equipe\nmultiprofissional, projetos educacionais e de assistência estudantil que fortaleçam a educação\nintegral dos estudantes;\nIV - participar da elaboração e execução de instrumentos específicos de orientação\npedagógica e educacional; e\nV - realizar trabalhos de pesquisa, visando à obtenção de dados que subsidiem a ação\neducativa.",
-      "n_tokens": 196
+      "n_tokens": 196,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1133,7 +1200,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 44. A Nutrição, atividade específica no campo da saúde, compõe a equipe\nmultiprofissional responsável pela operacionalização da política de assistência estudantil do IFPI.\nParágrafo único. Ao Nutricionista compete:\nI- planejar, elaborar e avaliar os cardápios, respeitando os hábitos alimentares e\nproporcionando uma alimentação saudável e balanceada;\nII- planejar, organizar, dirigir, supervisionar e avaliar todas as atividades técnicas\ndesenvolvidas desde o processo de seleção, recebimento e armazenamento dos alimentos até a\ndistribuição das refeições aos seus usuários; e\nIII – propor ações voltadas à promoção da nutrição e alimentação saudável.",
-      "n_tokens": 137
+      "n_tokens": 137,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1147,7 +1215,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 45. A Medicina, enquanto atividade como ação no campo da saúde para o estudante,\nintegra a política de assistência estudantil do IFPI.\nParágrafo único. Ao médico compete:\nI - realizar atendimento ambulatorial incluindo consultas, requisição de exames e\nencaminhamento para médico especializado;\nII - realizar exames médicos para prática de educação física; e\nIII - propor ações voltadas à promoção da saúde;",
-      "n_tokens": 89
+      "n_tokens": 89,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1161,7 +1230,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 46. A atividade de Enfermagem, como ação no campo da saúde para o estudante,\nintegra a política de assistência estudantil do IFPI.\n§ 1º À equipe de enfermagem, no exercício de suas atividades, compete:\nI - participar de ações de promoção e prevenção em saúde, incluindo campanhas educativas\nsobre sexualidade, DSTs/AIDS, drogas, saúde mental, estímulo às atividades física e cultural, hábitos\nde vida saudáveis e de vacinação;\nII - viabilizar a integração do IFPI com a rede de atenção à saúde com vistas à atenção integral\nà saúde do estudante;\nIII - efetivar a Sistematização da Assistência de Enfermagem incluindo diagnóstico, prescrição\ne avaliação de cuidados conforme as condições de saúde dos estudantes tendo em vista a melhoria\ndo desempenho estudantil; e\nIV - realizar coleta e tratamento dos dados de atendimento diário, mensal ou anual e\nelaboração de relatórios.\n§ 2º Ao enfermeiro, no exercício de suas atividades, compete:\nI - dirigir, organizar, planejar, executar e avaliar o serviço de enfermagem;\nII - realizar consulta de Enfermagem;\nIII - identificar diagnósticos e Prescrição de Enfermagem;\nIV - prestar cuidados de Enfermagem de maior complexidade técnica e que exijam\nconhecimentos científicos adequados e capacidade de tomar decisões imediatas; e\nV - acompanhar ou encaminhar estudantes com enfermidade grave para a rede de\natendimento.\n§ 3º Ao técnico de enfermagem, no exercício de suas atividades, compete:\nI - assistir o enfermeiro no planejamento, programação, orientação e supervisão das\natividades de assistência de Enfermagem;\nII - prestar cuidados diretos de Enfermagem; e\nIII - auxiliar o enfermeiro na execução dos programas de educação para a saúde.\n§ 4º Ao auxiliar de enfermagem, no exercício de suas atividades, compete:\nI - executar atividades de enfermagem em grau auxiliar;\nII - observar, reconhecer e descrever sinais e sintomas, ao nível de sua qualificação;\nIII - auxiliar o Enfermeiro e o Técnico de Enfermagem na execução dos programas de",
-      "n_tokens": 446
+      "n_tokens": 446,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1175,7 +1245,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nII - observar, reconhecer e descrever sinais e sintomas, ao nível de sua qualificação;\nIII - auxiliar o Enfermeiro e o Técnico de Enfermagem na execução dos programas de\neducação para a saúde; e\nIV - acompanhar estudantes com enfermidade simples para a rede de atendimento.\n§ 5º Na falta do auxiliar, o técnico assume as funções do primeiro e, na falta do técnico, o\nenfermeiro acumula.",
-      "n_tokens": 87
+      "n_tokens": 87,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1189,7 +1260,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 47. A Odontologia, como atividade profissional no campo da saúde para o estudante,\nintegra a política de assistência estudantil do IFPI.\nParágrafo Único. Ao Odontólogo, no contexto da assistência estudantil, compete:\nI – promover campanhas de saúde bucal, voltadas à comunidade estudantil;\nII – desenvolver atividades de educação em saúde bucal;\nIII – realizar restaurações permanentes e provisórias; e\nIV – realizar tratamento periodontal, profilaxia, aplicação tópica de flúor.",
-      "n_tokens": 116
+      "n_tokens": 116,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1203,7 +1275,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPITULO VI – DA GESTÃO | Seção V – DAS ATRIBUIÇÕES DOS PROFISSIONAIS\nArt. 48. A Docência é uma atividade profissional inserida no contexto da política de\nAssistência Estudantil do IFPI.\nParágrafo único. Aos Docentes da comissão da AE compete:\nI – informar a situação de estudantes com infrequência e/ou baixo desempenho acadêmico;\nII – encaminhar aos setores competentes os estudantes com demandas que interferem no\nprocesso de aprendizagem;\nIII – incentivar a participação dos estudantes nas ações propostas pela Política de Assistência\nEstudantil do IFPI; e\nIV – promover e/ou participar em parceria com outros profissionais de ações que visem\ncontribuir com a permanência e o êxito dos estudantes no percurso acadêmico.",
-      "n_tokens": 149
+      "n_tokens": 149,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1217,7 +1290,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO VII – DO ACOMPANHAMENTO DA POLÍTICA NOS CAMPI\nArt. 49. O planejamento anual das ações será estabelecido por meio do Plano Local de\nTrabalho de Assistência Estudantil – PLTAE com base no Plano Geral de Trabalho de Assistência\nEstudantil – PGTAE, que contemple as ações comuns e demandas locais da Coordenação/Comissão\nde AE dos campi.",
-      "n_tokens": 72
+      "n_tokens": 72,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1231,7 +1305,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO VII – DO ACOMPANHAMENTO DA POLÍTICA NOS CAMPI\nArt. 50. Os atendimentos aos estudantes, bem como os recursos utilizados por meio da ação\n2994 para atendimento das demandas estudantis, deverão ser registrados no Sistema de Fluxo de\nAtendimentos ao Estudante (SIFAE) pelos setores responsáveis.\n§ 1° Os atendimentos e ações voltados aos estudantes realizados pelas equipes\nmultiprofissionais, direções e coordenações deverão ser registrados continuamente no SIFAE pelos\nrespectivos responsáveis.\n§ 2° Os encaminhamentos de estudantes realizados pelos docentes para a equipe\nmultiprofissional deverão ser registrados no SIFAE.\n§ 3° Todos os estudantes beneficiários (PAEVS e Programa Universal) devem ser\nobrigatoriamente cadastrados no SIFAE pelos profissionais responsáveis pelas respectivas ações.\n§ 4° Os benefícios serão atualizados mensalmente através do registro no SIFAE pelos\nprofissionais responsáveis pelas respectivas ações, de forma a gerar a folha de pagamento mensal\npara fins de controle dos gastos do recurso da AE, conforme calendário a ser disponibilizado pela\nPROEX.\n§ 5° Todo atendimento ao estudante realizado por meio de auxílio financeiro da Assistência\nEstudantil, seja para Visita Técnica ou Eventos Acadêmicos, deve ser registrados no SIFAE pela\nCoordenação de Extensão.\n§ 6° Os quantitativos e gastos com o funcionamento dos restaurantes estudantis devem ser\nobrigatoriamente registrados no SIFAE, conforme solicita o sistema.",
-      "n_tokens": 301
+      "n_tokens": 301,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1245,7 +1320,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO VIII – DA AVALIAÇÃO\nArt. 51. A Coordenação de Assistência Estudantil/Comissão de Assistência Estudantil dos\ncampi deverá elaborar relatório de avaliação anual das ações voltadas à permanência que foram\ndesenvolvidas junto aos estudantes.",
-      "n_tokens": 49
+      "n_tokens": 49,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1259,7 +1335,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO VIII – DA AVALIAÇÃO\nArt. 52. A Política de Assistência Estudantil será avaliada anualmente pela Diretoria e\nCoordenação de Assistência Estudantil e Pró-Reitoria de Extensão que, juntamente com as\nCoordenações/Comissões de Assistência Estudantil, analisarão a eficiência e a eficácia dos\nresultados e o impacto das ações realizadas na Política.\n§ 1º Os dados de permanência e êxito dos beneficiários serão apresentados, anualmente,\npela Coordenação de Assistência Estudantil/Comissão de Assistência Estudantil dos campi à\nDiretoria de Assistência Estudantil, por meio do Relatório de Indicadores do Programa de\nAtendimento ao Estudante em Vulnerabilidade Social.\n§ 2º Nos campi, a avaliação poderá envolver a participação dos estudantes e suas entidades\nrepresentativas, podendo também contar com a participação dos pais e/ou responsáveis.",
-      "n_tokens": 195
+      "n_tokens": 195,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1273,7 +1350,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IX – DOS RECURSOS FINANCEIROS\nArt. 53. A Política de Assistência Estudantil do IFPI será executada com recursos\norçamentários provenientes da Ação Orçamentária 2994, que trata da Assistência ao Educando da\nEducação Profissional e Tecnológica, do Programa Nacional de Assistência Estudantil (PNAES),\nregulamentado pelo Decreto nº 7.234/2010 e outros programas e ações que convirjam para a\nefetividade da assistência estudantil.\n§ 1º A distribuição do montante do orçamento entre benefícios será definida no\nPlanejamento da Coordenação de Assistência Estudantil/Comissão de Assistência Estudantil dos\ncampi e com ciência da Diretoria de Assistência Estudantil.\n§ 2º Eventualmente, conforme disponibilidade e mediante autorização superior, poderão ser\nutilizados recursos discricionários do orçamento institucional.\n§ 3º A parcela do recurso oriundo do Programa Nacional de Alimentação Escolar – PNAE,\ndestinado à compra de alimentos, é usado como complemento para o funcionamento dos\nrestaurantes dos campi.",
-      "n_tokens": 219
+      "n_tokens": 219,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1287,7 +1365,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IX – DOS RECURSOS FINANCEIROS\nArt. 54. Os recursos serão definidos pelas políticas nacionais de assistência estudantil, pelo\nplanejamento institucional e pela Pró-Reitoria de Extensão.",
-      "n_tokens": 33
+      "n_tokens": 33,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1301,7 +1380,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IX – DOS RECURSOS FINANCEIROS\nArt. 55. Os recursos da Assistência Estudantil devem ser destinados, prioritariamente, ao\nPrograma de Atendimento ao Estudante em Vulnerabilidade Social.",
-      "n_tokens": 36
+      "n_tokens": 36,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1315,7 +1395,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IX – DOS RECURSOS FINANCEIROS\nArt. 56. A Diretoria de Assistência Estudantil, fração institucional da Pró-Reitoria de Extensão,\ndeverá atuar no planejamento institucional além de coordenar, monitorar, avaliar e sugerir\nalterações na execução das ações de Assistência Estudantil do IFPI com o fim de atingir melhores\nresultados qualitativos com os recursos disponibilizados.\nParágrafo único. A Coordenação de Assistência Estudantil ou setor equivalente do campus\ndeverá cumprir as orientações do plano institucional, além de coordenar, monitorar, avaliar e sugerir\nalterações na execução das ações de Assistência Estudantil do campus com o fim de atingir melhores\nresultados qualitativos com os recursos disponibilizados.",
-      "n_tokens": 151
+      "n_tokens": 151,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1329,7 +1410,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO IX – DOS RECURSOS FINANCEIROS\nArt. 57. As despesas previstas na execução com as ações da Política de Assistência Estudantil\ndo IFPI limitar-se-ão, anualmente, aos recursos orçamentários executados pelo IFPI, sujeitos,\ninclusive, a sofrer alterações nos valores das bolsas ou benefícios dos Programas Universais e do\nPrograma de Atendimento ao Estudante em Vulnerabilidade Social.",
-      "n_tokens": 83
+      "n_tokens": 83,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1343,7 +1425,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO X – DAS DISPOSIÇÕES FINAIS\nArt. 58. A Política de Assistência Estudantil do IFPI é o documento oficial de referência na\nexecução das ações em matéria de Assistência Estudantil; entretanto, a reitoria e/ou o campus têm\nautonomia para incrementar essas ações, inclusive de ordem financeira, se convergirem para a\npermanência e o êxito acadêmico do estudante. No entanto, as instâncias responsáveis pela\nexecução das ações da assistência estudantil deverão ser consultadas.",
-      "n_tokens": 103
+      "n_tokens": 103,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1357,7 +1440,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO X – DAS DISPOSIÇÕES FINAIS\nArt. 59. Considerando a evolução dos indicadores sociais e econômicos do País e na\nperspectiva de atender às necessidades emergentes da comunidade estudantil, fica determinado\nque esta Política de Assistência Estudantil deverá ser revisada periodicamente.",
-      "n_tokens": 50
+      "n_tokens": 50,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1371,7 +1455,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO X – DAS DISPOSIÇÕES FINAIS\nArt. 60. Em casos de decreto de calamidade pública, esta política está livre para fazer\nadequações quanto às ações de assistência estudantil para atendimento das demandas excepcionais\nenvolvendo os estudantes do IFPI.",
-      "n_tokens": 46
+      "n_tokens": 46,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1385,7 +1470,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO X – DAS DISPOSIÇÕES FINAIS\nArt. 61. Os casos omissos serão resolvidos pela autoridade competente.\nREFERÊNCIAS\nALMEIDA, Ney Luís Teixeira. Apontamentos sobre a política de educação no Brasil hoje e a inserção\ndos assistentes sociais. In: GT DE EDUCAÇÃO: Subsídios para o Debate sobre Serviço Social na\nEducação. Brasília: CFESS/CRESS, 2011.\nBACKX, S. O Serviço Social na Educação. In: REZENDE, I. CAVALCANTI, L.F. (org.) Serviço Social e\nPolíticas Sociais. Rio de Janeiro: Ed. da UFRJ, 2006, p.122.\nBRASIL. Constituição da República Federativa do Brasil de 1988. Brasília: Senado Federal, 1988.\nBRASIL. Presidência da República. Lei 8069/90 – Estatuto da Criança e do Adolescente. Disponível\nem: http://www.planalto.gov.br/ccivil_03/LEIS/L9394.htm. Acesso em: 17 set. 2013.\nBRASIL. Presidência da República. Lei 9.394/96 – Lei de Diretrizes e Bases da Educação Nacional.\nDisponível em: http://www.planalto.gov.br/ccivil_03/LEIS/L9394.htm. Acesso em: 17 set. 2013.\nBRASIL. Política Nacional de Assistência Social. Ministério do Desenvolvimento Social e Combate à\nFome. Brasília: 2004, p.19.\nBRASIL. Emenda Constitucional nº 64, de 4 de fevereiro de 2010. Altera o art. 6º da Constituição\nFederal, para introduzir a alimentação como direito social. 2010a. Disponível em:\nhttp://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc64.htm. Acesso em: 17 set.\n2013.\nBRASIL. Decreto nº. 7.234, de 19 de julho de 2010. Dispõe sobre o Programa Nacional de\nAssistência Estudantil – PNAES. 2010b.",
-      "n_tokens": 439
+      "n_tokens": 439,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -1399,7 +1485,8 @@
       "arquivo": "rn35_2021_polae.pdf",
       "documento": "Política de Assistência Estudantil - POLAE (RN 35/2021)",
       "texto_indexado": "Política de Assistência Estudantil - POLAE (RN 35/2021) | Anexo | CAPÍTULO X – DAS DISPOSIÇÕES FINAIS\n2013.\nBRASIL. Decreto nº. 7.234, de 19 de julho de 2010. Dispõe sobre o Programa Nacional de\nAssistência Estudantil – PNAES. 2010b.\nBRASIL. Presidência da República. Lei 12852/2013 – Estatuto da Juventude. Disponível em:\nhttp://www.planalto.gov.br/ccivil_03/LEIS/L9394.htm. Acesso em: 17 set. 2013.\nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ – IFPI. Plano de\nDesenvolvimento Institucional 2009-2013. Teresina, 2009.\nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ – IFPI. Programa de\nAssistência Estudantil 2010- PAE. Teresina, 2010.\nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DO PIAUÍ – IFPI. Relatório do II\nEncontro de Assistentes Sociais do IFPI. Teresina, 2013.\nINSTITUTO FEDERAL DE EDUCAÇÃO, CIÊNCIA E TECNOLOGIA DE SANTA CATARINA – IFSC.\nDocumento Referência para a Assistência Estudantil do Instituto Federal de Educação, Ciência e\nTecnologia de Santa Catarina. Florianópolis, 2010.\nRÊGO, Vilson Ribamar; RODRIGUES, Gerardo Antônio. 100 anos de uma Escola Centenária.\nTeresina: IFPI, 2009.\nROUSSEAU, J. J. Do Contrato Social. In: Coleção Os Pensadores. São Paulo: Abril Cultural, 1983, p.\n235.\nSOUZA, Iris de Lima. Serviço Social e Educação: uma questão em debate. In: Revista Interface, v. 2,\nn. 1, Natal, 2005, pp. 27-41. Dimensão educativa do assistente social na educação escolar.",
-      "n_tokens": 382
+      "n_tokens": 382,
+      "fora_do_escopo": false
     }
   ]
 }

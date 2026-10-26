@@ -631,6 +631,9 @@ def processar_documento(arquivo, linhas, catalogo, vocabulario, contar_tokens):
         chunk["documento"] = nome
         chunk["texto_indexado"] = montar_texto_indexado(chunk, nome)
         chunk["n_tokens"] = contar_tokens(chunk["texto"])
+        chunk["fora_do_escopo"] = any(
+            trecho in (chunk["secao"] or "")
+            for trecho in config.SECOES_FORA_DO_ESCOPO.get(arquivo, []))
 
     # Salva o texto extraído e os chunks, para conferência e para o TCC
     paginas = {}
@@ -649,10 +652,13 @@ def processar_documento(arquivo, linhas, catalogo, vocabulario, contar_tokens):
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     trocas = ", ".join(f"{letra}→{sub}" for letra, sub in correcoes.items())
+    fora = sum(1 for c in chunks if c["fora_do_escopo"])
     print(f"  {arquivo}: {len(chunks)} chunks "
-          f"({sum(1 for c in chunks if c['artigo'])} de artigos) "
+          f"({sum(1 for c in chunks if c['artigo'])} de artigos"
+          f"{f', {fora} fora do escopo' if fora else ''}) "
           f"| ligaduras corrigidas: {trocas or 'nenhuma'}")
-    return chunks
+    # Os chunks fora do escopo ficam no JSON (para conferência), mas não no banco
+    return [c for c in chunks if not c["fora_do_escopo"]]
 
 
 def main():

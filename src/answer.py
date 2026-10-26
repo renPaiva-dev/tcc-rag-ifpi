@@ -26,7 +26,7 @@ ORIENTACAO_RECUSA = ("Procure a Coordenação do seu curso ou a CORES do campus 
                      "para confirmar.")
 
 PROMPT_RAG = f"""Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
-dúvidas de alunos sobre as normas da instituição.
+dúvidas de alunos de graduação (cursos superiores) sobre as normas da instituição.
 
 Regras:
 1. Responda SOMENTE com base nos trechos de documentos fornecidos. Não use conhecimento próprio.

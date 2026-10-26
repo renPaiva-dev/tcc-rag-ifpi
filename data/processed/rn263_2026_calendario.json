@@ -29,7 +29,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026)\nMinistério da Educação\nInstituto Federal de Educação, Ciência e Tecnologia do Piauí\nIFPI\nAv. Jânio Quadros, 330, Santa Isabel, TERESINA / PI, CEP 64053-390\nFone: (86) 3131-1443 Site: www.ifpi.edu.br\nRESOLUÇÃO NORMATIVA CONSUP/OSUPCOL/REI/IFPI N° 263, de 12 de fevereiro de 2026.\nAprova a atualização do Calendário Acadêmico para o Ano\nLetivo de 2026 do Instituto Federal de Educação, Ciência e\nTecnologia do Piauí (IFPI), e dá outras providências.\nO Presidente do Conselho Superior do Instituto Federal de Educação, Ciência e\nTecnologia do Piauí, no uso de suas atribuições conferidas no Estatuto deste Instituto Federal,\naprovado pela Resolução Normativa no 59, de 20 de agosto de 2021, publicada no Diário\nOficial da União de 23 de agosto de 2021, considerando o processo nº 23172.000392/2026-88,\ne ainda:\na estrita obediência ao mínimo de 200 (duzentos) dias letivos, sendo cada semestre letivo\norganizado num mínimo de 100 (cem) dias letivos, conforme previsto na Lei nº 9.394, de 20 de\ndezembro de 1996;\na data máxima para o início do ano letivo de 2026 que compreende o intervalo de 02/02/2026\na 06/04/2026; e\na data máxima para o término do ano letivo de 2026 que compreende o intervalo de\n14/12/2026 a 05/02/2027,\nRESOLVE:",
-      "n_tokens": 334
+      "n_tokens": 334,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -43,7 +44,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026)\nArt. 1º Aprovar, ad referendum, referendum a atualização do Calendário Acadêmico para o ano\nletivo de 2026 dos Cursos de Educação Profissional e Tecnológica, em todos os seus níveis, na\nmodalidade presencial e dos Cursos de Graduação do Instituto Federal de Educação, Ciência e\nTecnologia do Piauí (IFPI), conforme anexo.",
-      "n_tokens": 80
+      "n_tokens": 80,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -57,7 +59,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026)\nArt. 2º Fica revogada a Resolução Normativa nº 252/2025- CONSELHO SUPERIOR,\nde 18 de dezembro de 2025.",
-      "n_tokens": 31
+      "n_tokens": 31,
+      "fora_do_escopo": false
     },
     {
       "parte": "Resolução",
@@ -71,7 +74,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026)\nArt. 3º Esta Resolução entra em vigor na data da publicação.\nMINISTÉRIO DA EDUCAÇÃO\nSecretaria de Educação Profissional e Tecnológica\nInstituto Federal de Educação, Ciência e Tecnologia do Piauí",
-      "n_tokens": 44
+      "n_tokens": 44,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -85,7 +89,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026) | Anexo\nINTERVALOS DE EXECUÇÃO DO CALENDÁRIO REFERÊNCIA PARA O ANO\nLETIVO DE 2026\nINÍCIO: 02/02/2026 TÉRMINO: 05/02/2027\n1º SEMESTRE DE 2025 | 2º SEMESTRE DE 2025\nCAMPUS: ANGICAL; INÍCIO 2026/1: 26/03/2026; TÉRMINO 2026/1: 05/08/2026; INÍCIO 2026/2: 11/09/2026; TÉRMINO 2026/2: 02/02/2027\nCAMPUS: CAMPO MAIOR; INÍCIO 2026/1: 16/03/2026; TÉRMINO 2026/1: 25/07/2026; INÍCIO 2026/2: 03/09/2026; TÉRMINO 2026/2: 29/01/2027\nCAMPUS: COCAL; INÍCIO 2026/1: 02/03/2026; TÉRMINO 2026/1: 21/07/2026; INÍCIO 2026/2: 24/08/2026; TÉRMINO 2026/2: 26/01/2027\nCAMPUS: CORRENTE; INÍCIO 2026/1: 26/02/2026; TÉRMINO 2026/1: 20/07/2026; INÍCIO 2026/2: 27/08/2026; TÉRMINO 2026/2: 23/01/2027\nCAMPUS: DIRCEU; INÍCIO 2026/1: 19/02/2026; TÉRMINO 2026/1: 30/06/2026; INÍCIO 2026/2: 03/08/2026; TÉRMINO 2026/2: 14/12/2026\nCAMPUS: FLORIANO; INÍCIO 2026/1: 19/02/2026; TÉRMINO 2026/1: 11/07/2026; INÍCIO 2026/2: 05/08/2026; TÉRMINO 2026/2: 13/01/2027\nCAMPUS: JOSÉ DE FREITAS; INÍCIO 2026/1: 25/02/2026; TÉRMINO 2026/1: 08/07/2026; INÍCIO 2026/2: 19/08/2026; TÉRMINO 2026/2: 12/01/2027",
-      "n_tokens": 450
+      "n_tokens": 450,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -99,7 +104,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026) | Anexo\nCAMPUS: OEIRAS; INÍCIO 2026/1: 03/03/2026; TÉRMINO 2026/1: 11/07/2026; INÍCIO 2026/2: 17/08/2026; TÉRMINO 2026/2: 05/01/2027\nCAMPUS: PARNAÍBA; INÍCIO 2026/1: 24/02/2026; TÉRMINO 2026/1: 08/07/2026; INÍCIO 2026/2: 11/08/2026; TÉRMINO 2026/2: 07/01/2027\nCAMPUS: PAULISTANA; INÍCIO 2026/1: 04/03/2026; TÉRMINO 2026/1: 09/07/2026; INÍCIO 2026/2: 26/08/2026; TÉRMINO 2026/2: 16/01/2027\nCAMPUS: PEDRO II; INÍCIO 2026/1: 11/03/2026; TÉRMINO 2026/1: 17/07/2026; INÍCIO 2026/2: 27/08/2026; TÉRMINO 2026/2: 25/01/2027\nCAMPUS: PICOS; INÍCIO 2026/1: 06/04/2026; TÉRMINO 2026/1: 12/08/2026; INÍCIO 2026/2: 14/09/2026; TÉRMINO 2026/2: 05/02/2027\nCAMPUS: PIO IX; INÍCIO 2026/1: 24/02/2026; TÉRMINO 2026/1: 10/07/2026; INÍCIO 2026/2: 04/08/2026; TÉRMINO 2026/2: 15/12/2026\nCAMPUS: PIRIPIRI; INÍCIO 2026/1: 11/03/2026; TÉRMINO 2026/1: 21/07/2026; INÍCIO 2026/2: 18/08/2026; TÉRMINO 2026/2: 09/01/2027",
-      "n_tokens": 392
+      "n_tokens": 392,
+      "fora_do_escopo": false
     },
     {
       "parte": "Anexo",
@@ -113,7 +119,8 @@
       "arquivo": "rn263_2026_calendario.pdf",
       "documento": "Calendário Acadêmico 2026 (RN 263/2026)",
       "texto_indexado": "Calendário Acadêmico 2026 (RN 263/2026) | Anexo\nCAMPUS: SÃO JOÃO PIAUÍ; INÍCIO 2026/1: 11/02/2026; TÉRMINO 2026/1: 06/07/2026; INÍCIO 2026/2: 17/08/2026; TÉRMINO 2026/2: 22/12/2026\nCAMPUS: SÃO RND NONATO; INÍCIO 2026/1: 23/02/2026; TÉRMINO 2026/1: 17/07/2026; INÍCIO 2026/2: 06/08/2026; TÉRMINO 2026/2: 22/12/2026\nCAMPUS: TERESINA CENTRAL; INÍCIO 2026/1: 02/02/2026; TÉRMINO 2026/1: 03/07/2026; INÍCIO 2026/2: 04/08/2026; TÉRMINO 2026/2: 22/12/2026\nCAMPUS: TERESINA ZONA SUL; INÍCIO 2026/1: 06/03/2026; TÉRMINO 2026/1: 24/07/2026; INÍCIO 2026/2: 11/08/2026; TÉRMINO 2026/2: 15/01/2027\nCAMPUS: URUÇUÍ; INÍCIO 2026/1: 02/02/2026; TÉRMINO 2026/1: 30/06/2026; INÍCIO 2026/2: 28/07/2026; TÉRMINO 2026/2: 17/12/2026\nCAMPUS: VALENÇA; INÍCIO 2026/1: 09/03/2026; TÉRMINO 2026/1: 27/07/2026; INÍCIO 2026/2: 05/09/2026; TÉRMINO 2026/2: 01/02/2027",
-      "n_tokens": 352
+      "n_tokens": 352,
+      "fora_do_escopo": false
     }
   ]
 }

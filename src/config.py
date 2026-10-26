@@ -46,6 +46,23 @@ SOBREPOSICAO_TOKENS = int(os.getenv("SOBREPOSICAO_TOKENS", "50"))
 # --- Banco vetorial ---------------------------------------------------------
 NOME_COLECAO = "normas_ifpi"
 
+# --- Escopo: só graduação ----------------------------------------------------
+# A Organização Didática repete regras parecidas para cada modalidade (técnico,
+# superior...). As seções exclusivas dos cursos técnicos ficam fora do banco;
+# senão elas ocupam o lugar das regras da graduação na busca (ex.: Art. 93
+# "média 6,0" do técnico anual no lugar do Art. 114 da Educação Superior).
+SECOES_FORA_DO_ESCOPO = {
+    "rn253_2025_od.pdf": [
+        "Educação Profissional Técnica",   # Cap. VIII Seç. II e Cap. XII Seç. I–III
+        "Cursos de Formação Inicial e Continuada",
+        "Da Pós-Graduação",
+        "Dos Estudos de Recuperação",      # Arts. 109–110: só cursos técnicos
+        "Da Progressão Parcial",           # Art. 111: só cursos técnicos
+        "Do Conselho de Classe",           # Art. 112: só cursos técnicos
+        "Das Notificações ao Conselho Tutelar",  # Art. 127: alunos menores
+    ],
+}
+
 # --- Busca e resposta (usados a partir da Fase 2) ---------------------------
 TOP_K = int(os.getenv("TOP_K", "4"))
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
