@@ -4,6 +4,7 @@ Avaliação do assistente com o conjunto de perguntas de eval/perguntas.csv.
 Etapa 1 — rodar as perguntas (com RAG e sem RAG) e gerar a planilha:
     python eval/avaliar.py
     python eval/avaliar.py --modo rag --limite 5     (teste rápido)
+    python eval/avaliar.py --continuar eval/results/avaliacao_<data>.csv  (retoma)
 
   Gera eval/results/avaliacao_<data>.csv. As métricas objetivas já saem
   calculadas (recall da busca, citação correta, recusas). Duas colunas ficam em
@@ -20,9 +21,14 @@ Importante: nenhuma pergunta daqui pode ser usada para ajustar o sistema
 
 import argparse
 import csv
+import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
+
+import httpx
+import ollama
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
@@ -42,6 +48,22 @@ COLUNAS = ["id", "modo", "tipo", "tema", "dificuldade", "curso", "pergunta", "re
 def separar(texto):
     """'[A] ; [B]' -> ['A', 'B'] (rótulos sem colchetes)."""
     return [t.strip().strip("[]") for t in texto.split(";") if t.strip()]
+
+
+def chave_citacao(rotulo):
+    """
+    Identifica a fonte de uma citação pela norma + artigo (ou + página, nos PPCs),
+    sem exigir o texto exato: a IA às vezes abrevia o nome do documento
+    ("Regulamento de Estágio (RN 96/2021)") ou acrescenta o parágrafo
+    ("Art. 28, § 4º"), e isso continua sendo a citação certa.
+    """
+    norma = re.search(r"\((?:RN|Resolução)\s*([\d/]+)\)", rotulo)
+    artigo = re.search(r"Art\.\s*(\d+)", rotulo)
+    pagina = re.search(r"p\.\s*(\d+)", rotulo)
+    if not norma:
+        return rotulo
+    return (norma.group(1), f"art{artigo.group(1)}" if artigo else
+            f"p{pagina.group(1) if pagina else ''}")
 
 
 def avaliar_pergunta(p, modo):
@@ -67,29 +89,58 @@ def avaliar_pergunta(p, modo):
     # Métricas de busca e citação só fazem sentido no modo RAG e para perguntas respondíveis
     if modo == "rag" and respondivel:
         linha["recall_busca"] = int(bool(esperados & set(recuperados)))
-        linha["citacao_correta"] = int(bool(esperados & set(r["citacoes"])))
+        linha["citacao_correta"] = int(bool({chave_citacao(e) for e in esperados}
+                                            & {chave_citacao(c) for c in r["citacoes"]}))
     # Recusa em pergunta fora do escopo é o comportamento certo: já recebe nota 1
     if not respondivel and r["recusou"]:
         linha["nota"], linha["alucinou"] = 1, "n"
     return linha
 
 
-def rodar(modos, limite):
+def avaliar_com_retentativa(p, modo, tentativas=3):
+    """
+    Se o Ollama cair no meio (ex.: falta de memória), o serviço reinicia sozinho
+    em alguns segundos; esperamos e refazemos a mesma pergunta. O tempo medido
+    é o da tentativa que deu certo.
+    """
+    for tentativa in range(1, tentativas + 1):
+        try:
+            return avaliar_pergunta(p, modo)
+        # chamar_llm transforma "Ollama fora do ar" em SystemExit; aqui queremos tentar de novo
+        except (httpx.HTTPError, ollama.ResponseError, ConnectionError, SystemExit) as erro:
+            if tentativa == tentativas:
+                raise
+            print(f"    Ollama falhou ({type(erro).__name__}); tentando de novo em 15 s...",
+                  flush=True)
+            time.sleep(15)
+
+
+def rodar(modos, limite, continuar=None):
     with open(ARQUIVO_PERGUNTAS, encoding="utf-8") as f:
         perguntas = list(csv.DictReader(f))[:limite]
 
     PASTA_RESULTADOS.mkdir(exist_ok=True)
-    saida = PASTA_RESULTADOS / f"avaliacao_{datetime.now():%Y%m%d_%H%M}.csv"
-    linhas = []
+    if continuar:
+        # Retoma uma rodada interrompida: pula as perguntas que já estão na planilha
+        saida = Path(continuar)
+        with open(saida, encoding="utf-8") as f:
+            feitas = {(l["id"], l["modo"]) for l in csv.DictReader(f)}
+    else:
+        saida = PASTA_RESULTADOS / f"avaliacao_{datetime.now():%Y%m%d_%H%M}.csv"
+        feitas = set()
+        with open(saida, "w", encoding="utf-8", newline="") as f:
+            csv.DictWriter(f, fieldnames=COLUNAS).writeheader()
+
     for modo in modos:
         for i, p in enumerate(perguntas, start=1):
+            if (p["id"], modo) in feitas:
+                continue
             print(f"[{modo}] {i}/{len(perguntas)}  {p['pergunta'][:70]}", flush=True)
-            linhas.append(avaliar_pergunta(p, modo))
+            linha = avaliar_com_retentativa(p, modo)
+            # Grava cada linha assim que sai: uma queda não perde o que já foi feito
+            with open(saida, "a", encoding="utf-8", newline="") as f:
+                csv.DictWriter(f, fieldnames=COLUNAS).writerow(linha)
 
-    with open(saida, "w", encoding="utf-8", newline="") as f:
-        escritor = csv.DictWriter(f, fieldnames=COLUNAS)
-        escritor.writeheader()
-        escritor.writerows(linhas)
     print(f"\nPlanilha salva em {saida} (modelo: {config.MODELO_LLM})")
     resumir(saida)
 
@@ -137,12 +188,14 @@ def main():
     parser.add_argument("--modo", choices=["rag", "sem_rag", "ambos"], default="ambos")
     parser.add_argument("--limite", type=int, help="usa só as N primeiras perguntas (teste)")
     parser.add_argument("--resumo", metavar="CSV", help="só calcula o resumo de uma planilha já julgada")
+    parser.add_argument("--continuar", metavar="CSV", help="retoma uma rodada interrompida")
     args = parser.parse_args()
 
     if args.resumo:
         resumir(args.resumo)
     else:
-        rodar(["rag", "sem_rag"] if args.modo == "ambos" else [args.modo], args.limite)
+        rodar(["rag", "sem_rag"] if args.modo == "ambos" else [args.modo], args.limite,
+              args.continuar)
 
 
 if __name__ == "__main__":
