@@ -98,26 +98,53 @@ def reordenar(reranker, pergunta, trechos):
     O cross-encoder lê a pergunta e cada trecho juntos e dá uma nota de
     relevância. É mais preciso que comparar embeddings, mas lento demais para
     o banco inteiro; por isso só reordena os candidatos que a busca trouxe.
+
+    Junto com o trecho, o reranker lê as perguntas de aluno geradas para ele
+    (gerar_perguntas.py): o trecho fala "cancelamento de disciplina", a
+    pergunta gerada fala "largar a matéria", como o aluno.
     """
-    notas = reranker.predict([(pergunta, t["texto"]) for t in trechos])
+    notas = reranker.predict([(pergunta, _com_perguntas(t)) for t in trechos])
     for t, nota in zip(trechos, notas):
         t["relevancia"] = round(float(nota), 4)
     return sorted(trechos, key=lambda t: t["relevancia"], reverse=True)
 
 
+def _com_perguntas(trecho):
+    if not trecho.get("perguntas_geradas"):
+        return trecho["texto"]
+    return (trecho["texto"] + "\nPerguntas que este trecho responde: "
+            + " ".join(trecho["perguntas_geradas"].splitlines()))
+
+
+def _juntar(listas):
+    """Une os trechos de várias buscas sem repetir, ficando com a maior similaridade."""
+    unidos = {}
+    for trechos in listas:
+        for t in trechos:
+            if t["id"] not in unidos or t["similaridade"] > unidos[t["id"]]["similaridade"]:
+                unidos[t["id"]] = t
+    return sorted(unidos.values(), key=lambda t: t["similaridade"], reverse=True)
+
+
 def _consultar(vetor, n, filtro):
+    """
+    Os n trechos mais parecidos. O banco guarda, além dos trechos, perguntas
+    geradas para eles (ver gerar_perguntas.py), que apontam para o trecho em
+    "trecho"; por isso pedimos mais resultados e juntamos os do mesmo trecho.
+    """
     resultado = carregar_colecao().query(
-        query_embeddings=[vetor.tolist()], n_results=n, where=filtro,
+        query_embeddings=[vetor.tolist()], n_results=n * 3, where=filtro,
         include=["documents", "metadatas", "distances"],
     )
     trechos = []
     for id_, texto, meta, distancia in zip(resultado["ids"][0], resultado["documents"][0],
                                            resultado["metadatas"][0], resultado["distances"][0]):
         # O Chroma devolve a DISTÂNCIA de cosseno; similaridade = 1 - distância
-        trecho = {"id": id_, "texto": texto, "similaridade": round(1 - distancia, 4), **meta}
+        trecho = {"id": meta.pop("trecho", id_), "texto": texto,
+                  "similaridade": round(1 - distancia, 4), **meta}
         trecho["citacao"] = rotulo_citacao(trecho)
         trechos.append(trecho)
-    return trechos
+    return _juntar([trechos])[:n]
 
 
 def main():
