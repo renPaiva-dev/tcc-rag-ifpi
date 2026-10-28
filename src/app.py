@@ -15,6 +15,7 @@ import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
 import streamlit as st
 
+import suap
 from answer import extrair_citacoes, responder, responder_sem_rag
 from retrieve import carregar_colecao, carregar_modelo, cursos_disponiveis
 
@@ -28,6 +29,14 @@ SUGESTOES = [
     "Quantas horas de atividades complementares preciso fazer?",
     "Perdi uma prova, posso fazer segunda chamada?",
     "Como peço quebra de pré-requisito?",
+]
+
+# Com o aluno conectado ao SUAP, as sugestões passam a ser sobre a situação dele
+SUGESTOES_ALUNO = [
+    "Quantas faltas ainda posso ter em cada disciplina?",
+    "Em quais disciplinas vou precisar fazer exame final?",
+    "Quanto preciso tirar no exame final?",
+    "Quantas horas complementares ainda me faltam?",
 ]
 
 SOBRESCRITOS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
@@ -117,6 +126,8 @@ def mostrar_resposta(resultado):
     mostrar_fontes(resultado, citacoes)
     segundos = f"{resultado['tempo_ms'] / 1000:.1f}".replace(".", ",")
     rodape = f"Respondido em {segundos} s"
+    if resultado.get("usou_suap"):
+        rodape += " · 📋 com os dados do seu boletim no SUAP"
     if resultado["modo"] == "sem_rag":
         rodape += " · ⚠️ sem consultar os documentos (modo de comparação)"
     st.caption(rodape)
@@ -130,24 +141,68 @@ def boas_vindas():
         "de onde veio.")
     st.markdown("**Experimente perguntar:**")
     colunas = st.columns(2)
-    for i, sugestao in enumerate(SUGESTOES):
+    sugestoes = SUGESTOES_ALUNO if st.session_state.get("aluno") else SUGESTOES
+    for i, sugestao in enumerate(sugestoes):
         if colunas[i % 2].button(sugestao, use_container_width=True, key=f"sug{i}"):
             st.session_state.pendente = sugestao
             st.rerun()
+
+
+def curso_do_aluno(aluno):
+    """Curso do SUAP ('Tecnologia em ...') -> opção do seletor ('... (Campus)'), se houver PPC."""
+    nome = suap._sem_acento(aluno["curso"])
+    for i, opcao in enumerate(cursos_disponiveis()):
+        if suap._sem_acento(opcao).startswith(nome):
+            return i
+    return None
+
+
+def conectar_suap():
+    """Login no SUAP ou aluno de demonstração. Os dados ficam só na sessão."""
+    aluno = st.session_state.get("aluno")
+    if aluno:
+        st.success(f"**{aluno['nome']}**  \n{aluno['curso']} · {aluno['periodo']}", icon="📋")
+        st.caption("As respostas podem usar suas faltas e notas. Seus dados ficam só "
+                   "nesta sessão e não são gravados.")
+        if st.button("Sair do SUAP", use_container_width=True):
+            del st.session_state["aluno"]
+            st.rerun()
+        return
+    if config.SUAP_HABILITADO:
+        with st.form("login_suap"):
+            usuario = st.text_input("Matrícula")
+            senha = st.text_input("Senha", type="password")
+            if st.form_submit_button("Entrar com o SUAP", use_container_width=True):
+                try:
+                    with st.spinner("Buscando seu boletim..."):
+                        st.session_state.aluno = suap.carregar_aluno(suap.entrar(usuario, senha))
+                    st.rerun()
+                except suap.ErroSUAP as erro:
+                    st.error(str(erro))
+        st.caption("A senha é usada só para pedir o acesso ao SUAP e não é guardada.")
+    demo = st.selectbox("Ou use um aluno de demonstração", list(suap.PERFIS_DEMO),
+                        index=None, placeholder="Aluno fictício")
+    if demo:
+        st.session_state.aluno = suap.PERFIS_DEMO[demo]
+        st.rerun()
 
 
 preparar()
 
 with st.sidebar:
     st.subheader("Seu curso")
+    aluno = st.session_state.get("aluno")
     curso = st.selectbox(
-        "Seu curso", cursos_disponiveis(), index=None, label_visibility="collapsed",
+        "Seu curso", cursos_disponiveis(), label_visibility="collapsed",
+        index=curso_do_aluno(aluno) if aluno else None,
         placeholder="Escolha seu curso",
         help="Com o curso escolhido, as respostas também usam o Projeto Pedagógico "
              "(PPC) dele: matriz curricular, carga horária, TCC, estágio etc.")
     if not curso:
         st.caption("Sem curso escolhido, o assistente usa só as normas que valem "
                    "para todos os cursos de graduação.")
+    st.subheader("Sua situação no SUAP")
+    conectar_suap()
     st.subheader("Sobre o assistente")
     st.markdown(
         "Responde com base nos documentos oficiais do IFPI:\n"
@@ -202,7 +257,8 @@ if pergunta:
         if sem_rag:
             resultado = responder_sem_rag(pergunta, ao_receber=ao_receber)
         else:
-            resultado = responder(pergunta, ao_receber=ao_receber, curso=curso)
+            resultado = responder(pergunta, ao_receber=ao_receber, curso=curso,
+                                  aluno=st.session_state.get("aluno"))
         area.empty()
         mostrar_resposta(resultado)
     st.session_state.historico.append(resultado)

@@ -82,3 +82,8 @@ LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
 MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b-instruct")
+
+# --- Integração com o SUAP (ver suap.py) ------------------------------------
+# SUAP_HABILITADO=0 esconde o login na interface (o modo demonstração continua).
+SUAP_HABILITADO = os.getenv("SUAP_HABILITADO", "1") == "1"
+SUAP_URL = os.getenv("SUAP_URL", "https://suap.ifpi.edu.br")

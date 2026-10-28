@@ -93,6 +93,19 @@ def buscar(pergunta, k=None, curso=None):
     return sorted(trechos, key=lambda t: t[chave], reverse=True)
 
 
+def trechos_dos_artigos(arquivo, artigos):
+    """Trechos de artigos específicos de um documento (ex.: as regras usadas nas contas)."""
+    resultado = carregar_colecao().get(
+        where={"$and": [{"arquivo": arquivo}, {"artigo": {"$in": artigos}}]},
+        include=["documents", "metadatas"])
+    trechos = []
+    for id_, texto, meta in zip(resultado["ids"], resultado["documents"], resultado["metadatas"]):
+        trecho = {"id": id_, "texto": texto, "similaridade": 1.0, "relevancia": 1.0, **meta}
+        trecho["citacao"] = rotulo_citacao(trecho)
+        trechos.append(trecho)
+    return trechos
+
+
 def reordenar(reranker, pergunta, trechos):
     """
     O cross-encoder lê a pergunta e cada trecho juntos e dá uma nota de

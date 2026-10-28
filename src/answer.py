@@ -17,7 +17,8 @@ import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
 import ollama
 
-from retrieve import buscar
+import suap
+from retrieve import buscar, trechos_dos_artigos
 
 # Frase fixa de recusa. Ser sempre a mesma permite contar, na avaliação,
 # quantas vezes o sistema se recusou a responder.
@@ -35,6 +36,16 @@ Regras:
 do trecho, por exemplo [Organização Didática (RN 253/2025), Art. 54, p. 17].
 4. Nunca invente prazos, valores, percentuais ou números de artigo.
 5. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
+
+# Com o aluno conectado ao SUAP, a mensagem traz também a situação dele
+PROMPT_RAG_ALUNO = PROMPT_RAG.replace(
+    "1. Responda SOMENTE com base nos trechos de documentos fornecidos.",
+    "1. Responda SOMENTE com base nos trechos de documentos fornecidos e na situação do "
+    "aluno.") + """
+6. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo \
+sistema. Se a pergunta for sobre a situação dele, use esses números exatamente como \
+estão (não refaça contas), diga que vêm do boletim no SUAP e cite a regra das normas \
+que se aplica, com o rótulo do trecho."""
 
 PROMPT_SEM_RAG = """Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
 dúvidas de alunos sobre as normas da instituição.
@@ -83,6 +94,28 @@ def extrair_citacoes(resposta):
     return list(dict.fromkeys(re.findall(r"\[([^\[\]]+)\]", resposta)))
 
 
+def corrigir_rotulos(resposta, trechos):
+    """
+    A IA às vezes copia o rótulo errado: com outra página ("Art. 114, p. 17"
+    em vez de p. 27) ou trocando a página pelo parágrafo ("Art. 115, § 1º").
+    Se o documento e o artigo batem com um único trecho recebido, troca pelo
+    rótulo exato desse trecho.
+    """
+    rotulos = {t["citacao"].strip("[]") for t in trechos}
+
+    def chave(rotulo):
+        artigo = re.search(r"Art\. (\d+)", rotulo)
+        return rotulo.split(", ")[0], artigo.group(1) if artigo else None
+
+    for citacao in extrair_citacoes(resposta):
+        if citacao in rotulos or chave(citacao)[1] is None:
+            continue
+        iguais = [r for r in rotulos if chave(r) == chave(citacao)]
+        if len(iguais) == 1:
+            resposta = resposta.replace(f"[{citacao}]", f"[{iguais[0]}]")
+    return resposta
+
+
 def registrar(resultado):
     """Acrescenta a interação em logs/interacoes.jsonl (uma linha JSON por interação)."""
     config.ARQUIVO_LOG.parent.mkdir(parents=True, exist_ok=True)
@@ -91,10 +124,12 @@ def registrar(resultado):
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
-def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
+def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None):
     """
     Modo RAG: busca os trechos e responde com base neles. `ao_receber`: ver chamar_llm.
     `curso` ('Curso (Campus)'): inclui o PPC desse curso na busca (ver buscar).
+    `aluno` (de suap.carregar_aluno ou suap.PERFIS_DEMO): inclui a situação do
+    aluno, para perguntas como "quantas faltas ainda posso ter em BD II?".
 
     Retorna um dicionário com: pergunta, curso, modo, modelo, resposta, recusou,
     motivo_recusa, fontes, citacoes, chunks_recuperados e tempo_ms.
@@ -103,16 +138,28 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
     trechos = buscar(pergunta, curso=curso)
     melhor = max((t["similaridade"] for t in trechos), default=0.0)
 
-    if melhor < config.LIMIAR_SIMILARIDADE:
+    # Pergunta sobre a situação do aluno pode ser respondida pelos dados do SUAP
+    # mesmo sem um trecho muito parecido; as outras passam pela barreira
+    pessoal = aluno is not None and suap.pergunta_pessoal(pergunta, aluno)
+    if pessoal:
+        # As regras usadas nas contas (frequência e exame final) entram sempre
+        ids = {t["id"] for t in trechos}
+        trechos += [t for t in trechos_dos_artigos(suap.ARQUIVO_REGRAS, suap.ARTIGOS_REGRAS)
+                    if t["id"] not in ids]
+
+    if melhor < config.LIMIAR_SIMILARIDADE and not pessoal:
         # Primeira barreira: nada parecido o bastante. Não chamamos o LLM,
         # assim ele não tem chance de inventar uma resposta.
         resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
     else:
         contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
-        mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n"
+        situacao = f"Situação do aluno:\n{suap.resumo(aluno)}\n\n" if aluno else ""
+        mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n{situacao}"
                     f"Curso do aluno: {curso or 'não informado'}\n"
                     f"Pergunta do aluno: {pergunta}")
-        resposta = chamar_llm(PROMPT_RAG, mensagem, ao_receber)
+        resposta = chamar_llm(PROMPT_RAG_ALUNO if aluno else PROMPT_RAG, mensagem, ao_receber)
+        if aluno:
+            resposta = corrigir_rotulos(resposta, trechos)
         # Segunda barreira: o próprio LLM disse que os trechos não bastam
         motivo = "llm" if FRASE_RECUSA in resposta else None
         if motivo:
@@ -133,9 +180,12 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
         "chunks_recuperados": [{"id": t["id"], "similaridade": t["similaridade"]}
                                for t in trechos],
         "tempo_ms": round((time.perf_counter() - inicio) * 1000),
+        "usou_suap": aluno is not None,
     }
     if salvar_log:
-        registrar(resultado)
+        # LGPD: a resposta pode ter faltas e notas do aluno; fica fora do log
+        registrar({**resultado, "resposta": "[omitida: usou dados do SUAP]",
+                   "citacoes": []} if aluno else resultado)
     return resultado
 
 
@@ -167,12 +217,15 @@ def main():
                         help="responde sem consultar os documentos (modo de comparação)")
     parser.add_argument("--curso", help="curso do aluno, ex.: 'Tecnologia em Análise e "
                                         "Desenvolvimento de Sistemas (Teresina Central)'")
+    parser.add_argument("--demo", choices=list(suap.PERFIS_DEMO),
+                        help="responde como um aluno fictício conectado ao SUAP")
     args = parser.parse_args()
 
     if args.sem_rag:
         r = responder_sem_rag(args.pergunta)
     else:
-        r = responder(args.pergunta, curso=args.curso)
+        r = responder(args.pergunta, curso=args.curso,
+                      aluno=suap.PERFIS_DEMO[args.demo] if args.demo else None)
     print(r["resposta"])
     print(f"\n({r['modo']}, {r['modelo']}, {r['tempo_ms']} ms"
           f"{', recusou por ' + r['motivo_recusa'] if r['recusou'] else ''})")
