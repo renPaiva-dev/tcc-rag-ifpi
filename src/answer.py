@@ -147,8 +147,8 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
     if pessoal:
         # As regras usadas nas contas (frequência e exame final) entram sempre
         ids = {t["id"] for t in trechos}
-        trechos += [t for t in trechos_dos_artigos(suap.ARQUIVO_REGRAS, suap.ARTIGOS_REGRAS)
-                    if t["id"] not in ids]
+        for arquivo, artigos in suap.regras_da_pergunta(pergunta):
+            trechos += [t for t in trechos_dos_artigos(arquivo, artigos) if t["id"] not in ids]
 
     if melhor < config.LIMIAR_SIMILARIDADE and not pessoal:
         # Primeira barreira: nada parecido o bastante. Não chamamos o LLM,
@@ -156,7 +156,7 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
     else:
         contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
-        situacao = f"Situação do aluno:\n{suap.resumo(aluno)}\n\n" if aluno else ""
+        situacao = f"Situação do aluno:\n{suap.resumo(aluno, pergunta)}\n\n" if aluno else ""
         mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n{situacao}"
                     f"Curso do aluno: {curso or 'não informado'}\n"
                     f"Pergunta do aluno: {pergunta}")

@@ -31,8 +31,19 @@ import httpx
 
 # Regras da Organização Didática (RN 253/2025) usadas nas contas. Esses artigos
 # entram sempre no prompt das perguntas pessoais, para a IA citar a regra certa.
-ARQUIVO_REGRAS = "rn253_2025_od.pdf"
-ARTIGOS_REGRAS = ["114", "115"]
+REGRAS = [("rn253_2025_od.pdf", ["114", "115"])]
+# Nas perguntas sobre formatura, entra também a quebra de pré-requisito
+# (RN 192/2023), que aparece na previsão de conclusão
+REGRAS_CONCLUSAO = [("rn192_2023_prereq.pdf", ["2", "6"])]
+PALAVRAS_CONCLUSAO = ["formar", "formo", "formatura", "conclu", "termin", "acabar o curso"]
+
+
+def regras_da_pergunta(pergunta):
+    """Artigos das normas que entram sempre no contexto de uma pergunta pessoal."""
+    texto = _sem_acento(pergunta)
+    if any(p in texto for p in PALAVRAS_CONCLUSAO):
+        return REGRAS + REGRAS_CONCLUSAO
+    return REGRAS
 FREQUENCIA_MINIMA = 0.75   # Art. 114
 MEDIA_APROVACAO = 7.0      # Art. 114
 MEDIA_EXAME = 4.0          # Art. 115: abaixo disso, reprovado sem exame
@@ -293,16 +304,57 @@ def _proximo(ano, periodo):
     return (ano + 1, 1) if periodo == 2 else (ano, 2)
 
 
+def _aceita_quebra(disciplina):
+    """Sem quebra para TCC e componentes extensionistas (RN 192/2023, Art. 6º)."""
+    nome = _sem_acento(disciplina["disciplina"])
+    return "conclusao de curso" not in nome and "extens" not in nome
+
+
+def _simular(pendentes, feitas, periodo_atual, oferta_anual, impares_no_1o, quebras=0):
+    """
+    Plano semestre a semestre: em cada semestre entram as disciplinas pendentes
+    ofertadas nele e com os pré-requisitos cumpridos. Com `quebras`, até esse
+    número de disciplinas pode ser cursado junto com o seu pré-requisito
+    (quebra de pré-requisito). Devolve [(semestre, [disciplinas])], ou None se
+    alguma nunca puder ser cursada.
+    """
+    feitas, pendentes = set(feitas), list(pendentes)
+    ano, periodo = map(int, periodo_atual.split("."))
+    plano = []
+    while pendentes and len(plano) < 12:
+        ano, periodo = _proximo(ano, periodo)
+        impar = (periodo == 1) == impares_no_1o
+        ofertadas = [d for d in pendentes
+                     if not oferta_anual or (d["modulo"] % 2 == 1) == impar]
+        agora = [d for d in ofertadas if all(r in feitas for r in d["prerequisitos"])]
+        no_semestre = feitas | {d["codigo"] for d in agora}
+        for d in ofertadas:
+            if (quebras and d not in agora and _aceita_quebra(d)
+                    and all(r in no_semestre for r in d["prerequisitos"])):
+                agora.append(d)
+                quebras -= 1
+        plano.append((f"{ano}.{periodo}", agora))
+        feitas |= {d["codigo"] for d in agora}
+        pendentes = [d for d in pendentes if d not in agora]
+    return None if pendentes else plano
+
+
+def _descrever(plano):
+    return "; ".join(f"{sem}: " + (", ".join(d["disciplina"] for d in ds) or "nada a cursar")
+                     for sem, ds in plano)
+
+
 def previsao_conclusao(aluno):
     """
-    Simula, semestre a semestre, quando as disciplinas obrigatórias acabam:
+    Quando as disciplinas obrigatórias acabam, simulando semestre a semestre:
       - já cumpridas: as aprovadas no histórico; as do período atual contam
-        como aprovadas no fim dele (hipótese otimista, dita na resposta);
-      - cada disciplina só é ofertada uma vez por ano, no semestre do seu
-        módulo (entrada anual: PPC, 40 vagas por ano). Com entrada no 1º
-        semestre, módulos ímpares no 1º semestre e pares no 2º;
+        como aprovadas no fim dele;
       - só entra no semestre a disciplina com todos os pré-requisitos cumpridos;
       - supõe aprovação em tudo daí em diante e nenhum choque de horário.
+    A oferta é o que o sistema não sabe. Por isso há dois cenários:
+      - melhor caso: toda disciplina é ofertada em todo semestre;
+      - pior caso: cada disciplina só é ofertada uma vez por ano, no semestre
+        do seu módulo (entrada anual: PPC, 40 vagas por ano).
     Usa a matriz cujos nomes mais batem com o histórico do aluno. Sem matriz
     ou sem histórico, devolve None e a IA diz que não consegue calcular.
     """
@@ -320,48 +372,58 @@ def previsao_conclusao(aluno):
     feitas |= {_codigo(d, melhor) for d in aluno["disciplinas"]}  # supõe aprovação no período
     feitas.discard(None)
     pendentes = [d for d in melhor if d["codigo"] not in feitas]
-    ano, periodo = map(int, aluno["periodo"].split("."))
     if not pendentes:
         return (f"Se for aprovado em todas as disciplinas de {aluno['periodo']}, conclui as "
                 f"disciplinas obrigatórias neste período.")
 
-    ingresso = str(aluno.get("ingresso") or "")
-    impares_no_1o = not ingresso.rstrip().endswith("2")
-    plano = []
-    while pendentes and len(plano) < 12:
-        ano, periodo = _proximo(ano, periodo)
-        impar = (periodo == 1) == impares_no_1o
-        agora = [d for d in pendentes if (d["modulo"] % 2 == 1) == impar
-                 and all(r in feitas for r in d["prerequisitos"])]
-        plano.append((f"{ano}.{periodo}", agora))
-        feitas |= {d["codigo"] for d in agora}
-        pendentes = [d for d in pendentes if d not in agora]
-    if pendentes:
+    impares_no_1o = not str(aluno.get("ingresso") or "").rstrip().endswith("2")
+    rapido = _simular(pendentes, feitas, aluno["periodo"], False, impares_no_1o)
+    lento = _simular(pendentes, feitas, aluno["periodo"], True, impares_no_1o)
+    if not rapido or not lento:
         return None
+    # Até 2 quebras de pré-requisito por curso (RN 192/2023, Art. 6º); o sistema
+    # não sabe se o aluno já usou alguma
+    com_quebra = _simular(pendentes, feitas, aluno["periodo"], False, impares_no_1o, quebras=2)
 
-    passos = "; ".join(f"{sem}: " + (", ".join(d["disciplina"] for d in ds) or "nenhuma ofertada "
-                                    "que você possa cursar")
-                       for sem, ds in plano)
-    no_plano = {d["codigo"] for _, ds in plano for d in ds}
-    travadas = [f"{d['disciplina']} (exige "
-                + ", ".join(por_codigo[r]["disciplina"] for r in d["prerequisitos"] if r in no_plano)
-                + ")"
-                for _, ds in plano for d in ds if any(r in no_plano for r in d["prerequisitos"])]
+    # O que segura a conclusão: pendentes que dependem de outra pendente
+    codigos = {d["codigo"] for d in pendentes}
+    cadeias = [f"{d['disciplina']} exige "
+               + ", ".join(por_codigo[r]["disciplina"] for r in d["prerequisitos"] if r in codigos)
+               for d in pendentes if any(r in codigos for r in d["prerequisitos"])]
+
     texto = (f"Simulação do sistema, supondo aprovação em todas as disciplinas de "
-             f"{aluno['periodo']} e nas seguintes, com cada disciplina ofertada uma vez por "
-             f"ano, no semestre do seu módulo, e sem choque de horário. Plano: {passos}. "
-             f"Conclusão das disciplinas obrigatórias, no mínimo, no fim de {plano[-1][0]}.")
-    if travadas:
-        texto += (" Disciplinas atrasadas por pré-requisito ainda pendente: "
-                  + "; ".join(travadas) + ".")
+             f"{aluno['periodo']} e nas seguintes, sem choque de horário. "
+             f"Disciplinas obrigatórias que faltam depois de {aluno['periodo']}: "
+             f"{', '.join(d['disciplina'] for d in pendentes)}. ")
+    if cadeias:
+        texto += "Pré-requisitos que seguram a conclusão: " + "; ".join(cadeias) + ". "
+    if rapido[-1][0] == lento[-1][0]:
+        texto += (f"Conclusão das disciplinas obrigatórias, no mínimo, no fim de "
+                  f"{rapido[-1][0]}. Plano: {_descrever(rapido)}.")
+    else:
+        texto += (f"A conclusão das disciplinas obrigatórias depende da oferta do campus: "
+                  f"no melhor caso, se cada disciplina for ofertada em todo semestre, no fim de "
+                  f"{rapido[-1][0]} (plano: {_descrever(rapido)}); no pior caso, se cada uma "
+                  f"só for ofertada uma vez por ano, no semestre do seu módulo, no fim de "
+                  f"{lento[-1][0]} (plano: {_descrever(lento)}).")
+    if com_quebra and com_quebra[-1][0] < rapido[-1][0]:
+        quebradas = [d["disciplina"] for _, ds in com_quebra for d in ds
+                     if any(r in {x["codigo"] for x in ds} for r in d["prerequisitos"])]
+        texto += (f" Com quebra de pré-requisito para {', '.join(quebradas)} (cursar junto "
+                  f"com o pré-requisito), e se o campus ofertar as disciplinas, dá para concluir "
+                  f"no fim de {com_quebra[-1][0]} (plano: {_descrever(com_quebra)}). A quebra é "
+                  f"excepcional: vale, por exemplo, quando o fluxo curricular está comprometido; "
+                  f"é pedida pelo SUAP no prazo do calendário e decidida pelo Colegiado; no "
+                  f"máximo 2 por curso; não vale para TCC nem componentes extensionistas.")
     return texto + (" Além disso, é preciso cumprir a optativa e as atividades "
                     "complementares que estiverem pendentes.")
 
 
-def resumo(aluno):
+def resumo(aluno, pergunta=""):
     """
     Bloco de texto com a situação do aluno, que entra no prompt. Os números
     já vêm calculados; a IA só precisa escolher o que responde à pergunta.
+    A previsão de conclusão (longa) só entra nas perguntas sobre formatura.
     """
     partes = [f"Curso: {aluno['curso']}. Período letivo: {aluno['periodo']}."]
     if aluno.get("ira"):
@@ -379,7 +441,8 @@ def resumo(aluno):
             partes.append(f"- {nomes[chave]}: esperado {horas.get('esperad', '?')} h, "
                           f"cumprido {horas.get('cumprid', '?')} h, "
                           f"pendente {horas.get('pendent', '?')} h.")
-    previsao = previsao_conclusao(aluno)
+    sobre_conclusao = any(p in _sem_acento(pergunta) for p in PALAVRAS_CONCLUSAO)
+    previsao = previsao_conclusao(aluno) if sobre_conclusao else None
     if previsao:
         partes.append(f"Previsão de conclusão: {previsao}")
     return "\n".join(partes)
@@ -489,9 +552,21 @@ def main():
     grupo.add_argument("--demo", choices=list(PERFIS_DEMO), help="aluno fictício")
     parser.add_argument("--diagnostico", action="store_true",
                         help="com --usuario: mostra o que a API devolve, sem os dados")
+    parser.add_argument("--matriz", action="store_true",
+                        help="com --usuario: mostra como cada disciplina foi reconhecida na matriz")
     args = parser.parse_args()
     if args.diagnostico and args.usuario:
         diagnosticar(entrar(args.usuario, getpass.getpass("Senha do SUAP: ")))
+        return
+    if args.matriz and args.usuario:
+        aluno = carregar_aluno(entrar(args.usuario, getpass.getpass("Senha do SUAP: ")))
+        for nome, matriz in carregar_matrizes().items():
+            print(f"== Matriz {nome}")
+            for d in aluno["historico"] + aluno["disciplinas"]:
+                codigo = _codigo(d, matriz)
+                print(f"  {d.get('periodo', aluno['periodo'])}  {d['situacao']:<25} "
+                      f"{codigo or '??':>3}  {d['nome']}")
+        print(previsao_conclusao(aluno))
         return
     if args.demo:
         aluno = PERFIS_DEMO[args.demo]
