@@ -58,40 +58,30 @@ FORA_DO_ESCOPO = [
 CURSO = "Tecnologia em Análise e Desenvolvimento de Sistemas (Teresina Central)"
 
 
-def melhores_notas(pergunta):
-    """Maior similaridade (embeddings) e maior relevância (reranker) entre os trechos."""
-    trechos = buscar(pergunta, curso=CURSO)
-    return (max(t["similaridade"] for t in trechos),
-            max((t.get("relevancia", 0.0) for t in trechos), default=0.0))
+def melhor_similaridade(pergunta):
+    return max(t["similaridade"] for t in buscar(pergunta, curso=CURSO))
 
 
-def calibrar(nome, resp, fora, limiares, atual):
+def main():
+    resp = [(melhor_similaridade(p), p) for p in RESPONDIVEIS]
+    fora = [(melhor_similaridade(p), p) for p in FORA_DO_ESCOPO]
+
     for titulo, grupo in [("RESPONDÍVEIS", resp), ("FORA DO ESCOPO", fora)]:
-        print(f"\n{titulo} ({nome})")
-        for nota, p in sorted(grupo):
-            print(f"  {nota:.3f}  {p}")
+        print(f"\n{titulo}")
+        for sim, p in sorted(grupo):
+            print(f"  {sim:.3f}  {p}")
 
-    print(f"\nMenor {nome} entre as respondíveis: {min(resp)[0]:.3f}")
-    print(f"Maior {nome} entre as fora do escopo: {max(fora)[0]:.3f}")
+    print(f"\nMenor similaridade entre as respondíveis: {min(resp)[0]:.3f}")
+    print(f"Maior similaridade entre as fora do escopo: {max(fora)[0]:.3f}")
 
     # Testa limiares e conta os erros de cada tipo
     print("\nlimiar | respondíveis bloqueadas | fora do escopo que passariam")
-    for limiar in limiares:
+    for limiar in [x / 100 for x in range(80, 91)]:
         bloqueadas = sum(s < limiar for s, _ in resp)
         passariam = sum(s >= limiar for s, _ in fora)
         print(f" {limiar:.2f} | {bloqueadas:>2}/{len(resp)}"
               f"{'':20}| {passariam:>2}/{len(fora)}")
-    print(f"\nLimiar atual (config): {atual}")
-
-
-def main():
-    resp = [(melhores_notas(p), p) for p in RESPONDIVEIS]
-    fora = [(melhores_notas(p), p) for p in FORA_DO_ESCOPO]
-    calibrar("similaridade", [(n[0], p) for n, p in resp], [(n[0], p) for n, p in fora],
-             [x / 100 for x in range(80, 91)], config.LIMIAR_SIMILARIDADE)
-    if config.MODELO_RERANKER:
-        calibrar("relevância", [(n[1], p) for n, p in resp], [(n[1], p) for n, p in fora],
-                 [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5], config.LIMIAR_RELEVANCIA)
+    print(f"\nLimiar atual (config): {config.LIMIAR_SIMILARIDADE}")
 
 
 if __name__ == "__main__":

@@ -723,44 +723,15 @@ def main():
                             normalize_embeddings=True, batch_size=32,
                             show_progress_bar=True)
 
-    # Perguntas de aluno geradas para cada trecho (gerar_perguntas.py)
-    geradas = {}
-    if config.ARQUIVO_PERGUNTAS_SINTETICAS.exists():
-        geradas = json.loads(config.ARQUIVO_PERGUNTAS_SINTETICAS.read_text(encoding="utf-8"))
-    for c in todos:
-        c["perguntas_geradas"] = geradas.get(c["id"], {}).get("perguntas", [])
-
     campos_metadados = ["arquivo", "documento", "curso", "parte", "capitulo", "secao",
                         "artigo", "pagina", "pagina_fim", "n_tokens"]
-    metadados = [{**{k: c[k] for k in campos_metadados},
-                  "perguntas_geradas": "\n".join(c["perguntas_geradas"])} for c in todos]
     colecao.add(
         ids=[c["id"] for c in todos],
         embeddings=vetores.tolist(),
         documents=[c["texto_indexado"] for c in todos],
-        metadatas=metadados,
+        metadatas=[{k: c[k] for k in campos_metadados} for c in todos],
     )
-
-    # Cada pergunta gerada também vira uma entrada, com o vetor da pergunta mas
-    # o texto e os metadados do trecho, e "trecho" apontando para ele. Assim a
-    # pergunta do aluno encontra o trecho pelas palavras de aluno. A busca junta
-    # as entradas do mesmo trecho.
-    perguntas = [(i, n, p) for i, c in enumerate(todos)
-                 for n, p in enumerate(c["perguntas_geradas"])]
-    if perguntas:
-        print(f"Gerando embeddings de {len(perguntas)} perguntas geradas...")
-        # Pergunta comparada com pergunta: as duas com o prefixo "query: "
-        vetores = modelo.encode(["query: " + p for _, _, p in perguntas],
-                                normalize_embeddings=True, batch_size=32,
-                                show_progress_bar=True)
-        colecao.add(
-            ids=[f"{todos[i]['id']}?{n}" for i, n, _ in perguntas],
-            embeddings=vetores.tolist(),
-            documents=[todos[i]["texto_indexado"] for i, _, _ in perguntas],
-            metadatas=[{**metadados[i], "trecho": todos[i]["id"]} for i, _, _ in perguntas],
-        )
-    print(f"Pronto: {len(todos)} chunks e {len(perguntas)} perguntas geradas no banco "
-          f"({config.PASTA_CHROMA}).")
+    print(f"Pronto: {colecao.count()} chunks no banco ({config.PASTA_CHROMA}).")
 
 
 if __name__ == "__main__":

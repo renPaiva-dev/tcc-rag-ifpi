@@ -19,7 +19,6 @@ load_dotenv(RAIZ / ".env")
 # --- Caminhos ---------------------------------------------------------------
 PASTA_PDFS = RAIZ / "data" / "pdfs"
 PASTA_PROCESSADOS = RAIZ / "data" / "processed"
-ARQUIVO_PERGUNTAS_SINTETICAS = PASTA_PROCESSADOS / "perguntas_sinteticas.json"  # ver gerar_perguntas.py
 ARQUIVO_DOCUMENTOS = RAIZ / "data" / "documentos.csv"  # nomes oficiais dos PDFs
 PASTA_CHROMA = RAIZ / "chroma_db"
 ARQUIVO_LOG = RAIZ / "logs" / "interacoes.jsonl"
@@ -73,21 +72,13 @@ TOP_K_PPC = int(os.getenv("TOP_K_PPC", "2"))  # vagas extras para o PPC do curso
 # TOP_K (e TOP_K_PPC) melhores. RERANKER= (vazio) desliga: só embeddings.
 # Escolhido no conjunto de desenvolvimento (eval/dev_busca.py): recall 13/20
 # sem reranker, 16/20 com mmarco-mMiniLMv2 e 17/20 com bge-reranker-v2-m3.
-# Versão 2 (dev com 33 perguntas, banco com as perguntas geradas): 28/33 com
-# 20 candidatos e 30/33 com 40.
 # Usa a cópia em modelos/<nome> se existir; senão baixa do Hugging Face.
 _reranker = os.getenv("RERANKER", "BAAI/bge-reranker-v2-m3")
 _reranker_local = RAIZ / "modelos" / Path(_reranker).name
 MODELO_RERANKER = str(_reranker_local) if _reranker and _reranker_local.exists() else _reranker
-CANDIDATOS = int(os.getenv("CANDIDATOS", "40"))
-CANDIDATOS_PPC = int(os.getenv("CANDIDATOS_PPC", "20"))
-# Barreira contra perguntas fora do escopo (calibrada em eval/calibrar_limiar.py).
-# Sem reranker, usa a similaridade (calibrada no banco sem as perguntas geradas,
-# que elevam a similaridade de tudo). Com reranker, usa a relevância dada por
-# ele (0 a 1), que separa muito melhor: 0,3 não bloqueia nenhuma respondível e
-# deixa passar 2 de 12 fora do escopo (a similaridade, 10 de 12).
+CANDIDATOS = int(os.getenv("CANDIDATOS", "20"))
+CANDIDATOS_PPC = int(os.getenv("CANDIDATOS_PPC", "10"))
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
-LIMIAR_RELEVANCIA = float(os.getenv("LIMIAR_RELEVANCIA", "0.3"))
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
 MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b-instruct")

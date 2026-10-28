@@ -8,7 +8,6 @@ trechos que iriam para a IA.
 
 Uso:
     python eval/dev_busca.py
-    python eval/dev_busca.py "sem reranker" "bge-reranker-v2-m3"   # só algumas
 """
 
 import csv
@@ -23,8 +22,6 @@ import retrieve  # noqa: E402
 
 ARQUIVO_DEV = Path(__file__).resolve().parent / "dev.csv"
 
-# (nome, reranker, candidatos, candidatos do PPC). Os resultados dependem do
-# banco: com as perguntas geradas (gerar_perguntas.py) indexadas ou não.
 CONFIGURACOES = [
     ("sem reranker", "", 20, 10),
     ("mmarco-mMiniLMv2", "mmarco-mMiniLMv2", 20, 10),
@@ -58,10 +55,8 @@ def avaliar(nome, reranker, candidatos, candidatos_ppc, perguntas):
 def main():
     with open(ARQUIVO_DEV, encoding="utf-8") as f:
         perguntas = list(csv.DictReader(f))
-    escolhidas = sys.argv[1:]  # nomes das configurações; sem nada, roda todas
     for configuracao in CONFIGURACOES:
-        if not escolhidas or configuracao[0] in escolhidas:
-            avaliar(*configuracao, perguntas)
+        avaliar(*configuracao, perguntas)
 
 
 if __name__ == "__main__":

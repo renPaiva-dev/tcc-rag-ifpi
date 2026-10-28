@@ -101,15 +101,9 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None):
     """
     inicio = time.perf_counter()
     trechos = buscar(pergunta, curso=curso)
-    # Com reranker, a nota dele separa melhor o que é respondível; sem, a similaridade
-    if config.MODELO_RERANKER:
-        melhor = max((t["relevancia"] for t in trechos), default=0.0)
-        limiar = config.LIMIAR_RELEVANCIA
-    else:
-        melhor = max((t["similaridade"] for t in trechos), default=0.0)
-        limiar = config.LIMIAR_SIMILARIDADE
+    melhor = max((t["similaridade"] for t in trechos), default=0.0)
 
-    if melhor < limiar:
+    if melhor < config.LIMIAR_SIMILARIDADE:
         # Primeira barreira: nada parecido o bastante. Não chamamos o LLM,
         # assim ele não tem chance de inventar uma resposta.
         resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
