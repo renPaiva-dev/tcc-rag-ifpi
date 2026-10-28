@@ -150,10 +150,14 @@ def boas_vindas():
 
 def curso_do_aluno(aluno):
     """Curso do SUAP ('Tecnologia em ...') -> opção do seletor ('... (Campus)'), se houver PPC."""
-    nome = suap._sem_acento(aluno["curso"])
-    for i, opcao in enumerate(cursos_disponiveis()):
-        if suap._sem_acento(opcao).startswith(nome):
-            return i
+    # O SUAP pode trazer o nome do curso ou só um código (ex.: "11TADS");
+    # a matriz costuma trazer o nome por extenso
+    for texto in (aluno.get("curso", ""), aluno.get("matriz", "")):
+        nome = suap._sem_acento(texto)
+        for i, opcao in enumerate(cursos_disponiveis()):
+            curso = suap._sem_acento(opcao.rsplit(" (", 1)[0])
+            if nome and (nome.startswith(curso) or curso in nome):
+                return i
     return None
 
 

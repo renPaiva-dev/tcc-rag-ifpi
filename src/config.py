@@ -87,3 +87,6 @@ MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b-instruct")
 # SUAP_HABILITADO=0 esconde o login na interface (o modo demonstração continua).
 SUAP_HABILITADO = os.getenv("SUAP_HABILITADO", "1") == "1"
 SUAP_URL = os.getenv("SUAP_URL", "https://suap.ifpi.edu.br")
+# Matrizes curriculares (módulo, carga horária e pré-requisitos), transcritas
+# dos PPCs, para a previsão de conclusão. Por ora, só a de ADS.
+PASTA_MATRIZES = RAIZ / "data" / "matrizes"

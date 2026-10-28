@@ -15,11 +15,14 @@ Sem acesso ao SUAP, o modo demonstração usa alunos fictícios (PERFIS_DEMO).
 Uso:
     python src/suap.py --demo "Aluna regular"
     python src/suap.py --usuario 20231ADSTSA0001   # pede a senha
+    python src/suap.py --usuario 20231ADSTSA0001 --diagnostico   # sem mostrar dados
 """
 
 import argparse
+import csv
 import getpass
 import math
+import re
 import unicodedata
 
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
@@ -70,13 +73,24 @@ def _get(token, caminho):
 def carregar_aluno(token):
     """
     Busca no SUAP os dados do aluno e devolve no formato usado pelo assistente:
-    {"nome", "curso", "ira", "periodo": "2026.1", "disciplinas": [...],
-     "requisitos": {...}}. Só o período letivo mais recente entra.
+    {"nome", "curso", "ira", "periodo": "2026.2", "disciplinas": [...],
+     "requisitos": {...}}. Só o período letivo atual entra.
     """
     dados = _get(token, "ensino/meus-dados-aluno/")
     periodos = _get(token, "ensino/meus-periodos-letivos/")["results"]
     atual = max(periodos, key=lambda p: (p["ano_letivo"], p["periodo_letivo"]))
-    boletim = _get(token, f"ensino/meu-boletim/{atual['ano_letivo']}/{atual['periodo_letivo']}/")
+    disciplinas = _disciplinas_do_periodo(token, atual["ano_letivo"], atual["periodo_letivo"])
+    # Histórico dos períodos anteriores: o que já foi aprovado (para a previsão)
+    historico = []
+    for p in periodos:
+        if p == atual:
+            continue
+        try:
+            anteriores = _disciplinas_do_periodo(token, p["ano_letivo"], p["periodo_letivo"])
+        except ErroSUAP:
+            continue
+        historico += [{**d, "periodo": f"{p['ano_letivo']}.{p['periodo_letivo']}"}
+                      for d in anteriores]
     try:
         requisitos = _get(token, "ensino/requisitos-conclusao/")
     except ErroSUAP:
@@ -84,17 +98,44 @@ def carregar_aluno(token):
     return {
         "nome": dados.get("nome") or dados.get("email_academico", ""),
         "curso": dados.get("curso", ""),
+        "matriz": dados.get("matriz", ""),
+        "ingresso": dados.get("ingresso", ""),
+        "qtd_periodos": dados.get("qtd_periodos"),
         "ira": dados.get("ira"),
         "periodo": f"{atual['ano_letivo']}.{atual['periodo_letivo']}",
-        "disciplinas": [_disciplina(d) for d in boletim["results"]],
+        "disciplinas": disciplinas,
+        "historico": historico,
         "requisitos": _requisitos(requisitos),
     }
+
+
+def _disciplinas_do_periodo(token, ano, periodo):
+    """
+    Faltas e notas das disciplinas do período. O endpoint "disciplinas/{semestre}"
+    traz tudo; o formato do semestre não é documentado, então testamos os dois.
+    O "meu-boletim", que traz o mesmo, deu erro 500 em todos os períodos nos
+    testes com o SUAP do IFPI; fica como alternativa.
+    """
+    for semestre in (f"{ano}.{periodo}", f"{ano}{periodo}"):
+        try:
+            resultado = _get(token, f"ensino/disciplinas/{semestre}/")["results"]
+        except ErroSUAP as erro:
+            if "expirou" in str(erro):
+                raise
+            continue
+        if resultado:
+            return [_disciplina_semestre(d) for d in resultado]
+    try:
+        return [_disciplina(d) for d in _get(token, f"ensino/meu-boletim/{ano}/{periodo}/")["results"]]
+    except ErroSUAP:
+        raise ErroSUAP(f"O SUAP não devolveu as suas disciplinas de {ano}.{periodo}. "
+                       "Tente de novo mais tarde.") from None
 
 
 def _numero(valor):
     """Nota do SUAP (número, texto "7,5" ou {"nota": ...}) como float, ou None."""
     if isinstance(valor, dict):
-        valor = valor.get("nota")
+        valor = next((valor[k] for k in ("nota", "valor", "media") if k in valor), None)
     if valor in (None, ""):
         return None
     try:
@@ -117,11 +158,42 @@ def _disciplina(d):
     }
 
 
+def _media_por_tipo(medias, *trechos):
+    """Nota da lista de médias ({"tipo", "nota"}) cujo tipo contém um dos trechos."""
+    for m in medias:
+        tipo = _sem_acento(m.get("tipo") or "")
+        if any(t in tipo for t in trechos):
+            return _numero(m)
+    return None
+
+
+def _disciplina_semestre(d):
+    """
+    Disciplina no formato do endpoint "disciplinas/{semestre}". As médias vêm
+    numa lista com o tipo de cada uma (média da disciplina, exame final, média
+    final); a média semestral é a da disciplina.
+    """
+    notas = [_numero(n) for n in d.get("notas") or []]
+    medias = d.get("medias") or []
+    situacao = d.get("situacao") or ""
+    return {
+        "nome": d["descricao"] or d.get("sigla", ""),
+        "carga_horaria": d["ch_total_aula"],
+        "carga_horaria_relogio": d.get("ch_total_relogio"),
+        "faltas": d["qtd_faltas"],
+        "frequencia": d.get("frequencia"),
+        "notas": [n for n in notas if n is not None],
+        "media": _media_por_tipo(medias, "disciplina", "md", "semestral"),
+        "exame": _media_por_tipo(medias, "exame", "avaliacao final", "naf"),
+        "situacao": situacao.get("rotulo", "") if isinstance(situacao, dict) else situacao,
+    }
+
+
 def _requisitos(r):
     """
     Horas esperadas, cumpridas e pendentes por requisito (atividades
-    complementares, estágio, TCC...). A API não documenta o formato interno de
-    cada campo; aceitamos {"esperado", "cumprido", "pendente"} e variações.
+    complementares, estágio, TCC...), no formato {"ch_esperada", "ch_cumprida",
+    "ch_pendente"} devolvido pelo SUAP do IFPI.
     """
     resultado = {}
     for chave, valor in r.items():
@@ -129,7 +201,7 @@ def _requisitos(r):
             continue
         horas = {}
         for campo, numero in valor.items():
-            nome = campo.lower()
+            nome = campo.lower().removeprefix("ch_")
             for tipo in ("esperad", "cumprid", "pendent"):
                 if nome.startswith(tipo) and _numero(numero) is not None:
                     horas[tipo] = _numero(numero)
@@ -191,6 +263,101 @@ def _br(numero):
     return f"{numero:.1f}".replace(".", ",")
 
 
+def carregar_matrizes():
+    """Matrizes curriculares em data/matrizes (transcritas do PPC de cada curso)."""
+    matrizes = {}
+    for arquivo in sorted(config.PASTA_MATRIZES.glob("*.csv")):
+        with open(arquivo, encoding="utf-8") as f:
+            matrizes[arquivo.stem] = [{**d, "modulo": int(d["modulo"]), "ch": int(d["ch"]),
+                                       "prerequisitos": d["prerequisitos"].split()}
+                                      for d in csv.DictReader(f)]
+    return matrizes
+
+
+def _codigo(disciplina_suap, matriz):
+    """Código da disciplina do SUAP na matriz, comparando os nomes sem acento."""
+    nome = _sem_acento(disciplina_suap["nome"])
+    # Nome inteiro ("Banco de Dados I" não pode casar com "Banco de Dados II");
+    # entre os que casam, o mais longo
+    iguais = [d for d in matriz
+              if re.search(r"(?<!\w)" + re.escape(_sem_acento(d["disciplina"])) + r"(?!\w)", nome)]
+    return max(iguais, key=lambda d: len(d["disciplina"]))["codigo"] if iguais else None
+
+
+def _aprovado(situacao):
+    s = _sem_acento(situacao)
+    return any(p in s for p in ("aprovad", "dispensad", "aproveitament", "certificad"))
+
+
+def _proximo(ano, periodo):
+    return (ano + 1, 1) if periodo == 2 else (ano, 2)
+
+
+def previsao_conclusao(aluno):
+    """
+    Simula, semestre a semestre, quando as disciplinas obrigatórias acabam:
+      - já cumpridas: as aprovadas no histórico; as do período atual contam
+        como aprovadas no fim dele (hipótese otimista, dita na resposta);
+      - cada disciplina só é ofertada uma vez por ano, no semestre do seu
+        módulo (entrada anual: PPC, 40 vagas por ano). Com entrada no 1º
+        semestre, módulos ímpares no 1º semestre e pares no 2º;
+      - só entra no semestre a disciplina com todos os pré-requisitos cumpridos;
+      - supõe aprovação em tudo daí em diante e nenhum choque de horário.
+    Usa a matriz cujos nomes mais batem com o histórico do aluno. Sem matriz
+    ou sem histórico, devolve None e a IA diz que não consegue calcular.
+    """
+    cursadas = aluno.get("historico", []) + aluno["disciplinas"]
+    melhor, acertos = None, 0
+    for matriz in carregar_matrizes().values():
+        n = sum(_codigo(d, matriz) is not None for d in cursadas)
+        if n > acertos:
+            melhor, acertos = matriz, n
+    if not melhor or acertos < len(cursadas) / 2:
+        return None
+    por_codigo = {d["codigo"]: d for d in melhor}
+
+    feitas = {_codigo(d, melhor) for d in aluno.get("historico", []) if _aprovado(d["situacao"])}
+    feitas |= {_codigo(d, melhor) for d in aluno["disciplinas"]}  # supõe aprovação no período
+    feitas.discard(None)
+    pendentes = [d for d in melhor if d["codigo"] not in feitas]
+    ano, periodo = map(int, aluno["periodo"].split("."))
+    if not pendentes:
+        return (f"Se for aprovado em todas as disciplinas de {aluno['periodo']}, conclui as "
+                f"disciplinas obrigatórias neste período.")
+
+    ingresso = str(aluno.get("ingresso") or "")
+    impares_no_1o = not ingresso.rstrip().endswith("2")
+    plano = []
+    while pendentes and len(plano) < 12:
+        ano, periodo = _proximo(ano, periodo)
+        impar = (periodo == 1) == impares_no_1o
+        agora = [d for d in pendentes if (d["modulo"] % 2 == 1) == impar
+                 and all(r in feitas for r in d["prerequisitos"])]
+        plano.append((f"{ano}.{periodo}", agora))
+        feitas |= {d["codigo"] for d in agora}
+        pendentes = [d for d in pendentes if d not in agora]
+    if pendentes:
+        return None
+
+    passos = "; ".join(f"{sem}: " + (", ".join(d["disciplina"] for d in ds) or "nenhuma ofertada "
+                                    "que você possa cursar")
+                       for sem, ds in plano)
+    no_plano = {d["codigo"] for _, ds in plano for d in ds}
+    travadas = [f"{d['disciplina']} (exige "
+                + ", ".join(por_codigo[r]["disciplina"] for r in d["prerequisitos"] if r in no_plano)
+                + ")"
+                for _, ds in plano for d in ds if any(r in no_plano for r in d["prerequisitos"])]
+    texto = (f"Simulação do sistema, supondo aprovação em todas as disciplinas de "
+             f"{aluno['periodo']} e nas seguintes, com cada disciplina ofertada uma vez por "
+             f"ano, no semestre do seu módulo, e sem choque de horário. Plano: {passos}. "
+             f"Conclusão das disciplinas obrigatórias, no mínimo, no fim de {plano[-1][0]}.")
+    if travadas:
+        texto += (" Disciplinas atrasadas por pré-requisito ainda pendente: "
+                  + "; ".join(travadas) + ".")
+    return texto + (" Além disso, é preciso cumprir a optativa e as atividades "
+                    "complementares que estiverem pendentes.")
+
+
 def resumo(aluno):
     """
     Bloco de texto com a situação do aluno, que entra no prompt. Os números
@@ -212,6 +379,9 @@ def resumo(aluno):
             partes.append(f"- {nomes[chave]}: esperado {horas.get('esperad', '?')} h, "
                           f"cumprido {horas.get('cumprid', '?')} h, "
                           f"pendente {horas.get('pendent', '?')} h.")
+    previsao = previsao_conclusao(aluno)
+    if previsao:
+        partes.append(f"Previsão de conclusão: {previsao}")
     return "\n".join(partes)
 
 
@@ -274,12 +444,55 @@ PERFIS_DEMO = {
 }
 
 
+def _estrutura(valor):
+    """Só os nomes dos campos e os tipos, sem os valores (para não expor dados pessoais)."""
+    if isinstance(valor, dict):
+        return {k: _estrutura(v) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [_estrutura(valor[0])] if valor else []
+    return type(valor).__name__
+
+
+def diagnosticar(token):
+    """Mostra o que cada endpoint devolve: código HTTP e estrutura, sem os dados."""
+    def tentar(caminho):
+        r = httpx.get(f"{config.SUAP_URL}/api/{caminho}", timeout=30,
+                      headers={"Authorization": f"Bearer {token}"})
+        corpo = r.json() if "json" in r.headers.get("content-type", "") else r.text[:200]
+        print(f"{r.status_code}  {caminho}")
+        if r.status_code == 200:
+            print(f"     {_estrutura(corpo)}")
+        else:
+            print(f"     {corpo if isinstance(corpo, str) else _estrutura(corpo)}")
+        return r.status_code, corpo
+
+    tentar("ensino/meus-dados-aluno/")
+    _, periodos = tentar("ensino/meus-periodos-letivos/")
+    for p in periodos.get("results", []) if isinstance(periodos, dict) else []:
+        ano, per = p["ano_letivo"], p["periodo_letivo"]
+        tentar(f"ensino/meu-boletim/{ano}/{per}/")
+        for semestre in (f"{ano}.{per}", f"{ano}{per}"):
+            codigo, corpo = tentar(f"ensino/disciplinas/{semestre}/")
+            if codigo == 200 and corpo.get("results"):
+                d = corpo["results"][0]
+                # Os tipos são rótulos fixos do SUAP (não são dados pessoais)
+                print(f"     tipos das notas: {[n.get('tipo') for n in d.get('notas') or []]}")
+                print(f"     tipos das medias: {[m.get('tipo') for m in d.get('medias') or []]}")
+                print(f"     situacao.status: {(d.get('situacao') or {}).get('status')}")
+    tentar("ensino/requisitos-conclusao/")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Mostra a situação do aluno vinda do SUAP.")
     grupo = parser.add_mutually_exclusive_group(required=True)
     grupo.add_argument("--usuario", help="matrícula no SUAP (a senha é pedida)")
     grupo.add_argument("--demo", choices=list(PERFIS_DEMO), help="aluno fictício")
+    parser.add_argument("--diagnostico", action="store_true",
+                        help="com --usuario: mostra o que a API devolve, sem os dados")
     args = parser.parse_args()
+    if args.diagnostico and args.usuario:
+        diagnosticar(entrar(args.usuario, getpass.getpass("Senha do SUAP: ")))
+        return
     if args.demo:
         aluno = PERFIS_DEMO[args.demo]
     else:

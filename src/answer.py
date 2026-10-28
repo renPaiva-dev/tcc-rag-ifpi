@@ -44,8 +44,11 @@ PROMPT_RAG_ALUNO = PROMPT_RAG.replace(
     "aluno.") + """
 6. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo \
 sistema. Se a pergunta for sobre a situação dele, use esses números exatamente como \
-estão (não refaça contas), diga que vêm do boletim no SUAP e cite a regra das normas \
-que se aplica, com o rótulo do trecho."""
+estão (não refaça contas), diga que vêm do boletim no SUAP e, se algum trecho trouxer \
+a regra que se aplica, cite-o com o rótulo.
+7. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam \
+escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os \
+dados mostram e que o sistema não consegue calcular o resto."""
 
 PROMPT_SEM_RAG = """Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
 dúvidas de alunos sobre as normas da instituição.
