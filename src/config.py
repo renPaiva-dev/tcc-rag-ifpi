@@ -63,6 +63,16 @@ SECOES_FORA_DO_ESCOPO = {
     ],
 }
 
+# Tabelas em que cada linha é um assunto independente (ex.: uma linha por
+# campus). Cada linha que começa com o prefixo vira um trecho próprio, precedido
+# do título; sem isso, um trecho junta vários campi e a IA troca as datas de um
+# campus pelas de outro.
+TABELAS_UMA_LINHA_POR_TRECHO = {
+    "rn263_2026_calendario.pdf": (
+        "CAMPUS:", "Início e término dos semestres letivos de 2026 (1º semestre = 2026/1, "
+                   "2º semestre = 2026/2) no campus:"),
+}
+
 # --- Busca e resposta (usados a partir da Fase 2) ---------------------------
 TOP_K = int(os.getenv("TOP_K", "4"))          # trechos das normas gerais
 TOP_K_PPC = int(os.getenv("TOP_K_PPC", "2"))  # vagas extras para o PPC do curso do aluno
@@ -81,11 +91,29 @@ CANDIDATOS_PPC = int(os.getenv("CANDIDATOS_PPC", "10"))
 LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
-MODELO_LLM = os.getenv("LLM_MODEL", "qwen3:4b-instruct")
+# Onde roda o modelo de linguagem:
+#   LLM_PROVEDOR=ollama (padrão): local, nada sai do computador;
+#   LLM_PROVEDOR=api: API no padrão OpenAI. O padrão é a Groq (gratuita, com
+#   limite de uso); a chave vai em GROQ_API_KEY (ou LLM_API_KEY) no .env.
+#   Usado na versão pública, que não tem placa de vídeo nem dados do SUAP.
+LLM_PROVEDOR = os.getenv("LLM_PROVEDOR", "ollama")
+LLM_API_URL = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1")
+LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY", "")
+_modelo_padrao = "llama-3.3-70b-versatile" if LLM_PROVEDOR == "api" else "qwen3:4b-instruct"
+MODELO_LLM = os.getenv("LLM_MODEL", _modelo_padrao)
 
 # --- Integração com o SUAP (ver suap.py) ------------------------------------
+# Versão pública (site aberto a qualquer pessoa): mostra o aviso de protótipo,
+# os botões de avaliação e o limite de perguntas, e desliga o login do SUAP,
+# para ninguém digitar a senha num site que não é do IFPI.
+VERSAO_PUBLICA = os.getenv("VERSAO_PUBLICA", "0") == "1"
+PERGUNTAS_POR_SESSAO = int(os.getenv("PERGUNTAS_POR_SESSAO", "30"))
+ARQUIVO_AVALIACOES = RAIZ / "logs" / "avaliacoes.jsonl"
 # SUAP_HABILITADO=0 esconde o login na interface (o modo demonstração continua).
-SUAP_HABILITADO = os.getenv("SUAP_HABILITADO", "1") == "1"
+# Com a IA por API, o login real fica sempre desligado: as notas e faltas do
+# aluno iriam para o serviço externo.
+SUAP_HABILITADO = (os.getenv("SUAP_HABILITADO", "0" if VERSAO_PUBLICA else "1") == "1"
+                   and LLM_PROVEDOR == "ollama")
 SUAP_URL = os.getenv("SUAP_URL", "https://suap.ifpi.edu.br")
 # Matrizes curriculares (módulo, carga horária e pré-requisitos), transcritas
 # dos PPCs, para a previsão de conclusão. Por ora, só a de ADS.

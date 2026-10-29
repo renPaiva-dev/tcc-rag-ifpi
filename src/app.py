@@ -9,14 +9,16 @@ das perguntas anteriores), igual ao que é medido na avaliação.
 """
 
 import csv
+import json
 import re
+from datetime import datetime
 
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
 import streamlit as st
 
 import suap
-from answer import extrair_citacoes, responder, responder_sem_rag
+from answer import ErroLLM, extrair_citacoes, responder, responder_sem_rag
 from retrieve import carregar_colecao, carregar_modelo, cursos_disponiveis
 
 st.set_page_config(page_title="Assistente Acadêmico IFPI", page_icon="🎓",
@@ -120,10 +122,26 @@ def mostrar_fontes(resultado, citacoes):
                 st.divider()
 
 
-def mostrar_resposta(resultado):
+def registrar_avaliacao(resultado, chave):
+    """Guarda o 👍/👎 do aluno (pergunta e resposta, sem dados pessoais)."""
+    nota = st.session_state.get(chave)
+    if nota is None or resultado.get("usou_suap"):
+        return
+    config.ARQUIVO_AVALIACOES.parent.mkdir(parents=True, exist_ok=True)
+    with open(config.ARQUIVO_AVALIACOES, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"timestamp": datetime.now().isoformat(timespec="seconds"),
+                            "util": nota == 1, "pergunta": resultado["pergunta"],
+                            "resposta": resultado["resposta"], "curso": resultado.get("curso"),
+                            "modelo": resultado["modelo"]}, ensure_ascii=False) + "\n")
+
+
+def mostrar_resposta(resultado, n=None):
     texto, citacoes = numerar_citacoes(resultado["resposta"])
     st.markdown(texto)
     mostrar_fontes(resultado, citacoes)
+    if config.VERSAO_PUBLICA and n is not None:
+        st.feedback("thumbs", key=f"avaliacao_{n}", on_change=registrar_avaliacao,
+                    args=(resultado, f"avaliacao_{n}"))
     segundos = f"{resultado['tempo_ms'] / 1000:.1f}".replace(".", ",")
     rodape = f"Respondido em {segundos} s"
     if resultado.get("usou_suap"):
@@ -216,6 +234,9 @@ with st.sidebar:
         "- Calendário Acadêmico 2026\n"
         "- Política de Assistência Estudantil\n"
         "- PPCs dos cursos superiores do campus Teresina Central")
+    if config.VERSAO_PUBLICA:
+        st.warning("**Protótipo de TCC, não é um serviço oficial do IFPI.** As respostas "
+                   "podem conter erros: confira sempre a fonte citada.", icon="⚠️")
     st.info("As respostas são geradas por IA. Para decisões importantes, "
             "confirme com a Coordenação do seu curso.", icon="ℹ️")
     st.divider()
@@ -244,11 +265,17 @@ pergunta = pergunta or st.session_state.pop("pendente", None)
 if not st.session_state.historico and not pergunta:
     boas_vindas()
 
-for resultado in st.session_state.historico:
+for n, resultado in enumerate(st.session_state.historico):
     with st.chat_message("user"):
         st.markdown(resultado["pergunta"])
     with st.chat_message("assistant", avatar="🎓"):
-        mostrar_resposta(resultado)
+        mostrar_resposta(resultado, n)
+
+if (pergunta and config.VERSAO_PUBLICA
+        and len(st.session_state.historico) >= config.PERGUNTAS_POR_SESSAO):
+    st.warning("Você chegou ao limite de perguntas desta sessão. Clique em "
+               "\"Nova conversa\" para continuar.")
+    pergunta = None
 
 if pergunta:
     with st.chat_message("user"):
@@ -258,11 +285,16 @@ if pergunta:
         area.markdown("_Consultando as normas..._")
         # Mostra o texto enquanto a IA escreve; no fim, troca pela versão formatada
         ao_receber = lambda parcial: area.markdown(numerar_citacoes(parcial)[0] + " ▌")
-        if sem_rag:
-            resultado = responder_sem_rag(pergunta, ao_receber=ao_receber)
-        else:
-            resultado = responder(pergunta, ao_receber=ao_receber, curso=curso,
-                                  aluno=st.session_state.get("aluno"))
+        try:
+            if sem_rag:
+                resultado = responder_sem_rag(pergunta, ao_receber=ao_receber)
+            else:
+                resultado = responder(pergunta, ao_receber=ao_receber, curso=curso,
+                                      aluno=st.session_state.get("aluno"))
+        except ErroLLM as erro:
+            area.empty()
+            st.error(str(erro))
+            st.stop()
         area.empty()
-        mostrar_resposta(resultado)
+        mostrar_resposta(resultado, len(st.session_state.historico))
     st.session_state.historico.append(resultado)

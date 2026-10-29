@@ -15,6 +15,8 @@ import chromadb
 import torch
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
+from ingest import normalizar_campus
+
 
 @lru_cache(maxsize=1)
 def carregar_modelo():
@@ -62,6 +64,13 @@ def cursos_disponiveis():
     return sorted({m["curso"] for m in metadados["metadatas"]})
 
 
+@lru_cache(maxsize=1)
+def campi_disponiveis():
+    """Campi com linhas próprias em tabelas (ex.: calendário), já normalizados."""
+    metadados = carregar_colecao().get(where={"campus": {"$ne": ""}}, include=["metadatas"])
+    return sorted({m["campus"] for m in metadados["metadatas"]})
+
+
 def buscar(pergunta, k=None, curso=None):
     """
     Retorna os trechos mais parecidos com a pergunta, do mais para o menos
@@ -86,7 +95,15 @@ def buscar(pergunta, k=None, curso=None):
             return _consultar(vetor, n, filtro)
         return reordenar(reranker, pergunta, _consultar(vetor, n_candidatos, filtro))[:n]
 
-    trechos = melhores(k, config.CANDIDATOS, {"curso": ""})
+    # Normas gerais; linhas de tabela de outro campus (ex.: calendário) ficam de fora
+    # (o campus citado na pergunta, se houver; senão, o do curso do aluno)
+    filtro = {"curso": ""}
+    citados = [c for c in campi_disponiveis() if c in normalizar_campus(pergunta)]
+    if not citados and curso and "(" in curso:
+        citados = [normalizar_campus(curso.rsplit("(", 1)[1].rstrip(")"))]
+    if citados:
+        filtro = {"$and": [{"curso": ""}, {"campus": {"$in": ["", *citados]}}]}
+    trechos = melhores(k, config.CANDIDATOS, filtro)
     if curso:
         trechos += melhores(config.TOP_K_PPC, config.CANDIDATOS_PPC, {"curso": curso})
     chave = "relevancia" if reranker else "similaridade"

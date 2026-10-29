@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import re
+import unicodedata
 from collections import Counter
 
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
@@ -599,6 +600,32 @@ def segmentar(linhas, contar_tokens):
     return chunks
 
 
+def separar_linhas_da_tabela(chunks, prefixo, titulo):
+    """
+    Cada linha que começa com `prefixo` (ex.: "CAMPUS:") sai do seu trecho e
+    vira um trecho próprio, precedido do `titulo`; o resto fica onde estava.
+    """
+    resultado = []
+    for chunk in chunks:
+        linhas = chunk["texto"].split("\n")
+        resto = [l for l in linhas if not l.startswith(prefixo)]
+        if any(l.strip() for l in resto):
+            resultado.append({**chunk, "texto": "\n".join(resto)})
+        for linha in linhas:
+            if linha.startswith(prefixo):
+                valor = linha.removeprefix(prefixo).strip()
+                # A linha vale só para um campus: guardado para a busca filtrar
+                resultado.append({**chunk, "texto": f"{titulo} {valor}",
+                                  "campus": normalizar_campus(valor.split(";")[0])})
+    return resultado
+
+
+def normalizar_campus(nome):
+    """'Teresina Central' / 'TERESINA CENTRAL' -> 'TERESINA CENTRAL' (sem acento)."""
+    sem_acento = unicodedata.normalize("NFD", nome.upper())
+    return "".join(c for c in sem_acento if unicodedata.category(c) != "Mn").strip()
+
+
 def montar_texto_indexado(chunk, nome_documento):
     """
     Texto que de fato vira embedding: o chunk precedido de um cabeçalho com
@@ -641,6 +668,8 @@ def processar_documento(arquivo, linhas, catalogo, vocabulario, contar_tokens):
     linhas = remover_repetidos(linhas)
     linhas = remover_ruido(linhas)
     chunks = segmentar(linhas, contar_tokens)
+    if arquivo in config.TABELAS_UMA_LINHA_POR_TRECHO:
+        chunks = separar_linhas_da_tabela(chunks, *config.TABELAS_UMA_LINHA_POR_TRECHO[arquivo])
 
     for n, chunk in enumerate(chunks):
         chunk["id"] = f"{arquivo}#{n:04d}"
@@ -648,6 +677,8 @@ def processar_documento(arquivo, linhas, catalogo, vocabulario, contar_tokens):
         chunk["documento"] = nome
         # PPC vale só para um curso; normas gerais ficam com curso vazio (valem para todos)
         chunk["curso"] = rotulo_curso(info)
+        # Campus só nas linhas de tabelas por campus (ex.: calendário); vazio = todos
+        chunk.setdefault("campus", "")
         chunk["texto_indexado"] = montar_texto_indexado(chunk, nome)
         chunk["n_tokens"] = contar_tokens(chunk["texto"])
         chunk["fora_do_escopo"] = any(
@@ -723,8 +754,8 @@ def main():
                             normalize_embeddings=True, batch_size=32,
                             show_progress_bar=True)
 
-    campos_metadados = ["arquivo", "documento", "curso", "parte", "capitulo", "secao",
-                        "artigo", "pagina", "pagina_fim", "n_tokens"]
+    campos_metadados = ["arquivo", "documento", "curso", "campus", "parte", "capitulo",
+                        "secao", "artigo", "pagina", "pagina_fim", "n_tokens"]
     colecao.add(
         ids=[c["id"] for c in todos],
         embeddings=vetores.tolist(),
