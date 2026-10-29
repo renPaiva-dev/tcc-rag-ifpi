@@ -626,6 +626,41 @@ def normalizar_campus(nome):
     return "".join(c for c in sem_acento if unicodedata.category(c) != "Mn").strip()
 
 
+def trechos_das_matrizes(catalogo, arquivos):
+    """
+    Um trecho por módulo de cada matriz curricular de data/matrizes, citado
+    como o PPC de onde ela foi transcrita (config.MATRIZES_DOS_PPCS).
+    """
+    trechos = []
+    for nome_csv, pdf in config.MATRIZES_DOS_PPCS.items():
+        if pdf not in arquivos:
+            continue
+        info = catalogo[pdf]
+        with open(config.PASTA_MATRIZES / nome_csv, encoding="utf-8") as f:
+            disciplinas = list(csv.DictReader(f))
+        nomes = {d["codigo"]: d["disciplina"] for d in disciplinas}
+        for modulo in sorted({d["modulo"] for d in disciplinas}, key=int):
+            do_modulo = [d for d in disciplinas if d["modulo"] == modulo]
+            itens = []
+            for d in do_modulo:
+                pre = d["prerequisitos"].split()
+                requisito = ("pré-requisito: " + ", ".join(f"{r}. {nomes[r]}" for r in pre)
+                             if pre else "sem pré-requisito")
+                itens.append(f"{d['codigo']}. {d['disciplina']} ({d['ch']} h, {requisito})")
+            total = sum(int(d["ch"]) for d in do_modulo)
+            texto = (f"Matriz curricular do curso de {info['curso']}, módulo {modulo} "
+                     f"({modulo}º período ou semestre do curso), disciplinas obrigatórias: "
+                     + "; ".join(itens) + f". Carga horária das disciplinas do módulo: {total} h.")
+            trechos.append({
+                "id": f"{pdf}#matriz{modulo}", "arquivo": pdf, "documento": info["nome_citacao"],
+                "curso": rotulo_curso(info), "campus": "", "parte": "Anexo", "capitulo": "",
+                "secao": "Estrutura Curricular", "artigo": "",
+                "pagina": int(do_modulo[0]["pagina"]), "pagina_fim": int(do_modulo[-1]["pagina"]),
+                "texto": texto, "fora_do_escopo": False,
+            })
+    return trechos
+
+
 def montar_texto_indexado(chunk, nome_documento):
     """
     Texto que de fato vira embedding: o chunk precedido de um cabeçalho com
@@ -740,6 +775,14 @@ def main():
             raise SystemExit(f"Arquivo não encontrado em {config.PASTA_PDFS}: {arquivo}")
         todos += processar_documento(arquivo, extraidos[arquivo], catalogo,
                                      vocabulario, contar_tokens)
+
+    matrizes = trechos_das_matrizes(catalogo, arquivos)
+    for chunk in matrizes:
+        chunk["texto_indexado"] = montar_texto_indexado(chunk, chunk["documento"])
+        chunk["n_tokens"] = contar_tokens(chunk["texto"])
+    todos += matrizes
+    if matrizes:
+        print(f"  matrizes curriculares: {len(matrizes)} trechos (um por módulo)")
 
     # Processando tudo: recria a coleção do zero (resultado reprodutível).
     # Processando só alguns: apaga apenas os chunks antigos desses arquivos.

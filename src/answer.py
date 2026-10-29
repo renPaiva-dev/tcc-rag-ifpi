@@ -15,10 +15,9 @@ from datetime import datetime
 
 import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
-import httpx
-import ollama
 
 import suap
+from llm import ErroLLM, chamar_llm  # noqa: F401 (ErroLLM é usado pela interface)
 from retrieve import buscar, trechos_dos_artigos
 
 # Frase fixa de recusa. Ser sempre a mesma permite contar, na avaliação,
@@ -58,75 +57,6 @@ Regras:
 1. Quando possível, cite a norma (documento e artigo) em que a resposta se baseia, entre colchetes.
 2. Se não souber a resposta, diga que não sabe.
 3. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
-
-
-def chamar_llm(prompt_sistema, mensagem, ao_receber=None):
-    """
-    Envia o prompt ao modelo e devolve o texto da resposta. O modelo pode ser
-    local (Ollama, padrão) ou de uma API no padrão OpenAI (Groq, OpenRouter,
-    Gemini...), conforme LLM_PROVEDOR (ver config.py).
-
-    Se `ao_receber` for passado, a função é chamada com o texto parcial a cada
-    pedaço (streaming), para a interface ir mostrando.
-    """
-    mensagens = [{"role": "system", "content": prompt_sistema},
-                 {"role": "user", "content": mensagem}]
-    if config.LLM_PROVEDOR == "api":
-        texto = _chamar_api(mensagens, ao_receber)
-    else:
-        texto = _chamar_ollama(mensagens, ao_receber)
-    # Garantia extra: remove um eventual raciocínio até o </think> (o <think> de
-    # abertura às vezes vem do próprio template do modelo e não aparece no texto)
-    return re.sub(r"^.*?</think>", "", texto, flags=re.DOTALL).strip()
-
-
-def _chamar_ollama(mensagens, ao_receber):
-    try:
-        partes = ollama.chat(
-            model=config.MODELO_LLM,
-            messages=mensagens,
-            think=False,  # o Qwen3 pode "pensar em voz alta"; aqui não precisamos disso
-            options={
-                "temperature": 0,   # respostas determinísticas: importante para a avaliação
-                "num_ctx": 8192,    # espaço para o prompt + até 6 trechos
-            },
-            stream=True,
-        )
-        texto = ""
-        for parte in partes:
-            texto += parte.message.content
-            if ao_receber:
-                ao_receber(texto)
-    except ConnectionError as erro:
-        raise SystemExit("Não consegui falar com o Ollama. Ele está instalado e rodando? "
-                         "Teste com: ollama list") from erro
-    return texto
-
-
-def _chamar_api(mensagens, ao_receber):
-    """API no padrão OpenAI (/chat/completions), com streaming por eventos (SSE)."""
-    corpo = {"model": config.MODELO_LLM, "messages": mensagens,
-             "temperature": 0, "stream": True}
-    cabecalho = {"Authorization": f"Bearer {config.LLM_API_KEY}"}
-    texto = ""
-    with httpx.stream("POST", f"{config.LLM_API_URL}/chat/completions", json=corpo,
-                      headers=cabecalho, timeout=60) as resposta:
-        if resposta.status_code == 429:
-            raise ErroLLM("Muitas perguntas ao mesmo tempo. Espere um minuto e tente de novo.")
-        if resposta.status_code != 200:
-            raise ErroLLM(f"O serviço de IA respondeu com erro ({resposta.status_code}).")
-        for linha in resposta.iter_lines():
-            if not linha.startswith("data: ") or linha == "data: [DONE]":
-                continue
-            escolhas = json.loads(linha[6:]).get("choices") or [{}]
-            texto += escolhas[0].get("delta", {}).get("content") or ""
-            if ao_receber:
-                ao_receber(texto)
-    return texto
-
-
-class ErroLLM(Exception):
-    """Falha do serviço de IA (limite de uso, fora do ar), com mensagem para o aluno."""
 
 
 def extrair_citacoes(resposta):

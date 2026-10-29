@@ -8,6 +8,7 @@ trechos que iriam para a IA.
 
 Uso:
     python eval/dev_busca.py
+    python eval/dev_busca.py "bge-reranker-v2-m3"     # só uma configuração
 """
 
 import csv
@@ -55,8 +56,10 @@ def avaliar(nome, reranker, candidatos, candidatos_ppc, perguntas):
 def main():
     with open(ARQUIVO_DEV, encoding="utf-8") as f:
         perguntas = list(csv.DictReader(f))
+    escolhidas = sys.argv[1:]  # nomes das configurações; sem nada, roda todas
     for configuracao in CONFIGURACOES:
-        avaliar(*configuracao, perguntas)
+        if not escolhidas or configuracao[0] in escolhidas:
+            avaliar(*configuracao, perguntas)
 
 
 if __name__ == "__main__":

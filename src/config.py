@@ -99,8 +99,19 @@ LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
 LLM_PROVEDOR = os.getenv("LLM_PROVEDOR", "ollama")
 LLM_API_URL = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY", "")
-_modelo_padrao = "llama-3.3-70b-versatile" if LLM_PROVEDOR == "api" else "qwen3:4b-instruct"
+_modelo_padrao = "openai/gpt-oss-120b" if LLM_PROVEDOR == "api" else "qwen3:4b-instruct"
 MODELO_LLM = os.getenv("LLM_MODEL", _modelo_padrao)
+# Expansão da pergunta antes da busca (reescrita com os termos das normas + um
+# artigo imaginário que a responderia; ver llm.expandir_pergunta). No conjunto de
+# desenvolvimento: recall de 25/33 para 28/33 com o gpt-oss-120b e 26/33 com o
+# gpt-oss-20b; com o Qwen 4B local não ajudou (ele não conhece os termos).
+# Desligada por padrão: o ganho é pequeno para 2 chamadas a mais por pergunta,
+# que gastam a cota diária grátis da API e somam alguns segundos.
+EXPANDIR_PERGUNTA = os.getenv("EXPANDIR_PERGUNTA", "0") == "1"
+# Modelo da expansão: uma tarefa leve, e na API grátis cada modelo tem a sua
+# cota diária de tokens; um modelo menor aqui poupa a cota de quem responde.
+MODELO_EXPANSAO = os.getenv("LLM_MODELO_EXPANSAO",
+                            "openai/gpt-oss-20b" if LLM_PROVEDOR == "api" else MODELO_LLM)
 
 # --- Integração com o SUAP (ver suap.py) ------------------------------------
 # Versão pública (site aberto a qualquer pessoa): mostra o aviso de protótipo,
@@ -118,3 +129,7 @@ SUAP_URL = os.getenv("SUAP_URL", "https://suap.ifpi.edu.br")
 # Matrizes curriculares (módulo, carga horária e pré-requisitos), transcritas
 # dos PPCs, para a previsão de conclusão. Por ora, só a de ADS.
 PASTA_MATRIZES = RAIZ / "data" / "matrizes"
+# Matriz -> PDF do PPC de onde foi transcrita. A ingestão também indexa a matriz,
+# um trecho por módulo ("Módulo 1 (1º período): ..."): no PDF a tabela sai
+# quebrada e a busca não acha "quais disciplinas tenho no 1º período".
+MATRIZES_DOS_PPCS = {"ads_teresina_central_2022.csv": "res70_2022_ppc_ads.pdf"}

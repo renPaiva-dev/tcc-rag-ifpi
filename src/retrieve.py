@@ -16,6 +16,7 @@ import torch
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from ingest import normalizar_campus
+from llm import expandir_pergunta
 
 
 @lru_cache(maxsize=1)
@@ -86,14 +87,23 @@ def buscar(pergunta, k=None, curso=None):
     """
     k = k or config.TOP_K
     modelo = carregar_modelo()
-    # O e5 espera o prefixo "query: " nas perguntas (e "passage: " nos textos)
-    vetor = modelo.encode("query: " + pergunta, normalize_embeddings=True)
+    # O e5 espera o prefixo "query: " nas perguntas e "passage: " nos textos.
+    # Com a expansão, buscamos também pela pergunta reescrita e pelo artigo
+    # imaginário (que é um texto, por isso "passage: ")
+    consultas = ["query: " + pergunta]
+    versoes = [pergunta]
+    if config.EXPANDIR_PERGUNTA:
+        reescrita, artigo = expandir_pergunta(pergunta)
+        consultas += [c for c in ("query: " + reescrita, "passage: " + artigo) if c.split(": ", 1)[1]]
+        versoes += [v for v in (reescrita, artigo) if v]
+    vetores = modelo.encode(consultas, normalize_embeddings=True)
     reranker = carregar_reranker()
 
     def melhores(n, n_candidatos, filtro):
         if not reranker:
-            return _consultar(vetor, n, filtro)
-        return reordenar(reranker, pergunta, _consultar(vetor, n_candidatos, filtro))[:n]
+            return _juntar(_consultar(v, n, filtro) for v in vetores)[:n]
+        candidatos = _juntar(_consultar(v, n_candidatos, filtro) for v in vetores)
+        return reordenar(reranker, versoes, candidatos)[:n]
 
     # Normas gerais; linhas de tabela de outro campus (ex.: calendário) ficam de fora
     # (o campus citado na pergunta, se houver; senão, o do curso do aluno)
@@ -123,16 +133,30 @@ def trechos_dos_artigos(arquivo, artigos):
     return trechos
 
 
-def reordenar(reranker, pergunta, trechos):
+def reordenar(reranker, versoes, trechos):
     """
     O cross-encoder lê a pergunta e cada trecho juntos e dá uma nota de
     relevância. É mais preciso que comparar embeddings, mas lento demais para
     o banco inteiro; por isso só reordena os candidatos que a busca trouxe.
+    Com mais de uma versão da pergunta (`versoes`, ver buscar), a nota do
+    trecho é a maior entre elas.
     """
-    notas = reranker.predict([(pergunta, t["texto"]) for t in trechos])
-    for t, nota in zip(trechos, notas):
-        t["relevancia"] = round(float(nota), 4)
+    if isinstance(versoes, str):
+        versoes = [versoes]
+    notas = [reranker.predict([(v, t["texto"]) for t in trechos]) for v in versoes]
+    for i, t in enumerate(trechos):
+        t["relevancia"] = round(max(float(n[i]) for n in notas), 4)
     return sorted(trechos, key=lambda t: t["relevancia"], reverse=True)
+
+
+def _juntar(listas):
+    """Une os trechos de várias buscas sem repetir, ficando com a maior similaridade."""
+    unidos = {}
+    for trechos in listas:
+        for t in trechos:
+            if t["id"] not in unidos or t["similaridade"] > unidos[t["id"]]["similaridade"]:
+                unidos[t["id"]] = t
+    return sorted(unidos.values(), key=lambda t: t["similaridade"], reverse=True)
 
 
 def _consultar(vetor, n, filtro):

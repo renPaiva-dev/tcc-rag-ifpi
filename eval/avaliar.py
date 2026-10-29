@@ -33,7 +33,7 @@ import ollama
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import config  # noqa: E402  (precisa vir antes do answer/retrieve)
-from answer import responder, responder_sem_rag  # noqa: E402
+from answer import ErroLLM, responder, responder_sem_rag  # noqa: E402
 
 PASTA_EVAL = Path(__file__).resolve().parent
 ARQUIVO_PERGUNTAS = PASTA_EVAL / "perguntas.csv"
@@ -107,10 +107,11 @@ def avaliar_com_retentativa(p, modo, tentativas=3):
         try:
             return avaliar_pergunta(p, modo)
         # chamar_llm transforma "Ollama fora do ar" em SystemExit; aqui queremos tentar de novo
-        except (httpx.HTTPError, ollama.ResponseError, ConnectionError, SystemExit) as erro:
+        except (httpx.HTTPError, ollama.ResponseError, ConnectionError, SystemExit,
+                ErroLLM) as erro:
             if tentativa == tentativas:
                 raise
-            print(f"    Ollama falhou ({type(erro).__name__}); tentando de novo em 15 s...",
+            print(f"    O modelo falhou ({type(erro).__name__}); tentando de novo em 15 s...",
                   flush=True)
             time.sleep(15)
 
