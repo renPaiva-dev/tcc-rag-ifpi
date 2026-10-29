@@ -101,6 +101,13 @@ LLM_API_URL = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY", "")
 _modelo_padrao = "openai/gpt-oss-120b" if LLM_PROVEDOR == "api" else "qwen3:4b-instruct"
 MODELO_LLM = os.getenv("LLM_MODEL", _modelo_padrao)
+# Modelos de reserva (só na API): na Groq grátis cada modelo tem a sua cota de
+# 200 mil tokens por dia (~50 respostas); quando a do principal acaba, a
+# resposta sai pelo próximo da lista. LLM_MODELOS_RESERVA= (vazio) desliga.
+MODELOS_RESERVA = os.getenv("LLM_MODELOS_RESERVA",
+                            "qwen/qwen3.8-27b,openai/gpt-oss-20b" if LLM_PROVEDOR == "api"
+                            else "").split(",")
+MODELOS_RESERVA = [m.strip() for m in MODELOS_RESERVA if m.strip()]
 # Expansão da pergunta antes da busca (reescrita com os termos das normas + um
 # artigo imaginário que a responderia; ver llm.expandir_pergunta). No conjunto de
 # desenvolvimento: recall de 25/33 para 28/33 com o gpt-oss-120b e 26/33 com o

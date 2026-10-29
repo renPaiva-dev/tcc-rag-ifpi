@@ -17,6 +17,7 @@ import config  # primeiro: ativa o modo offline do modelo, se já baixado
 
 
 import suap
+import llm
 from llm import ErroLLM, chamar_llm  # noqa: F401 (ErroLLM é usado pela interface)
 from retrieve import buscar, trechos_dos_artigos
 
@@ -62,6 +63,13 @@ Regras:
 def extrair_citacoes(resposta):
     """Lista os rótulos [..] citados na resposta (usado na avaliação)."""
     return list(dict.fromkeys(re.findall(r"\[([^\[\]]+)\]", resposta)))
+
+
+def modelo_que_respondeu():
+    """O modelo da última chamada (pode ser um de reserva, ver llm.py)."""
+    modelo = llm.ultimo_modelo or config.MODELO_LLM
+    llm.ultimo_modelo = None
+    return modelo
 
 
 def corrigir_rotulos(resposta, trechos):
@@ -141,7 +149,7 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         "pergunta": pergunta,
         "curso": curso,
         "modo": "rag",
-        "modelo": config.MODELO_LLM,
+        "modelo": modelo_que_respondeu(),
         "resposta": resposta,
         "recusou": motivo is not None,
         "motivo_recusa": motivo,
@@ -168,7 +176,7 @@ def responder_sem_rag(pergunta, salvar_log=True, ao_receber=None):
     resultado = {
         "pergunta": pergunta,
         "modo": "sem_rag",
-        "modelo": config.MODELO_LLM,
+        "modelo": modelo_que_respondeu(),
         "resposta": resposta,
         "recusou": False,
         "motivo_recusa": None,

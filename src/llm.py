@@ -30,7 +30,7 @@ def chamar_llm(prompt_sistema, mensagem, ao_receber=None, modelo=None):
                  {"role": "user", "content": mensagem}]
     modelo = modelo or config.MODELO_LLM
     if config.LLM_PROVEDOR == "api":
-        texto = _chamar_api(mensagens, ao_receber, modelo)
+        texto = _chamar_api_com_reserva(mensagens, ao_receber, modelo)
     else:
         texto = _chamar_ollama(mensagens, ao_receber, modelo)
     # Garantia extra: remove um eventual raciocínio até o </think> (o <think> de
@@ -59,6 +59,31 @@ def _chamar_ollama(mensagens, ao_receber, modelo):
         raise SystemExit("Não consegui falar com o Ollama. Ele está instalado e rodando? "
                          "Teste com: ollama list") from erro
     return texto
+
+
+def _chamar_api_com_reserva(mensagens, ao_receber, modelo):
+    """
+    Se a cota diária do modelo acabou, tenta os de reserva (config.MODELOS_RESERVA),
+    que têm cotas próprias. O modelo que respondeu fica em ultimo_modelo, para o log.
+    """
+    global ultimo_modelo
+    candidatos = [modelo] + [m for m in config.MODELOS_RESERVA if m != modelo]
+    for i, candidato in enumerate(candidatos):
+        try:
+            texto = _chamar_api(mensagens, ao_receber, candidato)
+            ultimo_modelo = candidato
+            return texto
+        except CotaEsgotada:
+            if i == len(candidatos) - 1:
+                raise ErroLLM("O limite diário de uso da IA acabou. "
+                              "Tente de novo mais tarde.") from None
+
+
+ultimo_modelo = None
+
+
+class CotaEsgotada(Exception):
+    """A cota diária deste modelo acabou; outro modelo pode ter cota."""
 
 
 def _chamar_api(mensagens, ao_receber, modelo, tentativas=3):
@@ -100,7 +125,7 @@ def _chamar_api_uma_vez(mensagens, ao_receber, modelo):
             espera = float(resposta.headers.get("retry-after") or 20)
             if espera > 60:
                 # Na Groq grátis: 200 mil tokens por dia por modelo, em janela de 24 h
-                raise ErroLLM("O limite diário de uso da IA acabou. Tente de novo mais tarde.")
+                raise CotaEsgotada()
             raise ServicoOcupado(espera)
         if resposta.status_code >= 500:
             raise ServicoOcupado()
