@@ -36,18 +36,22 @@ Regras:
 3. Depois de cada afirmação, cite a fonte copiando o rótulo entre colchetes que aparece antes \
 do trecho, por exemplo [Organização Didática (RN 253/2025), Art. 54, p. 17].
 4. Nunca invente prazos, valores, percentuais ou números de artigo.
-5. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras."""
+5. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras.
+6. Responda exatamente o que foi perguntado. Se os trechos tratam do assunto, mas nenhum \
+responde ao ponto exato da pergunta, diga a frase da regra 2. Não tire conclusões do que a \
+norma deixa de dizer (por exemplo, "não proíbe, então pode") e não responda a uma pergunta \
+parecida no lugar da que foi feita."""
 
 # Com o aluno conectado ao SUAP, a mensagem traz também a situação dele
 PROMPT_RAG_ALUNO = PROMPT_RAG.replace(
     "1. Responda SOMENTE com base nos trechos de documentos fornecidos.",
     "1. Responda SOMENTE com base nos trechos de documentos fornecidos e na situação do "
     "aluno.") + """
-6. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo \
+7. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo \
 sistema. Se a pergunta for sobre a situação dele, use esses números exatamente como \
 estão (não refaça contas), diga que vêm do boletim no SUAP e, se algum trecho trouxer \
 a regra que se aplica, cite-o com o rótulo.
-7. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam \
+8. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam \
 escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os \
 dados mostram e que o sistema não consegue calcular o resto."""
 

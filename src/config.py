@@ -88,7 +88,7 @@ _reranker_local = RAIZ / "modelos" / Path(_reranker).name
 MODELO_RERANKER = str(_reranker_local) if _reranker and _reranker_local.exists() else _reranker
 CANDIDATOS = int(os.getenv("CANDIDATOS", "20"))
 CANDIDATOS_PPC = int(os.getenv("CANDIDATOS_PPC", "10"))
-LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE", "0.85"))
+
 # A tag "qwen3:4b" do Ollama é a versão Thinking-2507, que sempre raciocina antes
 # de responder (lenta e ignora think=False). A "instruct" é o mesmo modelo sem isso.
 # Onde roda o modelo de linguagem:
@@ -101,6 +101,13 @@ LLM_API_URL = os.getenv("LLM_API_URL", "https://api.groq.com/openai/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY", "")
 _modelo_padrao = "openai/gpt-oss-120b" if LLM_PROVEDOR == "api" else "qwen3:4b-instruct"
 MODELO_LLM = os.getenv("LLM_MODEL", _modelo_padrao)
+# Limiar de similaridade: abaixo dele, recusa sem chamar a IA (eval/calibrar_limiar.py).
+# 0,85 foi calibrado para o Qwen3 4B local. Com o modelo por API, que recusa sozinho
+# o que não está nos documentos, 0,82: nas 15 perguntas de calibração e nas 33 do
+# desenvolvimento não bloqueia nenhuma respondível (0,85 bloqueava 2), e as 5 fora
+# do escopo que passam a chegar ao modelo foram todas recusadas por ele.
+LIMIAR_SIMILARIDADE = float(os.getenv("LIMIAR_SIMILARIDADE",
+                                      "0.82" if LLM_PROVEDOR == "api" else "0.85"))
 # Modelos de reserva (só na API): na Groq grátis cada modelo tem a sua cota de
 # 200 mil tokens por dia (~50 respostas); quando a do principal acaba, a
 # resposta sai pelo próximo da lista. LLM_MODELOS_RESERVA= (vazio) desliga.
