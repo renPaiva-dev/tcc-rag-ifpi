@@ -308,7 +308,7 @@ Nas perguntas pessoais, os Arts. 114 e 115 entram sempre no contexto, independen
 
 Nas perguntas sobre formatura, os Arts. 2º e 6º da RN 192/2023 também entram no contexto.
 
-**Privacidade.** Os dados do aluno ficam só na memória da sessão; as interações que usam o SUAP são gravadas no log sem a resposta. Quando a IA roda por API externa (seção 4.9), o login real do SUAP fica desligado, para que notas e faltas não saiam do computador. Um modo de demonstração com dois alunos fictícios permite usar e avaliar a funcionalidade sem dados reais.
+**Privacidade.** Os dados do aluno ficam só na memória da sessão; as interações que usam o SUAP são gravadas no log sem a resposta. Quando a IA roda por API externa (seção 4.9), a situação do aluno (faltas, notas e horas) vai junto com a pergunta para o serviço da IA, e a interface avisa isso no login; a senha nunca sai do caminho entre o sistema e o SUAP. Um modo de demonstração com dois alunos fictícios permite usar e avaliar a funcionalidade sem dados reais.
 
 ### 4.9 Modelo por API e versão pública
 
@@ -467,7 +467,7 @@ O ganho vem todo da leitura. Quatro perguntas melhoraram (R11, R18, R19 e R31) e
 
 Três números pedem leitura cuidadosa. A recusa indevida subiu porque, em R07, o modelo pequeno respondia vagamente sem o trecho certo e o maior passou a recusar, o que é o comportamento desejado. A citação correta caiu por formato, não por erro: o gpt-oss-120b às vezes escreve o rótulo com outros colchetes ou troca a página pelo parágrafo ("Art. 162, § 1º"), e a métrica automática exige o rótulo exato. O tempo médio inclui as esperas impostas pelo limite de 8 mil tokens por minuto, já que a avaliação envia as perguntas em sequência; uma pergunta isolada levou cerca de 6 s. Na única pergunta fora do escopo respondida ("o IFPI tem convênio com alguma academia?"), o modelo começou com "sim", entendendo academia como instituição acadêmica, mas concluiu que os documentos não citam convênio específico; a resposta recebeu nota 0,5, sem alucinação.
 
-A troca tem custos. As perguntas passam a sair do computador, e o plano gratuito limita o uso a cerca de 50 respostas por dia por modelo. Por isso o modo local continua sendo o padrão, e o modo por API não é usado com dados do SUAP.
+A troca tem custos. As perguntas passam a sair do computador, e o plano gratuito limita o uso a cerca de 50 respostas por dia por modelo. Por isso o modo local continua sendo o padrão; no modo por API, quem conecta o SUAP é avisado de que faltas e notas vão junto com a pergunta.
 
 ### 5.12 Perguntas sobre a situação do aluno
 

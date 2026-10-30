@@ -135,10 +135,9 @@ VERSAO_PUBLICA = os.getenv("VERSAO_PUBLICA", "0") == "1"
 PERGUNTAS_POR_SESSAO = int(os.getenv("PERGUNTAS_POR_SESSAO", "30"))
 ARQUIVO_AVALIACOES = RAIZ / "logs" / "avaliacoes.jsonl"
 # SUAP_HABILITADO=0 esconde o login na interface (o modo demonstração continua).
-# Com a IA por API, o login real fica sempre desligado: as notas e faltas do
-# aluno iriam para o serviço externo.
-SUAP_HABILITADO = (os.getenv("SUAP_HABILITADO", "0" if VERSAO_PUBLICA else "1") == "1"
-                   and LLM_PROVEDOR == "ollama")
+# Com a IA por API, a situação do aluno (faltas, notas, horas) vai junto com a
+# pergunta para o serviço da IA; a interface avisa. A senha nunca vai: só o SUAP a recebe.
+SUAP_HABILITADO = os.getenv("SUAP_HABILITADO", "0" if VERSAO_PUBLICA else "1") == "1"
 SUAP_URL = os.getenv("SUAP_URL", "https://suap.ifpi.edu.br")
 # Matrizes curriculares (módulo, carga horária e pré-requisitos), transcritas
 # dos PPCs, para a previsão de conclusão. Por ora, só a de ADS.

@@ -185,7 +185,9 @@ def conectar_suap():
     if aluno:
         st.success(f"**{aluno['nome']}**  \n{aluno['curso']} · {aluno['periodo']}", icon="📋")
         st.caption("As respostas podem usar suas faltas e notas. Seus dados ficam só "
-                   "nesta sessão e não são gravados.")
+                   "nesta sessão e não são gravados."
+                   + (" Com a IA por API, eles vão junto com a pergunta para o serviço "
+                      "da IA." if config.LLM_PROVEDOR == "api" else ""))
         if st.button("Sair do SUAP", use_container_width=True):
             del st.session_state["aluno"]
             st.rerun()
@@ -201,7 +203,9 @@ def conectar_suap():
                     st.rerun()
                 except suap.ErroSUAP as erro:
                     st.error(str(erro))
-        st.caption("A senha é usada só para pedir o acesso ao SUAP e não é guardada.")
+        st.caption("A senha é usada só para pedir o acesso ao SUAP e não é guardada."
+                   + (" Com a IA por API, suas faltas e notas vão junto com a pergunta "
+                      "para o serviço da IA." if config.LLM_PROVEDOR == "api" else ""))
     demo = st.selectbox("Ou use um aluno de demonstração", list(suap.PERFIS_DEMO),
                         index=None, placeholder="Aluno fictício")
     if demo:
