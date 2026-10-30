@@ -26,6 +26,11 @@ from retrieve import buscar, trechos_dos_artigos
 FRASE_RECUSA = "Não encontrei essa informação nos documentos oficiais que consultei."
 ORIENTACAO_RECUSA = ("Procure a Coordenação do seu curso ou a CORES do campus "
                      "para confirmar.")
+# Recusa de pergunta pessoal: o que falta não está nas normas, e sim fora do que a
+# API do SUAP entrega (ex.: pedidos de atividades complementares, requerimentos)
+ORIENTACAO_RECUSA_SUAP = ("Do SUAP, o assistente só recebe as disciplinas do período (faltas "
+                          "e notas) e as horas que faltam para concluir o curso. Pedidos, "
+                          "requerimentos e outros dados você consulta direto no SUAP.")
 
 PROMPT_RAG = f"""Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
 dúvidas de alunos de graduação (cursos superiores) sobre as normas da instituição.
@@ -147,7 +152,7 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         # Segunda barreira: o próprio LLM disse que os trechos não bastam
         motivo = "llm" if FRASE_RECUSA in resposta else None
         if motivo:
-            resposta = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}"
+            resposta = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA_SUAP if pessoal else ORIENTACAO_RECUSA}"
 
     resultado = {
         "pergunta": pergunta,
