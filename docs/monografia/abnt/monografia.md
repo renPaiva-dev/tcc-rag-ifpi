@@ -178,8 +178,8 @@ A cada pergunta, o sistema executa quatro passos:
 
 1. **Busca com vagas reservadas para o PPC.** A pergunta é convertida em embedding e o banco devolve os 20 trechos mais parecidos entre as normas gerais e, se o aluno escolheu um curso, os 10 mais parecidos do PPC desse curso. As vagas existem porque as normas gerais muitas vezes apenas remetem ao PPC ("a carga horária é definida no PPC do curso"); numa busca única, o trecho da norma geral vencia o do PPC, que traz o número. O PPC de um curso nunca entra na resposta de outro.
 2. **Reranking.** O bge-reranker-v2-m3 reordena os candidatos e ficam os 4 melhores das normas gerais e os 2 melhores do PPC.
-3. **Primeira barreira: limiar.** Se nenhum trecho tem similaridade de cosseno de pelo menos 0,85 com a pergunta, o sistema responde com uma frase fixa de recusa, sem chamar o modelo de linguagem.
-4. **Geração e segunda barreira.** Os trechos, cada um precedido do seu rótulo de citação no formato \[Documento, Art. X, p. Y\], entram no prompt junto com o curso do aluno e a pergunta. O prompt, em português, impõe cinco regras: responder somente com base nos trechos; se eles não bastarem, dizer exatamente a frase de recusa; citar o rótulo após cada afirmação; nunca inventar prazos, valores, percentuais ou números de artigo; e responder em linguagem simples, com até 150 palavras. O modelo roda com temperatura 0, para que a mesma pergunta gere sempre a mesma resposta. Se a resposta contém a frase de recusa, o sistema a substitui pela recusa completa, que orienta o aluno a procurar a Coordenação do curso.
+3. **Primeira barreira: limiar.** Se nenhum trecho tem similaridade de cosseno de pelo menos 0,85 com a pergunta (0,82 com o modelo por API; seção 5.2), o sistema responde com uma frase fixa de recusa, sem chamar o modelo de linguagem.
+4. **Geração e segunda barreira.** Os trechos, cada um precedido do seu rótulo de citação no formato \[Documento, Art. X, p. Y\], entram no prompt junto com o curso do aluno e a pergunta. O prompt, em português, impõe seis regras: responder somente com base nos trechos; se eles não bastarem, dizer exatamente a frase de recusa; citar o rótulo após cada afirmação; nunca inventar prazos, valores, percentuais ou números de artigo; responder em linguagem simples, com até 150 palavras; e responder exatamente o que foi perguntado, sem tirar conclusões do que a norma deixa de dizer (regra acrescentada no fim do trabalho; seção 5.13). O modelo roda com temperatura 0, para que a mesma pergunta gere sempre a mesma resposta. Se a resposta contém a frase de recusa, o sistema a substitui pela recusa completa, que orienta o aluno a procurar a Coordenação do curso.
 
 Cada interação (pergunta, curso, resposta, fontes, citações, recusa e tempo) é registrada em um arquivo de log no formato JSON Lines. O mesmo módulo oferece um modo de comparação sem RAG, em que o modelo responde apenas com o que sabe, usado na avaliação.
 
@@ -252,13 +252,14 @@ O modelo de linguagem foi escolhido na versão *instruct*. A versão padrão pub
 
 ### 4.7 Protocolo de avaliação
 
-A avaliação usou três conjuntos de perguntas, separados para que nenhum ajuste do sistema fosse feito com as perguntas que medem o resultado:
+A avaliação usou quatro conjuntos de perguntas, separados para que nenhum ajuste do sistema fosse feito com as perguntas que medem o resultado:
 
 | Conjunto | Perguntas | Uso |
 | --- | --- | --- |
 | Calibração | 15 respondíveis e 12 fora do escopo | Escolher o limiar de similaridade |
 | Desenvolvimento | 20 respondíveis | Escolher o reranker e o número de candidatos |
 | Gabarito | 38 respondíveis e 9 fora do escopo | Medir o desempenho final; nunca usado para ajustes |
+| Sem resposta nas normas | 9 sem resposta nos documentos, com assunto vizinho, e 8 respondíveis do desenvolvimento | Medir a recusa quando a resposta não está escrita (seção 5.13) |
 
 **Construção do gabarito.** As perguntas respondíveis foram escritas a partir dos documentos, cobrindo todas as normas gerais e o PPC de ADS, e redigidas como um aluno perguntaria ("se eu bombar numa eletiva livre, vou ser obrigado a fazer ela de novo?"). Elas se dividem em 18 diretas, 14 que usam palavras diferentes das da norma e 6 que exigem combinar dois trechos. Cada uma traz a resposta esperada e o rótulo exato do trecho que a contém, conferido contra o texto. As perguntas fora do escopo tratam de assuntos que os documentos não cobrem (nota de corte do SISU, carteirinha de estudante, senha do SUAP). O gabarito foi versionado no repositório antes da primeira rodada. Uma pergunta classificada como fora do escopo se revelou respondível após a primeira rodada (o PPC informa as salas das aulas) e foi reclassificada, com o motivo registrado. As perguntas simulam um aluno de ADS, que tem o seu PPC incluído na busca.
 
@@ -367,6 +368,8 @@ No conjunto de desenvolvimento, foram comparadas quatro configurações da busca
 
 O bge-reranker-v2-m3 com 20 candidatos foi adotado: dobrar os candidatos dobrou o tempo sem aumentar o recall. As três perguntas que continuaram falhando têm o trecho correto fora dos 20 candidatos (nas posições 28, 29 e 69 da busca vetorial), e mesmo quando incluído o reranker não o favoreceu. Depois da escolha, o limiar foi recalibrado e 0,85 continuou o melhor valor.
 
+Com o modelo por API (seção 4.9), o limiar foi revisto no fim do trabalho, porque esse modelo recusa sozinho o que não está nos trechos. Em 0,85, ele barrava 2 das 48 perguntas respondíveis da calibração e do desenvolvimento, entre elas "as notas vão de quanto a quanto?" (Art. 113). Em 0,82, nenhuma respondível é barrada, e as 5 perguntas fora do escopo que passaram a chegar ao modelo foram todas recusadas por ele. O modo por API passou a usar 0,82; o modo local manteve 0,85.
+
 ### 5.3 Resultados gerais
 
 &#91;embedded content: Planilhas julgadas eval/results/avaliacao\_20261026\_0924.csv e \_0946.csv · 47 perguntas\]
@@ -444,7 +447,7 @@ O uso do assistente com perguntas livres, fora do gabarito, revelou erros que a 
 
 No calendário, após a correção, "quando termina o semestre?" passou a responder 22/12/2026, a data correta do campus Teresina Central para 2026.2, e a pergunta sobre o campus Floriano continuou correta.
 
-Um tipo de erro permanece: quando a resposta não está escrita nas normas, o modelo tende a responder a pergunta vizinha que os trechos recuperados respondem, em vez de dizer que as normas não tratam do assunto. Perguntado se as disciplinas são ofertadas todo semestre, o assistente respondeu que o regime do curso é semestral, o que é verdade, mas não responde à pergunta; as normas indexadas não definem a frequência de oferta. O gabarito não mede esse comportamento, porque suas perguntas fora do escopo tratam de assuntos sem nenhuma relação com as normas.
+Um tipo de erro permanece: quando a resposta não está escrita nas normas, o modelo tende a responder a pergunta vizinha que os trechos recuperados respondem, em vez de dizer que as normas não tratam do assunto. Perguntado se as disciplinas são ofertadas todo semestre, o assistente respondeu que o regime do curso é semestral, o que é verdade, mas não responde à pergunta; as normas indexadas não definem a frequência de oferta. O gabarito não mede esse comportamento, porque suas perguntas fora do escopo tratam de assuntos sem nenhuma relação com as normas. A seção 5.13 mede esse comportamento e o efeito de uma regra acrescentada ao prompt para contê-lo.
 
 ### 5.11 Modelo maior por API
 
@@ -480,6 +483,23 @@ O modelo foi o Qwen3 4B local. Os números nunca erraram, porque vêm prontos do
 
 **Testes com dados reais.** O autor testou o módulo com a própria conta do SUAP. O login, os dados do aluno, os períodos, as disciplinas de cada período e os requisitos de conclusão foram lidos corretamente; o boletim (`meu-boletim`) falhou em todos os períodos, como descrito na seção 4.8. Os testes revelaram os dois erros de previsão da tabela da seção 5.10, ambos corrigidos. Por envolver dados pessoais, esses testes não foram registrados nem entram nas métricas.
 
+### 5.13 Perguntas sem resposta nas normas
+
+Para medir o erro descrito na seção 5.10, foi montado um conjunto de 9 perguntas cuja resposta não está nos documentos, mas cujo assunto é vizinho de algo que está, como "posso fazer o estágio em uma empresa de outra cidade?", ao lado do regulamento de estágio, e "posso escrever e defender o meu TCC em inglês?", ao lado do regulamento de TCC. A ausência da resposta foi conferida no texto dos documentos. Para verificar se a correção prejudicaria as perguntas que têm resposta, foram usadas junto 8 perguntas respondíveis do conjunto de desenvolvimento. O gabarito não foi usado. O modelo foi o gpt-oss-120b.
+
+A correção foi uma sexta regra no prompt (Apêndice A): responder exatamente o que foi perguntado, recusar quando os trechos tratam do assunto mas não do ponto exato, e não tirar conclusões do que a norma deixa de dizer ("não proíbe, então pode").
+
+| Resultado | Sem a regra 6 | Com a regra 6 |
+| --- | --- | --- |
+| Sem resposta: recusadas | 7/9 | 7/9 |
+| Respondíveis: corretas | 4/8 | 4/8 |
+| Respondíveis: erradas | 1/8 | **0/8** |
+| Respondíveis: recusadas | 3/8 | 4/8 |
+
+O efeito foi pequeno e no sentido desejado: a única resposta errada, sobre interromper o curso fora do prazo, virou recusa, e nenhuma resposta correta se perdeu. As duas perguntas sem resposta que continuaram sendo respondidas seguem o mesmo padrão: diante de uma lista do que a norma permite, o modelo conclui que o caso perguntado também é permitido (estágio em outra cidade e disciplina obrigatória a distância). Com só 9 perguntas, a regra não foi mais ajustada, para não adaptar o sistema ao próprio teste.
+
+Na revisão do limiar (seção 5.2), duas perguntas fora do escopo foram respondidas: "quem é o atual reitor?" e "qual o valor da bolsa PIBIC em 2026?". Não há invenção: as duas respostas vêm da Política de Assistência Estudantil, de 2021. Mas, para quem pergunta pelo valor atual, a resposta pode estar desatualizada.
+
 ## 6 Considerações finais
 
 Este trabalho mostrou que um assistente RAG executado localmente, com modelos abertos e sem custo, responde corretamente à maior parte das dúvidas sobre as normas da graduação do IFPI, citando a fonte e quase sem alucinar: 78,9% de acurácia e 4,3% de alucinação, contra 28,9% e 100% do mesmo modelo sem os documentos. Com um modelo maior acessado por API gratuita, a acurácia chegou a 86,8%, sem alucinações. Integrado ao SUAP, o assistente também responde sobre a situação do próprio aluno, com os 12 resultados calculados corretos na avaliação com alunos fictícios.
@@ -503,8 +523,9 @@ Cinco conclusões vão além dos números:
 - **Documentos.** Faltam os PPCs de três cursos do campus, não publicados no site do IFPI, e os PPCs usados são as versões publicadas, que podem não ser as vigentes. O próprio PPC de ADS tem inconsistências, como um trecho copiado do PPC de Tecnologia em Alimentos e a menção a um sexto módulo em um curso de cinco.
 - **Sem teste com usuários.** O sistema não foi avaliado por alunos quanto à usabilidade e à utilidade percebida.
 - **Sem memória de conversa.** Cada pergunta é tratada isoladamente; o aluno não pode fazer perguntas de seguimento como "e se eu já tiver concluído?".
-- **Perguntas sem resposta nas normas.** Quando a resposta não está escrita nos documentos mas o assunto é vizinho ("as disciplinas são ofertadas todo semestre?"), o modelo tende a responder a pergunta vizinha que os trechos respondem, em vez de dizer que as normas não tratam do assunto. O gabarito não mede esse caso: suas perguntas fora do escopo não têm relação com as normas.
-- **Alterações depois da avaliação principal.** O calendário por campus, a data no prompt, a matriz indexada e as regras das perguntas pessoais vieram depois da rodada com o Qwen3 4B. A rodada com o gpt-oss-120b incluía as duas primeiras; o efeito da matriz no gabarito (pergunta R27) não foi medido.
+- **Perguntas sem resposta nas normas.** Quando a resposta não está escrita nos documentos mas o assunto é vizinho, o modelo às vezes conclui a resposta a partir do que a norma permite. Com a regra 6, ele recusou 7 de 9 dessas perguntas (seção 5.13), mas o conjunto é pequeno e não faz parte do gabarito.
+- **Alterações depois da avaliação principal.** O calendário por campus, a data no prompt, a matriz indexada e as regras das perguntas pessoais vieram depois da rodada com o Qwen3 4B. A rodada com o gpt-oss-120b incluía as duas primeiras; o efeito da matriz no gabarito (pergunta R27) não foi medido. A regra 6 do prompt e o limiar 0,82 do modo por API vieram depois das duas rodadas e foram medidos apenas nos conjuntos de calibração, desenvolvimento e sem resposta; os números do gabarito não os incluem. A rodada final com essas mudanças não foi feita porque o plano gratuito da API limita o uso a cerca de 50 respostas por dia por modelo.
+- **Documentos desatualizados.** O sistema responde com o que está escrito, mesmo que o documento seja antigo. Perguntas sobre o reitor atual e o valor da bolsa PIBIC em 2026 foram respondidas com base na Política de Assistência Estudantil de 2021 (seção 5.13).
 - **Modelo por API.** As perguntas saem do computador; o plano gratuito limita o uso a cerca de 50 respostas por dia por modelo; e os serviços mudam sem aviso: dois modelos planejados (gemini-2.5-flash e llama-3.3-70b-versatile) deixaram de estar disponíveis durante o trabalho, o que dificulta reproduzir os resultados no futuro.
 - **SUAP.** O recurso de boletim da API falhou em todos os períodos; o login usa matrícula e senha, e não o OAuth do SUAP, que exige registro institucional do aplicativo; a avaliação usou alunos fictícios, e os dados reais foram testados apenas pelo autor. A previsão de conclusão só existe para ADS, depende de os nomes das disciplinas no SUAP coincidirem com os da matriz e supõe aprovação em tudo daqui para frente.
 - **Versão pública não publicada.** O contêiner foi testado localmente, mas a hospedagem gratuita escolhida não liberou servidor para a conta usada.
@@ -512,7 +533,7 @@ Cinco conclusões vão além dos números:
 ### 6.2 Trabalhos futuros
 
 - **Busca híbrida e expansão da pergunta**, combinando a busca vetorial com busca por palavras-chave e avaliando no gabarito a expansão da pergunta (reescrita + HyDE), que melhorou o desenvolvimento de 25 para 28 de 33, para os casos como "prova de proficiência" e "certificação de conhecimentos".
-- **Revisão do limiar para o modelo maior**, que recusa sozinho o que não está nos documentos; o limiar atual, pensado para o modelo pequeno, barrou uma pergunta cujo trecho correto havia sido encontrado.
+- **Mais perguntas sem resposta nas normas**, para medir com mais segurança a regra 6 e testar outras formas de evitar conclusões tiradas do que a norma não diz, e a data de cada documento na resposta, para o aluno saber quando a regra pode estar desatualizada.
 - **Login do SUAP por OAuth**, com o aplicativo registrado na instituição, para que o aluno autorize o acesso sem digitar a senha em outro sistema, e matrizes curriculares dos demais cursos para a previsão de conclusão.
 - **Publicação da versão pública**, em hospedagem com memória suficiente para a busca, e uso dos botões de avaliação para coletar erros reais.
 - **Mais cursos e campi**, completando os PPCs e acompanhando as novas versões das normas.
@@ -607,6 +628,7 @@ Regras:
 3. Depois de cada afirmação, cite a fonte copiando o rótulo entre colchetes que aparece antes do trecho, por exemplo [Organização Didática (RN 253/2025), Art. 54, p. 17].
 4. Nunca invente prazos, valores, percentuais ou números de artigo.
 5. Use linguagem simples e direta, falando com o aluno ("você"). Seja breve: no máximo 150 palavras.
+6. Responda exatamente o que foi perguntado. Se os trechos tratam do assunto, mas nenhum responde ao ponto exato da pergunta, diga a frase da regra 2. Não tire conclusões do que a norma deixa de dizer (por exemplo, "não proíbe, então pode") e não responda a uma pergunta parecida no lugar da que foi feita.
 ```
 
 Prompt do modo de comparação sem RAG (a mensagem do usuário traz só a pergunta):
@@ -625,8 +647,8 @@ Recusa completa exibida ao aluno: "Não encontrei essa informação nos document
 Regras acrescentadas ao prompt quando o aluno está conectado ao SUAP (a regra 1 passa a incluir "e na situação do aluno"):
 
 ```text
-6. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo sistema. Se a pergunta for sobre a situação dele, use esses números exatamente como estão (não refaça contas), diga que vêm do boletim no SUAP e, se algum trecho trouxer a regra que se aplica, cite-o com o rótulo.
-7. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os dados mostram e que o sistema não consegue calcular o resto.
+7. A "Situação do aluno" vem do boletim dele no SUAP, com as contas já feitas pelo sistema. Se a pergunta for sobre a situação dele, use esses números exatamente como estão (não refaça contas), diga que vêm do boletim no SUAP e, se algum trecho trouxer a regra que se aplica, cite-o com o rótulo.
+8. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os dados mostram e que o sistema não consegue calcular o resto.
 ```
 
 Em toda pergunta, a mensagem enviada ao modelo traz também a data do dia ("Data de hoje: dd/mm/aaaa, para saber o que já passou e o que ainda vem") e o curso escolhido pelo aluno.
