@@ -190,6 +190,10 @@ def conectar_suap():
     aluno = st.session_state.get("aluno")
     if aluno:
         st.success(f"**{aluno['nome']}**  \n{aluno['curso']} · {aluno['periodo']}", icon="📋")
+        if "turmas" not in aluno and aluno not in suap.PERFIS_DEMO.values():
+            # Login feito antes de o assistente ler horários e avaliações
+            st.warning("Saia e entre de novo no SUAP para o assistente ver seus horários, "
+                       "aulas e próximas avaliações.")
         st.caption("As respostas podem usar suas faltas e notas. Seus dados ficam só "
                    "nesta sessão e não são gravados."
                    + (" Com a IA por API, eles vão junto com a pergunta para o serviço "

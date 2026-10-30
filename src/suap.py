@@ -535,9 +535,13 @@ def resumo(aluno, pergunta=""):
     # Avaliações e histórico só nas perguntas sobre eles: texto que não interessa
     # à pergunta confunde o modelo pequeno (ele passou a citar o artigo errado)
     texto = _sem_acento(pergunta)
+    # Dado que não veio do SUAP (falha da API ou login de antes desta função) é
+    # dito à IA: sem isso ela só tem a recusa genérica para oferecer
     avaliacoes = aluno.get("avaliacoes")
-    if avaliacoes is not None and any(p in texto for p in PALAVRAS_AVALIACOES):
-        if avaliacoes:
+    if any(p in texto for p in PALAVRAS_AVALIACOES):
+        if avaliacoes is None:
+            partes.append(NAO_CARREGADO.format("as próximas avaliações"))
+        elif avaliacoes:
             partes.append("Próximas avaliações cadastradas no SUAP:")
             for a in avaliacoes:
                 detalhes = ", ".join(x for x in (a["descricao"], a["etapa"] and
@@ -547,7 +551,11 @@ def resumo(aluno, pergunta=""):
         else:
             partes.append("Próximas avaliações: nenhuma cadastrada no SUAP pelos professores.")
     turmas = aluno.get("turmas")
-    if turmas is not None and any(p in texto for p in PALAVRAS_TURMAS):
+    if any(p in texto for p in PALAVRAS_TURMAS) and not turmas:
+        partes.append(NAO_CARREGADO.format("os horários e as turmas do período")
+                      if turmas is None else
+                      "Turmas do período: o SUAP não devolveu nenhuma turma para este período.")
+    elif any(p in texto for p in PALAVRAS_TURMAS):
         partes.append("Turmas do período (horário, sala, professores, aulas e materiais):")
         for t in turmas:
             linha = f"- {t['disciplina']}: horário {horario_por_extenso(t['horario']) or 'não informado'}"
@@ -582,6 +590,8 @@ def _sem_acento(texto):
 PALAVRAS_HISTORICO = ["historico", "cursei", "ja fiz", "paguei", "reprovei", "reprovacoes",
                       "ja fui aprovad", "ja fui reprovad", "periodos anteriores",
                       "semestre passado", "periodo passado"]
+NAO_CARREGADO = ("O sistema não conseguiu carregar do SUAP {} nesta sessão. Diga isso ao aluno "
+                 "e sugira sair e entrar de novo no SUAP pelo assistente.")
 PALAVRAS_AVALIACOES = ["prova", "avaliac", "trabalho", "seminario", "teste", "entrega"]
 PALAVRAS_TURMAS = ["horario", "que aula", "minhas aulas", "minha aula", "proxima aula",
                    "ultima aula", "aula de hoje", "aula de amanha", "aulas de", "tenho aula",
@@ -664,6 +674,14 @@ PERFIS_DEMO = {
         ],
         "requisitos": {"atividades_complementares": {"esperad": 100, "cumprid": 20,
                                                      "pendent": 80}},
+        "avaliacoes": [],
+        "turmas": [
+            {"disciplina": d, "horario": h, "locais": [sala], "professores": [],
+             "aulas": [], "materiais": []}
+            for d, h, sala in [("Estrutura de Dados", "2N1234", "Laboratório 2"),
+                               ("Banco de Dados I", "3N12 / 5N12", "Sala B-10"),
+                               ("Sistemas Operacionais", "4N34", "Sala B-11"),
+                               ("Programação Web I", "6N1234", "Laboratório 4")]],
     },
 }
 

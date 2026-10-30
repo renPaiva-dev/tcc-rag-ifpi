@@ -31,9 +31,10 @@ DIAS_DA_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira
 
 # Recusa de pergunta pessoal: o que falta não está nas normas, e sim fora do que a
 # API do SUAP entrega (ex.: pedidos de atividades complementares, requerimentos)
-ORIENTACAO_RECUSA_SUAP = ("Do SUAP, o assistente só recebe as disciplinas do período (faltas "
-                          "e notas) e as horas que faltam para concluir o curso. Pedidos, "
-                          "requerimentos e outros dados você consulta direto no SUAP.")
+ORIENTACAO_RECUSA_SUAP = ("Do SUAP, o assistente recebe as disciplinas do período (faltas, "
+                          "notas, horário, sala, professores, aulas e materiais), as próximas "
+                          "avaliações, o histórico e as horas que faltam para concluir o curso. "
+                          "Pedidos, requerimentos e outros dados você consulta direto no SUAP.")
 
 PROMPT_RAG = f"""Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
 dúvidas de alunos de graduação (cursos superiores) sobre as normas da instituição.
