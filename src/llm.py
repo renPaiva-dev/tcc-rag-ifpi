@@ -163,6 +163,42 @@ que essas normas usam) que provavelmente responde à pergunta do aluno. Não pre
 números ou prazos: o texto só serve para encontrar o artigo verdadeiro. Escreva só o artigo."""
 
 
+PROMPT_SEGUIMENTO = """Você recebe o começo de uma conversa entre um aluno e o assistente \
+acadêmico do IFPI e a nova mensagem do aluno. A nova mensagem pode depender da conversa \
+("e em Banco de Dados?", "e se eu já tiver concluído?", "qual o prazo disso?").
+
+Reescreva a nova mensagem como uma pergunta completa, que se entenda sozinha, trazendo da \
+conversa o que ela deixou subentendido (disciplina, assunto, documento). Mantenha a pergunta \
+na voz do aluno ("eu", "minha"). Escreva as disciplinas pelo nome completo (por exemplo, "POO" \
+-> "Programação Orientada a Objetos"), usando a lista de disciplinas do aluno, se houver. Se a \
+mensagem já se entende sozinha, devolva-a igual. Não responda à pergunta e não acrescente \
+fontes, artigos ou documentos. Escreva só a pergunta, em uma linha."""
+
+
+def pergunta_completa(pergunta, anteriores, disciplinas=()):
+    """
+    Memória de conversa: transforma uma pergunta de seguimento ("e em BD II?")
+    numa pergunta que se entende sozinha ("quantas faltas ainda posso ter em
+    Banco de Dados II?"), usando as últimas trocas (`anteriores`: [(pergunta,
+    resposta)]) e, se houver, as `disciplinas` do aluno no SUAP (para trocar
+    siglas pelo nome). A busca e os dados do SUAP usam essa versão. Sem conversa
+    anterior, ou se a IA falhar, devolve a pergunta como veio.
+    """
+    if not anteriores:
+        return pergunta
+    conversa = "\n".join(f"Aluno: {p}\nAssistente: {r[:500]}" for p, r in anteriores)
+    if disciplinas:
+        conversa = f"Disciplinas do aluno: {'; '.join(disciplinas)}\n\n{conversa}"
+    try:
+        completa = chamar_llm(PROMPT_SEGUIMENTO,
+                              f"Conversa:\n{conversa}\n\nNova mensagem do aluno: {pergunta}",
+                              modelo=config.MODELO_EXPANSAO)
+    except ErroLLM:
+        return pergunta
+    completa = completa.strip().split("\n")[0].strip().strip('"')
+    return completa or pergunta
+
+
 @lru_cache(maxsize=256)
 def expandir_pergunta(pergunta):
     """

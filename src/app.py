@@ -24,6 +24,9 @@ from retrieve import carregar_colecao, carregar_modelo, cursos_disponiveis
 st.set_page_config(page_title="Assistente Acadêmico IFPI", page_icon="🎓",
                    layout="centered")
 
+# Memória de conversa: quantas trocas anteriores ajudam a entender a pergunta nova
+MEMORIA_DE_TROCAS = 3
+
 # Perguntas de exemplo da tela inicial. Só entram perguntas cuja resposta foi
 # conferida contra os documentos.
 SUGESTOES = [
@@ -136,6 +139,9 @@ def registrar_avaliacao(resultado, chave):
 
 
 def mostrar_resposta(resultado, n=None):
+    if resultado.get("pergunta_completa"):
+        # Pergunta de seguimento: mostra como o assistente a entendeu
+        st.caption(f"Entendi como: _{resultado['pergunta_completa']}_")
     texto, citacoes = numerar_citacoes(resultado["resposta"])
     st.markdown(texto)
     mostrar_fontes(resultado, citacoes)
@@ -293,8 +299,12 @@ if pergunta:
             if sem_rag:
                 resultado = responder_sem_rag(pergunta, ao_receber=ao_receber)
             else:
+                # Memória: as últimas trocas, para entender perguntas de seguimento
+                anteriores = [(r["pergunta"], r["resposta"]) for r in
+                              st.session_state.historico[-MEMORIA_DE_TROCAS:]]
                 resultado = responder(pergunta, ao_receber=ao_receber, curso=curso,
-                                      aluno=st.session_state.get("aluno"))
+                                      aluno=st.session_state.get("aluno"),
+                                      anteriores=anteriores)
         except ErroLLM as erro:
             area.empty()
             st.error(str(erro))

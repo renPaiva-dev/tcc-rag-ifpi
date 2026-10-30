@@ -1,0 +1,65 @@
+perfil,pergunta,esperado,regra_esperada,numero_certo,cita_regra,recusou,tempo_ms,resposta
+Aluna regular,Quantas faltas ainda posso ter em Banco de Dados II?,\b7 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,21987,"Você ainda pode ter 7 faltas em Banco de Dados II.  
+
+Isso porque, no período letivo 2026.1, a disciplina tem carga horária de 60 h, e o limite de faltas é 25% de 60 h, ou seja, 15 faltas. Atualmente, você tem 8 faltas, então ainda pode ter 15 - 8 = 7 faltas sem ser reprovado por falta.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]"
+Aluna regular,Quantas vezes ainda posso faltar em Programação Orientada a Objetos?,\b10 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,13068,"Você ainda pode faltar 10 vezes em Programação Orientada a Objetos.  
+
+Isso porque a disciplina tem carga horária de 80 h/a, e o limite de faltas é 25% de 80, ou seja, 20 faltas. Atualmente, você tem 10 faltas registradas, então ainda pode ter 10 faltas sem reprovar por falta.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]"
+Aluna regular,Vou precisar fazer exame final em Programação Orientada a Objetos? Quanto preciso tirar?,"5,5","Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,21401,"Sim, você precisará fazer exame final em Programação Orientada a Objetos, pois sua média semestral é 6,5, que está entre 4,0 e 7,0. De acordo com o [Organização Didática (RN 253/2025), Art. 115, p. 27], caso a média semestral seja igual ou superior a 4,0 e inferior a 7,0 e com pelo menos 75% de frequência, o aluno fará exame final. A média final será calculada por MF = (MS + EF)/2. Para ser aprovado, a média final precisa ser igual ou superior a 6,0. Como sua média semestral é 6,5, você precisa de pelo menos 5,5 no exame final para atingir a média final de 6,0. [Organização Didática (RN 253/2025), Art. 115, p. 27]."
+Aluna regular,Já estou aprovada em Redes de Computadores?,aprovad,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,14611,"Sim, você já está aprovada em Redes de Computadores. A média semestral da disciplina é de 9,0, que é igual ou superior a 7,0, conforme estabelecido no [Organização Didática (RN 253/2025), Art. 114, p. 27]. Além disso, a frequência está acima do limite mínimo de 75% da carga horária (2 faltas de 15 permitidas). Portanto, a situação de aprovação por média está cumprida."
+Aluna regular,Quantas horas complementares ainda me faltam?,\b36\b,,s,,n,16389,"Você ainda tem 36 horas de atividades complementares pendentes.  
+
+Isso está descrito na ""Situação do aluno"" que informa: ""Requisitos para concluir o curso (horas): - Atividades complementares: esperado 100 h, cumprido 64 h, pendente 36 h.""  
+
+Portanto, você precisa completar 36 horas para atender ao requisito de atividades complementares.  
+
+[Regulamento de Atividades Complementares (RN 258/2026), p. 2]"
+Aluna regular,Preciso fazer exame final de Banco de Dados II?,\bn[ãa]o\b,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,15414,"Não, você não precisa fazer exame final de Banco de Dados II.  
+
+A média semestral da disciplina é de 7,8, que é superior a 7,0. Segundo o [Organização Didática (RN 253/2025), Art. 114, p. 27], o aluno é considerado aprovado por média quando obtém média semestral igual ou superior a 7,0 e frequência igual ou superior a 75% da carga horária.  
+
+Portanto, como sua média está acima de 7,0, você está aprovado por média e não precisa fazer exame final.  
+
+"
+Aluno em risco,Quantas faltas ainda posso ter em Banco de Dados I?,\b1 falta\b,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,11930,"Você ainda pode ter **1 falta** em Banco de Dados I.  
+
+O limite de faltas é 25% da carga horária (60 h), ou seja, 15 faltas. Você já tem 14 faltas, então ainda pode ter 1 falta sem ultrapassar o limite.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]"
+Aluno em risco,Quanto preciso tirar no exame final de Banco de Dados I?,"6,5","Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,23075,"Para que sua média final no Banco de Dados I seja igual ou superior a 6,0, você precisa tirar no mínimo **6,5** no Exame Final.
+
+Isso porque, segundo o [Organização Didática (RN 253/2025), Art. 115, p. 27], se a média semestral for igual ou superior a 4,0 e inferior a 7,0, o aluno fará Exame Final e a Média Final será calculada por:  
+**MF = (MS + EF)/2**.
+
+No seu caso:  
+- Média Semestral (MS) = 5,5  
+- Queremos MF ≥ 6,0  
+
+Então:  
+6,0 = (5,5 + EF) / 2  
+12,0 = 5,5 + EF  
+EF = 6,5  
+
+Portanto, você precisa tirar **no mínimo 6,5** no Exame Final. [Organização Didática (RN 253/2025), Art. 115, p. 27]."
+Aluno em risco,Ainda posso fazer o exame final de Estrutura de Dados?,\bn[ãa]o\b,"Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,20995,"Não, você não pode fazer o exame final de Estrutura de Dados.  
+
+A disciplina de Estrutura de Dados tem média semestral de 3,5, que é inferior a 4,0. De acordo com o [Organização Didática (RN 253/2025), Art. 115, p. 27], o aluno só tem direito ao exame final se a média semestral for igual ou superior a 4,0 e inferior a 7,0. Como a média é abaixo de 4,0, você foi reprovado por nota e não tem direito ao exame final.  
+
+A situação no SUAP (""Cursando"") não altera essa regra.  
+
+[Organização Didática (RN 253/2025), Art. 115, p. 27]"
+Aluno em risco,Vou passar em Sistemas Operacionais?,reprovad,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,n,n,20312,"Não, você não vai passar em Sistemas Operacionais.  
+
+A disciplina tem média semestral de 2,5, que está abaixo de 4,0. De acordo com o [Organização Didática (RN 253/2025), Art. 115, p. 27], o aluno com média abaixo de 4,0 é reprovado por nota e não tem direito a exame final. Além disso, você já passou do limite de faltas (16 de 15), o que já resulta em reprovação por falta (frequência abaixo de 75%).  
+
+Portanto, você está reprovado por falta e por nota, e não pode passar nessa disciplina.  
+
+[Organização Didática (RN 253/2025), Art. 115, p. 27]"
+Aluno em risco,Quantas faltas ainda posso ter em Programação Web I?,\b14 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,n,n,17721,"Você ainda pode ter até 14 faltas em Programação Web I. O limite de faltas é 25% da carga horária (25% de 80 h = 20 faltas), e você já tem 6 faltas registradas. Portanto, ainda pode ter 14 faltas sem ser reprovado por falta.  
+
+Essa informação está no trecho [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 39], que define a carga horária e os pré-requisitos das disciplinas, e no cálculo do limite de faltas com base na carga horária."
+Aluno em risco,Quantas horas complementares ainda me faltam?,\b80\b,,s,,n,9317,"Você ainda tem 80 horas de atividades complementares pendentes. O total exigido é 100 horas, e você já cumprir 20 horas, conforme sua situação no SUAP. [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 31]."

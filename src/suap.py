@@ -111,6 +111,7 @@ def carregar_aluno(token):
                       _get(token, "ensino/minhas-proximas-avaliacoes/").get("results", [])]
     except ErroSUAP:
         avaliacoes = None  # None: o SUAP não respondeu; []: nenhuma cadastrada
+    turmas = _turmas(token, atual["ano_letivo"], atual["periodo_letivo"])
     return {
         "nome": dados.get("nome") or dados.get("email_academico", ""),
         "curso": dados.get("curso", ""),
@@ -123,7 +124,74 @@ def carregar_aluno(token):
         "historico": historico,
         "requisitos": _requisitos(requisitos),
         "avaliacoes": avaliacoes,
+        "turmas": turmas,
     }
+
+
+def _turmas(token, ano, periodo):
+    """
+    Turmas (diários) do período: horário, sala, professores, últimas aulas e
+    materiais. A API não documenta o formato de professores, aulas e materiais,
+    então os campos são lidos com tolerância. None se o SUAP não responder.
+    """
+    try:
+        lista = _get(token, f"ensino/minhas-turmas-virtuais/{ano}/{periodo}/").get("results", [])
+    except ErroSUAP:
+        return None
+    turmas = []
+    for t in lista:
+        turma = {"disciplina": t.get("descricao") or t.get("sigla") or "",
+                 "horario": t.get("horarios_de_aula") or "",
+                 "locais": [str(x) for x in t.get("locais_de_aula") or []],
+                 "professores": [], "aulas": [], "materiais": []}
+        try:
+            d = _get(token, f"ensino/minha-turma-virtual/{t['id']}/")
+            turma["professores"] = [_texto(p, "nome_usual", "nome") for p in d.get("professores") or []]
+            turma["aulas"] = [{"data": _data(_texto(a, "data")),
+                               "conteudo": _texto(a, "conteudo", "descricao")}
+                              for a in d.get("aulas") or []]
+            turma["materiais"] = [{"data": _data(_texto(m, "data", "data_vinculacao")),
+                                   "descricao": _texto(m, "descricao", "titulo", "nome")}
+                                  for m in d.get("materiais_de_aula") or []]
+        except (ErroSUAP, KeyError):
+            pass  # sem os detalhes, o horário e a sala ainda servem
+        turmas.append(turma)
+    return turmas
+
+
+def _texto(objeto, *chaves):
+    """Primeiro campo de texto presente entre `chaves` (ou o próprio valor, se for texto)."""
+    if not isinstance(objeto, dict):
+        return str(objeto or "")
+    for chave in chaves:
+        if objeto.get(chave):
+            return str(objeto[chave])
+    return ""
+
+
+def _data(texto):
+    """'2026-10-30' (ou com hora) -> '30/10/2026'; outro formato fica como está."""
+    achou = re.match(r"(\d{4})-(\d{2})-(\d{2})", texto or "")
+    return f"{achou[3]}/{achou[2]}/{achou[1]}" if achou else texto or ""
+
+
+DIAS_SUAP = {"1": "domingo", "2": "segunda-feira", "3": "terça-feira", "4": "quarta-feira",
+             "5": "quinta-feira", "6": "sexta-feira", "7": "sábado"}
+TURNOS_SUAP = {"M": "manhã", "V": "tarde", "N": "noite"}
+
+
+def horario_por_extenso(codigo):
+    """
+    O SUAP escreve o horário em código: "2N12 / 4N34" = segunda à noite, 1º e 2º
+    horários; quarta à noite, 3º e 4º. Os horários de relógio de cada aula
+    dependem do campus e não vêm na API. Sem o padrão, devolve o código.
+    """
+    partes = re.findall(r"([1-7])([MVN])(\d+)", codigo or "")
+    if not partes:
+        return codigo or ""
+    return "; ".join(f"{DIAS_SUAP[dia]}, {TURNOS_SUAP[turno]}, "
+                     f"{', '.join(n + 'º' for n in aulas)} horário" + ("s" if len(aulas) > 1 else "")
+                     for dia, turno, aulas in partes) + f" (código no SUAP: {codigo})"
 
 
 def _avaliacao(a):
@@ -478,6 +546,23 @@ def resumo(aluno, pergunta=""):
                               + (f" ({detalhes})" if detalhes else "") + ".")
         else:
             partes.append("Próximas avaliações: nenhuma cadastrada no SUAP pelos professores.")
+    turmas = aluno.get("turmas")
+    if turmas is not None and any(p in texto for p in PALAVRAS_TURMAS):
+        partes.append("Turmas do período (horário, sala, professores, aulas e materiais):")
+        for t in turmas:
+            linha = f"- {t['disciplina']}: horário {horario_por_extenso(t['horario']) or 'não informado'}"
+            if t["locais"]:
+                linha += f"; local: {', '.join(t['locais'])}"
+            if t["professores"]:
+                linha += f"; professor(es): {', '.join(p for p in t['professores'] if p)}"
+            aulas = [a for a in t["aulas"] if a["conteudo"]][-3:]
+            if aulas:
+                linha += "; últimas aulas registradas: " + "; ".join(
+                    f"{a['data']}: {a['conteudo'][:150]}" for a in aulas)
+            if t["materiais"]:
+                linha += "; materiais: " + "; ".join(
+                    f"{m['descricao'][:100]} ({m['data']})" for m in t["materiais"][-5:])
+            partes.append(linha + ".")
     historico = aluno.get("historico") or []
     if historico and any(p in texto for p in PALAVRAS_HISTORICO):
         partes.append("Disciplinas de períodos anteriores: " + "; ".join(
@@ -498,10 +583,16 @@ PALAVRAS_HISTORICO = ["historico", "cursei", "ja fiz", "paguei", "reprovei", "re
                       "ja fui aprovad", "ja fui reprovad", "periodos anteriores",
                       "semestre passado", "periodo passado"]
 PALAVRAS_AVALIACOES = ["prova", "avaliac", "trabalho", "seminario", "teste", "entrega"]
+PALAVRAS_TURMAS = ["horario", "que aula", "minhas aulas", "minha aula", "proxima aula",
+                   "ultima aula", "aula de hoje", "aula de amanha", "aulas de", "tenho aula",
+                   "amanha", "hoje", "sala", "onde", "que horas", "professor", "material",
+                   "conteudo", "assunto", "foi dado", "segunda", "terca", "quarta", "quinta",
+                   "sexta", "sabado"]
 PALAVRAS_PESSOAIS = ["falta", "nota", "media", "exame", "frequencia", "ira", "reprov",
                      "aprov", "minha", "meu ", "meus", "minhas", "horas complementares",
                      "prova", "avaliac", "trabalho", "seminario", "historico", "cursei",
-                     "paguei", "pedido", "requeriment"]
+                     "paguei", "pedido", "requeriment", "horario", "aula", "sala",
+                     "professor", "material", "conteudo", "amanha", "hoje"]
 
 
 def pergunta_pessoal(pergunta, aluno):
@@ -544,6 +635,19 @@ PERFIS_DEMO = {
              "data": "18/06/2026", "etapa": "2"},
             {"disciplina": "Banco de Dados II", "tipo": "Trabalho",
              "descricao": "Projeto final", "data": "25/06/2026", "etapa": "2"},
+        ],
+        "turmas": [
+            {"disciplina": "Banco de Dados II", "horario": "2N12 / 4N12", "locais": ["Sala B-12"],
+             "professores": ["Professora fictícia A"],
+             "aulas": [{"data": "26/10/2026", "conteudo": "Gatilhos e procedimentos armazenados"}],
+             "materiais": [{"data": "26/10/2026", "descricao": "Slides - Gatilhos"}]},
+            {"disciplina": "Engenharia de Software I", "horario": "3N34 / 5N34",
+             "locais": ["Laboratório 3"], "professores": ["Professor fictício B"],
+             "aulas": [], "materiais": []},
+            {"disciplina": "Programação Orientada a Objetos", "horario": "6N1234",
+             "locais": ["Laboratório 5"], "professores": ["Professor fictício C"],
+             "aulas": [{"data": "24/10/2026", "conteudo": "Herança e polimorfismo"}],
+             "materiais": []},
         ],
         "historico": [
             {**_d("Programação Estruturada", 80, 6, [8.0, 8.5], "Aprovado"), "periodo": "2025.2"},
@@ -601,6 +705,15 @@ def diagnosticar(token):
                 print(f"     situacao.status: {(d.get('situacao') or {}).get('status')}")
     tentar("ensino/requisitos-conclusao/")
     tentar("ensino/minhas-proximas-avaliacoes/")
+    atual = max(periodos.get("results", []), key=lambda p: (p["ano_letivo"], p["periodo_letivo"]),
+                default=None) if isinstance(periodos, dict) else None
+    if atual:
+        codigo, corpo = tentar(f"ensino/minhas-turmas-virtuais/{atual['ano_letivo']}/"
+                               f"{atual['periodo_letivo']}/")
+        if codigo == 200 and corpo.get("results"):
+            # O formato do código de horário não é dado pessoal (ex.: "2N12 / 4N34")
+            print(f"     horário (formato): {re.sub(r'[0-9]', '9', corpo['results'][0].get('horarios_de_aula') or '')}")
+            tentar(f"ensino/minha-turma-virtual/{corpo['results'][0]['id']}/")
 
 
 def main():

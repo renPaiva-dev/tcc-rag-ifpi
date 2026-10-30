@@ -26,6 +26,9 @@ from retrieve import buscar, trechos_dos_artigos
 FRASE_RECUSA = "Não encontrei essa informação nos documentos oficiais que consultei."
 ORIENTACAO_RECUSA = ("Procure a Coordenação do seu curso ou a CORES do campus "
                      "para confirmar.")
+DIAS_DA_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira",
+                  "sexta-feira", "sábado", "domingo"]
+
 # Recusa de pergunta pessoal: o que falta não está nas normas, e sim fora do que a
 # API do SUAP entrega (ex.: pedidos de atividades complementares, requerimentos)
 ORIENTACAO_RECUSA_SUAP = ("Do SUAP, o assistente só recebe as disciplinas do período (faltas "
@@ -100,8 +103,12 @@ def corrigir_rotulos(resposta, trechos):
         iguais = [r for r in rotulos if chave(r) == chave(citacao)]
         if len(iguais) == 1:
             resposta = resposta.replace(f"[{citacao}]", f"[{iguais[0]}]")
-    # "[Situação do aluno]" não é rótulo de documento (a resposta já diz que vem do SUAP)
-    return re.sub(r"\s?\[Situação do aluno\]", "", resposta, flags=re.IGNORECASE)
+    # Rótulo sem página não é de documento: é a IA citando os dados do SUAP
+    # ("[Situação do aluno]", "[Turmas do período]"); a resposta já diz que vêm de lá
+    for citacao in extrair_citacoes(resposta):
+        if not re.search(r"p\. \d|Art\. \d", citacao):
+            resposta = resposta.replace(f" [{citacao}]", "").replace(f"[{citacao}]", "")
+    return resposta
 
 
 def registrar(resultado):
@@ -112,17 +119,23 @@ def registrar(resultado):
         f.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 
-def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None):
+def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None,
+              anteriores=None):
     """
     Modo RAG: busca os trechos e responde com base neles. `ao_receber`: ver chamar_llm.
     `curso` ('Curso (Campus)'): inclui o PPC desse curso na busca (ver buscar).
     `aluno` (de suap.carregar_aluno ou suap.PERFIS_DEMO): inclui a situação do
     aluno, para perguntas como "quantas faltas ainda posso ter em BD II?".
+    `anteriores` ([(pergunta, resposta)], as últimas da conversa): memória de
+    conversa; uma pergunta de seguimento ("e em BD I?") é reescrita para se
+    entender sozinha antes da busca (ver llm.pergunta_completa).
 
     Retorna um dicionário com: pergunta, curso, modo, modelo, resposta, recusou,
     motivo_recusa, fontes, citacoes, chunks_recuperados e tempo_ms.
     """
     inicio = time.perf_counter()
+    disciplinas = [d["nome"] for d in aluno["disciplinas"]] if aluno else ()
+    original, pergunta = pergunta, llm.pergunta_completa(pergunta, anteriores, disciplinas)
     trechos = buscar(pergunta, curso=curso)
     melhor = max((t["similaridade"] for t in trechos), default=0.0)
 
@@ -143,8 +156,9 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
         situacao = f"Situação do aluno:\n{suap.resumo(aluno, pergunta)}\n\n" if aluno else ""
         mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n{situacao}"
-                    f"Data de hoje: {datetime.now():%d/%m/%Y} (para saber o que já passou "
-                    f"e o que ainda vem)\n"
+                    f"Data de hoje: {datetime.now():%d/%m/%Y}, "
+                    f"{DIAS_DA_SEMANA[datetime.now().weekday()]} (para saber o que já "
+                    f"passou e o que ainda vem)\n"
                     f"Curso do aluno: {curso or 'não informado'}\n"
                     f"Pergunta do aluno: {pergunta}")
         resposta = chamar_llm(PROMPT_RAG_ALUNO if aluno else PROMPT_RAG, mensagem, ao_receber)
@@ -156,7 +170,8 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
             resposta = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA_SUAP if pessoal else ORIENTACAO_RECUSA}"
 
     resultado = {
-        "pergunta": pergunta,
+        "pergunta": original,
+        "pergunta_completa": pergunta if pergunta != original else None,
         "curso": curso,
         "modo": "rag",
         "modelo": modelo_que_respondeu(),
