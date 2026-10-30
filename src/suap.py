@@ -261,6 +261,14 @@ def analisar(disciplina):
             ef = nota_necessaria_exame(ms)
             linhas.append(f"Média entre 4,0 e 7,0: vai para o exame final e precisa de "
                           f"pelo menos {_br(ef)} no exame para a média final chegar a 6,0.")
+    else:
+        # Sem média ainda (notas do período não lançadas): sem isso a IA não tem
+        # o que dizer e recusa perguntas como "quanto preciso no exame final?"
+        linhas.append("Média semestral ainda não lançada no SUAP, então ainda não dá para "
+                      "saber se vai para o exame final nem calcular a nota necessária. "
+                      "Regra: com média semestral de 7,0 ou mais, aprovado direto; entre "
+                      "4,0 e 7,0 (e frequência de pelo menos 75%), faz o exame final e "
+                      "precisa de 12 menos a média semestral; abaixo de 4,0, reprovado.")
     if d["situacao"]:
         linhas.append(f"Situação no SUAP: {d['situacao']}.")
     return " ".join(linhas)
