@@ -100,7 +100,8 @@ def corrigir_rotulos(resposta, trechos):
         iguais = [r for r in rotulos if chave(r) == chave(citacao)]
         if len(iguais) == 1:
             resposta = resposta.replace(f"[{citacao}]", f"[{iguais[0]}]")
-    return resposta
+    # "[Situação do aluno]" não é rótulo de documento (a resposta já diz que vem do SUAP)
+    return re.sub(r"\s?\[Situação do aluno\]", "", resposta, flags=re.IGNORECASE)
 
 
 def registrar(resultado):

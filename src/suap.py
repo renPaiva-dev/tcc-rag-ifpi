@@ -106,6 +106,11 @@ def carregar_aluno(token):
         requisitos = _get(token, "ensino/requisitos-conclusao/")
     except ErroSUAP:
         requisitos = {}  # nem todo curso tem esse resumo; o resto ainda funciona
+    try:
+        avaliacoes = [_avaliacao(a) for a in
+                      _get(token, "ensino/minhas-proximas-avaliacoes/").get("results", [])]
+    except ErroSUAP:
+        avaliacoes = None  # None: o SUAP não respondeu; []: nenhuma cadastrada
     return {
         "nome": dados.get("nome") or dados.get("email_academico", ""),
         "curso": dados.get("curso", ""),
@@ -117,7 +122,17 @@ def carregar_aluno(token):
         "disciplinas": disciplinas,
         "historico": historico,
         "requisitos": _requisitos(requisitos),
+        "avaliacoes": avaliacoes,
     }
+
+
+def _avaliacao(a):
+    """Próxima avaliação cadastrada pelo professor no diário (data em dd/mm/aaaa)."""
+    data = a.get("data") or ""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", data):
+        data = "/".join(reversed(data.split("-")))
+    return {"disciplina": a.get("diario") or "", "tipo": a.get("tipo") or a.get("sigla") or "",
+            "descricao": a.get("descricao") or "", "data": data, "etapa": a.get("etapa") or ""}
 
 
 def _disciplinas_do_periodo(token, ano, periodo):
@@ -449,6 +464,24 @@ def resumo(aluno, pergunta=""):
             partes.append(f"- {nomes[chave]}: esperado {horas.get('esperad', '?')} h, "
                           f"cumprido {horas.get('cumprid', '?')} h, "
                           f"pendente {horas.get('pendent', '?')} h.")
+    # Avaliações e histórico só nas perguntas sobre eles: texto que não interessa
+    # à pergunta confunde o modelo pequeno (ele passou a citar o artigo errado)
+    texto = _sem_acento(pergunta)
+    avaliacoes = aluno.get("avaliacoes")
+    if avaliacoes is not None and any(p in texto for p in PALAVRAS_AVALIACOES):
+        if avaliacoes:
+            partes.append("Próximas avaliações cadastradas no SUAP:")
+            for a in avaliacoes:
+                detalhes = ", ".join(x for x in (a["descricao"], a["etapa"] and
+                                                 f"etapa {a['etapa']}") if x)
+                partes.append(f"- {a['data'] or 'sem data'}: {a['tipo']} de {a['disciplina']}"
+                              + (f" ({detalhes})" if detalhes else "") + ".")
+        else:
+            partes.append("Próximas avaliações: nenhuma cadastrada no SUAP pelos professores.")
+    historico = aluno.get("historico") or []
+    if historico and any(p in texto for p in PALAVRAS_HISTORICO):
+        partes.append("Disciplinas de períodos anteriores: " + "; ".join(
+            f"{d['nome']} ({d['periodo']}, {d['situacao']})" for d in historico) + ".")
     sobre_conclusao = any(p in _sem_acento(pergunta) for p in PALAVRAS_CONCLUSAO)
     previsao = previsao_conclusao(aluno) if sobre_conclusao else None
     if previsao:
@@ -461,8 +494,14 @@ def _sem_acento(texto):
                    if unicodedata.category(c) != "Mn")
 
 
+PALAVRAS_HISTORICO = ["historico", "cursei", "ja fiz", "paguei", "reprovei", "reprovacoes",
+                      "ja fui aprovad", "ja fui reprovad", "periodos anteriores",
+                      "semestre passado", "periodo passado"]
+PALAVRAS_AVALIACOES = ["prova", "avaliac", "trabalho", "seminario", "teste", "entrega"]
 PALAVRAS_PESSOAIS = ["falta", "nota", "media", "exame", "frequencia", "ira", "reprov",
-                     "aprov", "minha", "meu ", "meus", "minhas", "horas complementares"]
+                     "aprov", "minha", "meu ", "meus", "minhas", "horas complementares",
+                     "prova", "avaliac", "trabalho", "seminario", "historico", "cursei",
+                     "paguei", "pedido", "requeriment"]
 
 
 def pergunta_pessoal(pergunta, aluno):
@@ -500,6 +539,16 @@ PERFIS_DEMO = {
         ],
         "requisitos": {"atividades_complementares": {"esperad": 100, "cumprid": 64,
                                                      "pendent": 36}},
+        "avaliacoes": [
+            {"disciplina": "Engenharia de Software I", "tipo": "Prova", "descricao": "",
+             "data": "18/06/2026", "etapa": "2"},
+            {"disciplina": "Banco de Dados II", "tipo": "Trabalho",
+             "descricao": "Projeto final", "data": "25/06/2026", "etapa": "2"},
+        ],
+        "historico": [
+            {**_d("Programação Estruturada", 80, 6, [8.0, 8.5], "Aprovado"), "periodo": "2025.2"},
+            {**_d("Banco de Dados I", 60, 4, [7.0, 7.5], "Aprovado"), "periodo": "2025.2"},
+        ],
     },
     "Aluno em risco": {
         "nome": "Aluno em risco (fictício)", "curso": ADS, "ira": "5,2", "periodo": "2026.1",
@@ -551,6 +600,7 @@ def diagnosticar(token):
                 print(f"     tipos das medias: {[m.get('tipo') for m in d.get('medias') or []]}")
                 print(f"     situacao.status: {(d.get('situacao') or {}).get('status')}")
     tentar("ensino/requisitos-conclusao/")
+    tentar("ensino/minhas-proximas-avaliacoes/")
 
 
 def main():
