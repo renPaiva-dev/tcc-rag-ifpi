@@ -151,7 +151,7 @@ docs/                arquitetura e requisitos
 ## Limitações conhecidas
 
 - Atende só a graduação; as regras exclusivas dos cursos técnicos foram retiradas
-  da busca.
+  da busca;
 - PPCs disponíveis: 9 cursos do campus Teresina Central. Os de Ciências
   Biológicas, Matemática e Química não estão publicados no site do IFPI. As
   versões são as publicadas no site e podem não ser as vigentes (o site, por
