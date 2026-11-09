@@ -1,0 +1,38 @@
+id,perfil,pergunta_1,resposta_1,pergunta_2,pergunta_completa,reescrita_certa,resposta_com_memoria,valor_com_memoria,resposta_sem_memoria,valor_sem_memoria,nota_com_memoria,nota_sem_memoria,resposta_esperada
+M01,,Posso trancar a matrícula no primeiro período?,"Não, você não pode trancar a matrícula no primeiro período. O trancamento de matrícula é permitido apenas após o aluno ter concluído o primeiro período/módulo do curso, conforme estabelecido no Art. 54, § 2º, da Organização Didática (RN 253/2025). [Organização Didática (RN 253/2025), Art. 54, p. 17]",e se eu já estiver no terceiro?,"Eu já estou no terceiro período, posso trancar a matrícula agora?",s,"Você já está no terceiro período e, segundo o Art. 54, § 2º do RN 253/2025, o trancamento é permitido ao aluno que tenha concluído o primeiro período/módulo do curso, não estiver sob processo administrativo e não estiver sob suspensão das atividades acadêmicas. Como você já concluiu o primeiro período, atende à condição mínima.  
+
+No entanto, o Art. 54, § 3º estabelece que o trancamento voluntário só poderá ocorrer até o limite de 4 semestres durante todo o curso. Como você está no terceiro período, ainda há espaço para trancar, desde que não ultrapasse esse limite.  
+
+Portanto, sim, você pode trancar a matrícula agora, desde que cumpra os requisitos e não exceda o limite de 4 semestres. [Organização Didática (RN 253/2025), Art. 54, § 2º, p. 17].",,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,,,,Sim: o trancamento exige ter concluído o primeiro período/módulo (OD Art. 54).
+M02,,Qual a frequência mínima para ser aprovado numa disciplina?,"A frequência mínima para ser aprovado numa disciplina é de 75% da carga horária da disciplina. [Organização Didática (RN 253/2025), Art. 114, p. 27]",e a nota mínima?,e a nota mínima para ser aprovado numa disciplina?,s,"A nota mínima para ser aprovado numa disciplina depende da média semestral obtida:
+
+- Se a média semestral for **igual ou superior a 7,0**, o aluno é aprovado por média, independentemente do exame final.  
+- Se a média semestral for **entre 4,0 e 7,0**, o aluno fará exame final e será aprovado apenas se a **média final** (calculada como MF = (MS + EF)/2) for **igual ou superior a 6,0**.  
+- Se a média semestral for **inferior a 4,0**, o aluno será reprovado por nota.
+
+Essa regra está no [Organização Didática (RN 253/2025), Art. 114, p. 27] e [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 92].",s,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,n,,,"Média semestral 7,0 para aprovação direta; com exame final, média final 6,0 (OD Arts. 114 e 115)."
+M03,,O que é o exame final?,"O Exame Final é uma avaliação realizada por alunos que obtiveram média semestral igual ou superior a 4,0 e inferior a 7,0, com frequência mínima de 75% da carga horária da disciplina. Nesse caso, a Média Final (MF) é calculada pela fórmula: MF = (MS + EF)/2, onde MS é a Média Semestral e EF é a Nota do Exame Final. Para aprovação, a Média Final deve ser igual ou superior a 6,0. [Organização Didática (RN 253/2025), Art. 115, p. 27].",quem tem direito a fazer?,quem tem direito a fazer o exame final?,s,"O aluno tem direito a fazer o Exame Final, desde que sua Média Semestral seja igual ou superior a 4,0 e inferior a 7,0, conforme estabelecido no [Organização Didática (RN 253/2025), Art. 34, p. 12]. Nesse caso, a Média Final será calculada pela fórmula MF = (MS + EF)/2, e será considerado aprovado apenas se essa média for igual ou superior a 6,0.  
+
+O direito ao Exame Final é garantido para todos os alunos que atendem aos critérios de média semestral e frequência mínima de 75%, conforme o [Organização Didática (RN 253/2025), Art. 34, p. 12].",s,"A pergunta ""quem tem direito a fazer?"" não foi especificada com clareza. Por favor, explique melhor o que você quer saber — por exemplo, se é sobre quem pode fazer uma matrícula, uma avaliação, um pedido de revisão, ou outro ato institucional.  
+
+Se for sobre matrícula, o estudante deve cumprir os critérios estabelecidos pelo campus [Organização Didática (RN 253/2025), Art. 49, p. 16].  
+
+Se for sobre revisão de prova, o aluno pode requerê-la à Coordenação de Curso, com fundamentação, até dois dias úteis após a avaliação [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 103].  
+
+Se puder esclarecer, posso responder com mais precisão.",n,,,"Quem tem média semestral entre 4,0 e 7,0 e frequência de pelo menos 75% (OD Art. 115)."
+M04,,Quantas horas de atividades complementares eu preciso em ADS?,"Você precisa realizar no mínimo 100 horas de atividades complementares no curso de Tecnologia em Análise e Desenvolvimento de Sistemas. Esse valor corresponde a 10% da carga horária total do curso, conforme estabelecido no PPC do curso (Resolução 70/2022), [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 33].",e de estágio?,Eu preciso saber quantas horas de estágio eu preciso em ADS?,s,"Você precisa realizar um estágio de **40 horas** como atividade complementar do curso de Tecnologia em Análise e Desenvolvimento de Sistemas. Esse valor é estabelecido no PPC do curso (Resolução 70/2022), na seção sobre ""Ensino"" e ""Realização de estágio não obrigatório e vivência profissional durante a graduação"", que especifica uma carga horária de 40h/a (por atividade). 
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 71]",s,"O estágio não é obrigatório no Curso de Tecnologia em Análise e Desenvolvimento de Sistemas, sendo desenvolvido como atividade opcional, acrescida à carga horária regular e obrigatória do curso. [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 70]",s,,,"O estágio não é obrigatório em ADS (é optativo, segundo o PPC)."
+S01,Aluna regular,Quantas faltas ainda posso ter em Banco de Dados II?,"Você ainda pode ter 7 faltas em Banco de Dados II.  
+
+Isso porque, no período letivo 2026.1, a disciplina tem carga horária de 60 h, e o limite de faltas é 25% de 60 h, ou seja, 15 faltas. Atualmente, você tem 8 faltas, então ainda pode ter 15 - 8 = 7 faltas sem ser reprovado por falta.  
+
+Essa informação está no seu boletim no SUAP, que já calculou os valores com base na carga horária e no limite de faltas.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",e em POO?,Quantas faltas ainda posso ter em Programação Orientada a Objetos?,s,"Você ainda pode ter 10 faltas em Programação Orientada a Objetos.  
+
+Isso está descrito na situação do aluno: ""Faltas: 10. Limite de faltas (25% da carga horária): 20. Ainda pode ter 10 faltas sem reprovar por falta.""  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27] não trata diretamente do número de faltas permitidas, mas a informação sobre o limite de faltas (25% da carga horária) e o cálculo está presente na situação do aluno, que foi fornecida como parte do contexto.  
+
+Portanto, com base nos dados do seu boletim no SUAP, você ainda pode ter 10 faltas sem ser reprovado por falta.",s,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,n,,,"10 faltas restantes em Programação Orientada a Objetos (limite 20, tem 10)."

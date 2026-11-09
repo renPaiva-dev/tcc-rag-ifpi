@@ -1,0 +1,13 @@
+id,perfil,pergunta_1,pergunta_2,termos_esperados,resposta_esperada,valor_esperado
+M01,,Posso trancar a matrícula no primeiro período?,e se eu já estiver no terceiro?,tranc;terceiro|3,Sim: o trancamento exige ter concluído o primeiro período/módulo (OD Art. 54).,
+M02,,Qual a frequência mínima para ser aprovado numa disciplina?,e a nota mínima?,nota|media;aprov,"Média semestral 7,0 para aprovação direta; com exame final, média final 6,0 (OD Arts. 114 e 115).","7,0|7\.0"
+M03,,O que é o exame final?,quem tem direito a fazer?,exame final,"Quem tem média semestral entre 4,0 e 7,0 e frequência de pelo menos 75% (OD Art. 115).","4,0|4\.0"
+M04,,Quantas horas de atividades complementares eu preciso em ADS?,e de estágio?,estagio,"O estágio não é obrigatório em ADS (é optativo, segundo o PPC).",optativ|não é obrigat|nao e obrigat|não obrigat
+S01,Aluna regular,Quantas faltas ainda posso ter em Banco de Dados II?,e em POO?,programacao orientada a objetos|poo;falta,"10 faltas restantes em Programação Orientada a Objetos (limite 20, tem 10).",\b10\b
+S02,Aluna regular,Qual minha média em Redes de Computadores?,já estou aprovada nela?,redes,"Sim: média 9,0, aprovada por média.",aprovad
+S03,Aluna regular,Que aula eu tenho na sexta?,quem é o professor?,programacao orientada a objetos|poo|sexta,"Professor fictício C (POO, sexta).",fictício C|ficticio C
+S04,Aluna regular,Preciso fazer exame final em POO?,quanto preciso tirar?,exame;programacao orientada a objetos|poo,"Pelo menos 5,5 no exame final (média 6,5).","5,5|5\.5"
+S05,Aluna regular,Qual a média para passar direto numa disciplina?,e eu já passei em Banco de Dados II?,banco de dados ii,"Sim: média 7,8, aprovada por média.","7,8|aprovad"
+S06,Aluno em risco,Quantas faltas eu tenho em Banco de Dados I?,ainda posso fazer o exame final dela?,banco de dados i;exame,"Sim: média 5,5 e 14 faltas (limite 15); precisa de 6,5 no exame.","6,5|6\.5"
+S07,Aluno em risco,Como estou em Estrutura de Dados?,e em Programação Web I?,programacao web,"Programação Web I: 6 faltas (pode ter mais 14), média 7,2, aprovado por média.","\b14\b|7,2|aprovad"
+S08,Aluno em risco,Tenho aula de Sistemas Operacionais em que dia?,e em qual sala?,sistemas operacionais,Sala B-11.,B-11

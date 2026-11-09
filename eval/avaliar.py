@@ -116,8 +116,8 @@ def avaliar_com_retentativa(p, modo, tentativas=3):
             time.sleep(15)
 
 
-def rodar(modos, limite, continuar=None):
-    with open(ARQUIVO_PERGUNTAS, encoding="utf-8") as f:
+def rodar(modos, limite, continuar=None, arquivo=ARQUIVO_PERGUNTAS):
+    with open(arquivo, encoding="utf-8") as f:
         perguntas = list(csv.DictReader(f))[:limite]
 
     PASTA_RESULTADOS.mkdir(exist_ok=True)
@@ -127,7 +127,8 @@ def rodar(modos, limite, continuar=None):
         with open(saida, encoding="utf-8") as f:
             feitas = {(l["id"], l["modo"]) for l in csv.DictReader(f)}
     else:
-        saida = PASTA_RESULTADOS / f"avaliacao_{datetime.now():%Y%m%d_%H%M}.csv"
+        prefixo = "avaliacao" if Path(arquivo) == ARQUIVO_PERGUNTAS else Path(arquivo).stem
+        saida = PASTA_RESULTADOS / f"{prefixo}_{datetime.now():%Y%m%d_%H%M}.csv"
         feitas = set()
         with open(saida, "w", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, fieldnames=COLUNAS).writeheader()
@@ -190,13 +191,15 @@ def main():
     parser.add_argument("--limite", type=int, help="usa só as N primeiras perguntas (teste)")
     parser.add_argument("--resumo", metavar="CSV", help="só calcula o resumo de uma planilha já julgada")
     parser.add_argument("--continuar", metavar="CSV", help="retoma uma rodada interrompida")
+    parser.add_argument("--perguntas", metavar="CSV", default=ARQUIVO_PERGUNTAS,
+                        help="outro conjunto de perguntas (ex.: eval/perguntas_calendario_ppc.csv)")
     args = parser.parse_args()
 
     if args.resumo:
         resumir(args.resumo)
     else:
         rodar(["rag", "sem_rag"] if args.modo == "ambos" else [args.modo], args.limite,
-              args.continuar)
+              args.continuar, args.perguntas)
 
 
 if __name__ == "__main__":
