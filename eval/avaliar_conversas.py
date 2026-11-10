@@ -20,6 +20,9 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import httpx
+import ollama
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 import config  # noqa: E402,F401
@@ -35,13 +38,16 @@ COLUNAS = ["id", "perfil", "pergunta_1", "resposta_1", "pergunta_2", "pergunta_c
 
 
 def com_retentativa(*args, **kwargs):
+    """Se o Ollama cair (ex.: falta de memória) ou a API falhar, espera e refaz (como avaliar.py)."""
     for tentativa in range(3):
         try:
             return responder(*args, salvar_log=False, curso=CURSO, **kwargs)
-        except ErroLLM:
+        except (httpx.HTTPError, ollama.ResponseError, ConnectionError, SystemExit, ErroLLM) as erro:
             if tentativa == 2:
                 raise
-            time.sleep(30)
+            print(f"    O modelo falhou ({type(erro).__name__}); tentando de novo em 15 s...",
+                  flush=True)
+            time.sleep(15)
 
 
 def tem_termos(texto, termos):

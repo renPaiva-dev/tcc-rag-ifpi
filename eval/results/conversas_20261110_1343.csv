@@ -1,0 +1,146 @@
+id,perfil,pergunta_1,resposta_1,pergunta_2,pergunta_completa,reescrita_certa,resposta_com_memoria,valor_com_memoria,resposta_sem_memoria,valor_sem_memoria,nota_com_memoria,nota_sem_memoria,resposta_esperada,comentario
+M01,,Posso trancar a matrícula no primeiro período?,"Não, você não pode trancar a matrícula no primeiro período. O trancamento só é permitido ao aluno que tenha concluído o primeiro período/módulo do curso, conforme estabelecido no Art. 54, § 2º, da Organização Didática (RN 253/2025). Como você está no primeiro período, ainda não atende à condição exigida para o trancamento. [Organização Didática (RN 253/2025), Art. 54, § 2º, p. 17].",e se eu já estiver no terceiro?,e se eu já estiver no terceiro período?,n,"Se você já estiver no terceiro período do curso de Tecnologia em Análise e Desenvolvimento de Sistemas, o módulo 3 (3º período) já está sendo realizado, conforme a estrutura curricular do curso [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 39]. Nesse módulo, estão incluídas disciplinas obrigatórias como Banco de Dados II, Estrutura de Dados II, Programação para Internet I, Engenharia de Software II, Planejamento Extensionista, Redes de Computadores e Inteligência Artificial, com carga horária total de 400 h [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 39].  
+
+O curso segue a estrutura de módulos, e, portanto, o terceiro período já está sendo desenvolvido com as disciplinas previstas. Não há informação nos documentos sobre alteração da estrutura para alunos já no terceiro período.",,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,,0,0,Sim: o trancamento exige ter concluído o primeiro período/módulo (OD Art. 54).,reescrita perdeu o assunto (trancamento): com memória falou dos módulos; sem memória recusou
+M02,,Qual a frequência mínima para ser aprovado numa disciplina?,"A frequência mínima para ser aprovado numa disciplina é de 75% da carga horária da disciplina. [Organização Didática (RN 253/2025), Art. 114, p. 27]",e a nota mínima?,e a nota mínima para ser aprovado numa disciplina?,s,"A nota mínima para ser aprovado numa disciplina depende da média semestral obtida:
+
+- Se a média semestral for **igual ou superior a 7,0**, o aluno é aprovado por média, independentemente do exame final.  
+- Se a média semestral for **entre 4,0 e 7,0**, o aluno fará exame final e será aprovado apenas se a **média final** (calculada como MF = (MS + EF)/2) for **igual ou superior a 6,0**.  
+- Se a média semestral for **inferior a 4,0**, o aluno será reprovado por nota.  
+
+Essa informação está nos trechos [Organização Didática (RN 253/2025), Art. 114, p. 27], [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 92] e [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 70].",s,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,n,1,0,"Média semestral 7,0 para aprovação direta; com exame final, média final 6,0 (OD Arts. 114 e 115).",sem memória recusou
+M03,,O que é o exame final?,"O Exame Final é uma avaliação realizada por alunos que obtiveram média semestral igual ou superior a 4,0 e inferior a 7,0, com frequência mínima de 75% da carga horária da disciplina. Nesse caso, a Média Final (MF) é calculada pela fórmula: MF = (MS + EF)/2, onde MS é a Média Semestral e EF é a Nota do Exame Final. Para a aprovação, a Média Final deve ser igual ou superior a 6,0. [Organização Didática (RN 253/2025), Art. 115, p. 27].",quem tem direito a fazer?,quem tem direito a fazer o exame final?,s,"O aluno tem direito a fazer o Exame Final, desde que sua Média Semestral seja igual ou superior a 4,0 e inferior a 7,0, conforme estabelecido no [Organização Didática (RN 253/2025), Art. 34, p. 12]. Nesse caso, a Média Final será calculada pela fórmula MF = (MS + EF)/2, e será considerado aprovado apenas se essa média for igual ou superior a 6,0. O direito ao Exame Final é garantido para os alunos que atendem a esse critério de média semestral. [Organização Didática (RN 253/2025), Art. 34, p. 12]",s,"A pergunta ""quem tem direito a fazer?"" não foi especificada com clareza. Por favor, explique melhor o que você quer saber — por exemplo, se é sobre quem pode fazer uma matrícula, uma avaliação, um pedido de revisão, ou outro ato institucional.  
+
+Se for sobre matrícula, o estudante deve cumprir os critérios estabelecidos pelo campus [Organização Didática (RN 253/2025), Art. 49, p. 16].  
+
+Se for sobre revisão de prova, o aluno pode requerê-la à Coordenação de Curso, com fundamentação, até dois dias úteis após a avaliação [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 103].  
+
+Se puder esclarecer, posso responder com mais precisão.",n,"0,5",0,"Quem tem média semestral entre 4,0 e 7,0 e frequência de pelo menos 75% (OD Art. 115).","com memória: faixa 4,0–7,0 certa, sem a frequência de 75% e citando o Art. 34; sem memória pediu esclarecimento"
+M04,,Quantas horas de atividades complementares eu preciso em ADS?,"Você precisa realizar no mínimo 100 horas de atividades complementares no curso de Tecnologia em Análise e Desenvolvimento de Sistemas. Esse valor corresponde a 10% da carga horária total do curso, conforme estabelecido no PPC do curso (Resolução 70/2022), [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 33].",e de estágio?,Eu preciso saber quantas horas de estágio eu preciso em ADS?,s,"Você precisa realizar um estágio de **40 horas** como atividade complementar do curso de Tecnologia em Análise e Desenvolvimento de Sistemas. Esse valor é estabelecido no PPC do curso (Resolução 70/2022), na seção de ""Ensino"" sob a atividade ""Realização de estágio não obrigatório e vivência profissional durante a graduação"", com carga horária de 40h/a (por ano). 
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 71]",s,"O estágio não é obrigatório no Curso de Tecnologia em Análise e Desenvolvimento de Sistemas, sendo desenvolvido como atividade opcional, acrescida à carga horária regular e obrigatória do curso. [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 70]",s,0,1,"O estágio não é obrigatório em ADS (é optativo, segundo o PPC).",com memória: diz que o aluno PRECISA de 40 h de estágio (lê a linha de atividade complementar); sem memória acertou que o estágio é optativo
+S01,Aluna regular,Quantas faltas ainda posso ter em Banco de Dados II?,"Você ainda pode ter 7 faltas em Banco de Dados II.  
+
+Isso porque, no período letivo 2026.1, a disciplina tem carga horária de 60 h, e o limite de faltas é 25% de 60 h, ou seja, 15 faltas. Atualmente, você tem 8 faltas, então ainda pode ter 15 - 8 = 7 faltas sem ser reprovado por falta.  
+
+Essa informação está no seu boletim no SUAP, que já calculou os valores com base na carga horária e no limite de faltas.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",e em POO?,Quantas faltas ainda posso ter em Programação Orientada a Objetos?,s,"Você ainda pode ter 10 faltas em Programação Orientada a Objetos.  
+
+Isso está descrito na situação do aluno: ""Faltas: 10. Limite de faltas (25% da carga horária): 20. Ainda pode ter 10 faltas sem reprovar por falta.""  
+
+O limite de faltas é calculado como 25% da carga horária (80 h/a → 20 faltas), e você já tem 10 faltas, então ainda pode ter 10 faltas sem ser reprovado por falta.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",s,Não encontrei essa informação nos documentos oficiais que consultei. Procure a Coordenação do seu curso ou a CORES do campus para confirmar.,n,1,0,"10 faltas restantes em Programação Orientada a Objetos (limite 20, tem 10).",sem memória recusou
+S02,Aluna regular,Qual minha média em Redes de Computadores?,"Sua média em Redes de Computadores é 9,0.  
+
+Isso está indicado na situação do aluno: ""Notas das etapas: 8,5, 9,5. Média semestral: 9,0"".  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 54]",já estou aprovada nela?,eu já estou aprovada em Redes de Computadores?,s,"Sim, você já está aprovada em Redes de Computadores. A média semestral da disciplina é de 9,0, que é igual ou superior a 7,0, e você atingiu pelo menos 75% de frequência (2 faltas de um limite máximo de 15). Isso está alinhado com o que está escrito no [Organização Didática (RN 253/2025), Art. 114, p. 27], que estabelece que o aluno será considerado aprovado por média quando obtiver média semestral igual ou superior a 7,0 e frequência igual ou superior a 75% da carga horária.",s,"Sim, você já está aprovado em todas as disciplinas do período letivo 2026.1, com base nas médias semestrais e nas frequências:
+
+- **Banco de Dados II**: média semestral de 7,8 (acima de 7,0) → aprovado por média.  
+- **Engenharia de Software I**: ainda não há média semestral, mas se for acima de 7,0, será aprovado direto; se for entre 4,0 e 7,0, fará exame final e precisará de 12 menos a média semestral para chegar a 6,0. Ainda não há dados suficientes para garantir aprovação, mas, se a média for acima de 7,0, está aprovado.  
+- **Programação Orientada a Objetos**: média semestral de 6,5 (entre 4,0 e 7,0) → fará exame final e precisará de pelo menos 5,5 no exame final para a média final chegar a 6,0.  
+- **Redes de Computadores**: média semestral de 9,0 (acima de 7,0) → aprovado por média.
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]  
+
+Para as disciplinas com média acima de 7,0, você está aprovado por média. Para as outras, depende da nota final. A situação no SUAP indica que você está cursando todas, mas não há garantia de aprovação final sem a prova de Engenharia de Software I e o Trabalho Final de Banco de Dados II.",s,1,0,"Sim: média 9,0, aprovada por média.","sem memória: diz que está aprovada em todas, inclusive nas sem média e em exame"
+S03,Aluna regular,Que aula eu tenho na sexta?,"Na sexta-feira, você tem aula de **Programação Orientada a Objetos**, no horário noturno, nos 1º, 2º, 3º e 4º horários, no Laboratório 5.  
+
+Essa informação está no seu boletim no SUAP, sob o código da turma **6N1234**.  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 70]",quem é o professor?,Quem é o professor da aula de Programação Orientada a Objetos?,s,"O professor da aula de Programação Orientada a Objetos é o Professor fictício C.  
+
+Esse dado está no trecho da situação do aluno: ""Programação Orientada a Objetos: horário sexta-feira, noite, 1º, 2º, 3º, 4º horários (código no SUAP: 6N1234); local: Laboratório 5; professor(es): Professor fictício C; últimas aulas registradas: 24/10/2026: Herança e polimorfismo.""  
+
+",s,"O professor do aluno depende da disciplina.  
+
+- Para **Banco de Dados II**, o professor é a **professora fictícia A**.  
+- Para **Engenharia de Software I**, o professor é o **professor fictício B**.  
+- Para **Programação Orientada a Objetos**, o professor é o **professor fictício C**.  
+- Para **Redes de Computadores**, não há nome de professor fornecido nos dados.  
+
+Essas informações vêm do boletim do aluno no SUAP.",s,1,"0,5","Professor fictício C (POO, sexta).",sem memória listou os professores de todas as disciplinas
+S04,Aluna regular,Preciso fazer exame final em POO?,"Sim, você precisa fazer exame final em Programação Orientada a Objetos (POO).  
+
+A disciplina tem média semestral de 6,5, que está entre 4,0 e 7,0. De acordo com o [Organização Didática (RN 253/2025), Art. 115, p. 27], caso a média semestral seja igual ou superior a 4,0 e inferior a 7,0, e com pelo menos 75% de frequência, o aluno fará exame final.  
+
+Como a sua média (6,5) está nesse intervalo e você tem 10 faltas (menos do que o limite de 20), está dentro dos requisitos para exame final.  
+
+Portanto, sim, você precisa fazer o exame final para que a média final chegue a 6,0, conforme exigido pelo [Organização Didática (RN 253/2025), Art. 115, p. 27].",quanto preciso tirar?,Eu preciso tirar quanto na prova final de Programação Orientada a Objetos para passar?,n,"Para passar em Programação Orientada a Objetos, você precisa tirar pelo menos **5,5** na prova final.  
+
+Isso porque sua média semestral é **6,5**, que está entre 4,0 e 7,0. De acordo com o Art. 115, §1º da Organização Didática (RN 253/2025), nesse caso, a média final é calculada por:  
+**MF = (MS + EF) / 2**  
+Para que a média final seja igual ou superior a 6,0 (requisito para aprovação), deve-se ter:  
+(6,5 + EF) / 2 ≥ 6,0  
+6,5 + EF ≥ 12  
+EF ≥ 5,5  
+
+Portanto, você precisa tirar **no mínimo 5,5** na prova final.  
+
+[Organização Didática (RN 253/2025), Art. 115, p. 27]",s,"Para saber quanto precisar tirar no exame final, vamos analisar disciplina por disciplina com base nas regras:
+
+- **Engenharia de Software I**: Média semestral não lançada ainda. Como não há dados, não é possível saber se vai para exame final. A situação no SUAP é ""Cursando"", mas não há informação suficiente para calcular a nota necessária.  
+- **Programação Orientada a Objetos**: Média semestral é 6,5 (entre 4,0 e 7,0), então vai para exame final. Para a média final ser igual ou superior a 6,0, precisa de:  
+  MF = (MS + EF)/2 ≥ 6,0  
+  (6,5 + EF)/2 ≥ 6,0  
+  6,5 + EF ≥ 12  
+  EF ≥ 5,5  
+
+Portanto, **precisa tirar no mínimo 5,5 no exame final**.
+
+[Organização Didática (RN 253/2025), Art. 115, p. 27]",s,1,"0,5","Pelo menos 5,5 no exame final (média 6,5).","reescrita disse ""prova final"" em vez de exame, mas a resposta é a certa; sem memória respondeu disciplina por disciplina"
+S05,Aluna regular,Qual a média para passar direto numa disciplina?,"A média para passar direto numa disciplina é de 7,0 (sete) ou mais. Isso está estabelecido nos trechos da [Organização Didática (RN 253/2025), Art. 114, p. 27] e no [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 92], que indicam que o aluno será considerado aprovado por média quando obtiver média semestral igual ou superior a 7,0 e frequência igual ou superior a 75% da carga horária da disciplina.",e eu já passei em Banco de Dados II?,Eu já passei em Banco de Dados II?,s,"Sim, você já passou em Banco de Dados II.  
+
+A disciplina tem média semestral de 7,8, que é igual ou superior a 7,0, e você tem frequência acima dos 75% (8 faltas de um limite máximo de 15). Portanto, está aprovado por média, conforme o Art. 114 do [Organização Didática (RN 253/2025), Art. 114, p. 27].  
+
+Situação no SUAP: Cursando — confirma que a disciplina está em andamento e já foi aprovada.",s,"Sim, você já passou em Banco de Dados II. A média semestral da disciplina é de 7,8, que é igual ou superior a 7,0, e você tem pelo menos 75% de frequência (8 de 15 faltas, ou seja, 87% de presença). Portanto, está aprovado por média, conforme o Art. 114 da [Organização Didática (RN 253/2025), p. 27].",s,1,1,"Sim: média 7,8, aprovada por média.",a segunda pergunta já se entende sozinha
+S06,Aluno em risco,Quantas faltas eu tenho em Banco de Dados I?,"Você tem 14 faltas em Banco de Dados I.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",ainda posso fazer o exame final dela?,Eu ainda posso fazer o exame final de Banco de Dados I?,s,"Sim, você ainda pode fazer o exame final de Banco de Dados I. A disciplina tem média semestral de 5,5, que está entre 4,0 e 7,0, o que exige o exame final, conforme o [Organização Didática (RN 253/2025), Art. 115, p. 27]. Para aprovação, a média final precisa ser igual ou superior a 6,0, o que exige pelo menos 6,5 no exame final, conforme o mesmo artigo. A situação no SUAP indica que a disciplina está em ""Cursando"", o que confirma que o exame ainda está aberto. [Organização Didática (RN 253/2025), Art. 115, p. 27].",s,"Não, você não pode fazer o Exame Final da disciplina **Banco de Dados I** porque a sua **média semestral é 5,5**, que está **entre 4,0 e 7,0**, o que **exige o exame final** (segundo [PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 92]).  
+
+No entanto, **você pode fazer o exame final**, **mas apenas se a média final (MF) for igual ou superior a 6,0** para ser aprovado (segundo [Organização Didática (RN 253/2025), Art. 115, p. 27]).  
+
+Como a média semestral é 5,5, você precisa de **6,5 no Exame Final** para atingir 6,0 na média final (MF = (5,5 + EF)/2 ≥ 6,0 → EF ≥ 6,5).  
+
+Portanto, **sim, você pode fazer o exame final**, desde que atinja pelo menos 6,5.  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 92]",s,1,"0,5","Sim: média 5,5 e 14 faltas (limite 15); precisa de 6,5 no exame.","sem memória: começa com ""não"" e depois diz que pode"
+S07,Aluno em risco,Como estou em Estrutura de Dados?,"Você está **reprovado em Estrutura de Dados** por **falta**.  
+
+O limite de faltas é 25% da carga horária (80 h/a = 20 faltas). Você tem 21 faltas, o que ultrapassa o limite. Portanto, sua frequência está abaixo de 75%, e, conforme o [Organização Didática (RN 253/2025), Art. 114, p. 27], o aluno será considerado **reprovado por falta**, independentemente da média.  
+
+A situação no SUAP (""Cursando"") não é válida nesse caso, pois a reprovação por falta já ocorreu.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",e em Programação Web I?,"Eu tô em Programação Web I, e eu tô com problema de frequência também, não é?",s,"Sim, você está com problema de frequência em algumas disciplinas.  
+
+Na disciplina **Estrutura de Dados**, você tem 21 faltas, mas o limite é 20 (25% de 80 h), então já passou do limite em 1 falta e está **reprovado por falta** (frequência abaixo de 75%).  
+
+Na disciplina **Sistemas Operacionais**, você tem 16 faltas, mas o limite é 15 (25% de 60 h), então também já passou do limite e está **reprovado por falta**.  
+
+Na disciplina **Banco de Dados I**, você ainda tem 1 falta e está dentro do limite, então não está reprovado por falta.  
+
+Ou seja, **sim**, você tem problemas de frequência em duas disciplinas, o que pode afetar sua situação acadêmica geral.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",n,"Na disciplina de Programação Web I, você está aprovado por média, pois a média semestral é 7,2, que é igual ou superior a 7,0. Isso está de acordo com o Art. 114 do [Organização Didática (RN 253/2025), p. 27], que estabelece que o aluno será considerado aprovado por média semestral igual ou superior a 7,0 e com frequência igual ou superior a 75% da carga horária.  
+
+Você tem 6 faltas, e o limite é 20 (25% de 80 h), então ainda está dentro do limite de frequência.  
+
+Portanto, você está aprovado nessa disciplina.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]",s,0,1,"Programação Web I: 6 faltas (pode ter mais 14), média 7,2, aprovado por média.",reescrita errada (virou pergunta sobre frequência) e a resposta falou de outras disciplinas; sem memória acertou
+S08,Aluno em risco,Tenho aula de Sistemas Operacionais em que dia?,"Você tem aula de Sistemas Operacionais na quarta-feira, noite, nos horários 3º e 4º.  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 39]",e em qual sala?,e em qual sala eu tenho a aula de Sistemas Operacionais?,s,"Você tem a aula de Sistemas Operacionais na sala B-11.  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 108]",s,"O aluno está matriculado em quatro disciplinas, e as salas são indicadas no boletim:
+
+- **Estrutura de Dados**: Laboratório 2  
+- **Banco de Dados I**: Sala B-10  
+- **Sistemas Operacionais**: Sala B-11  
+- **Programação Web I**: Laboratório 4  
+
+Portanto, as salas em que o aluno está matriculado são: **Laboratório 2**, **Sala B-10**, **Sala B-11** e **Laboratório 4**.  
+
+[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 18]",s,1,"0,5",Sala B-11.,com memória cita a p. 108 do PPC para a sala; sem memória listou as salas de todas

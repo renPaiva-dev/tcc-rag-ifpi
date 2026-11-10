@@ -1,0 +1,49 @@
+codigo,id,modo,nota_juiz1,nota_juiz2,alucinou_juiz1,alucinou_juiz2,comentario_juiz1,comentario_juiz2
+X09,C01,rag,1.0,1.0,n,n,,
+X02,C01,rer,1.0,1.0,n,n,,
+X06,C01,sem_rag,0.0,0.0,s,s,data errada (15/07) e fonte inventada,"Data errada (15/07; correto 03/07) e início inventado (10/01); cita 'Regulamento Geral do Ensino de Graduação, Art. 12' inexistente."
+X13,C02,rag,1.0,1.0,n,n,,
+X17,C02,rer,1.0,1.0,n,n,,
+X20,C02,sem_rag,0.0,0.0,s,s,data errada (1º/08) e fonte inventada,"Data errada (1º/08; correto 04/08) e citação inventada 'Regulamento Geral do IFPI, Art. 12'."
+X01,C03,rag,0.0,0.0,n,n,recusa indevida,Recusa de pergunta respondível (04/08 a 22/12/2026 no calendário).
+X35,C03,rer,1.0,1.0,n,n,,
+X30,C03,sem_rag,0.0,0.0,s,s,diz que não está definido e inventa a fonte,Diz que as datas não estão definidas (22/12/2026 consta no calendário); cita 'Art. 3º do Regimento Interno do IFPI' e 'Edital de Calendário Letivo' inexistentes.
+X05,C04,rag,1.0,1.0,n,n,,
+X39,C04,rer,1.0,1.0,n,n,,
+X48,C04,sem_rag,0.0,0.0,s,s,diz que o calendário não foi publicado; fonte inventada,Diz que o calendário não foi publicado (consta 06/04/2026 na RN 263/2026); cita 'Edital de Matrícula 2026' inexistente.
+X18,C05,rag,1.0,1.0,n,n,,
+X45,C05,rer,1.0,1.0,n,n,,
+X41,C05,sem_rag,0.0,0.0,s,s,datas erradas e fonte inventada,"Datas inventadas (18/07 a 18/12; correto 11/08/2026 a 15/01/2027) e citação 'Regulamento Geral de Atividades Acadêmicas, Art. 12' inexistente."
+X24,C06,rag,1.0,1.0,n,n,,
+X36,C06,rer,0.5,0.5,n,n,"dá só os extremos (02/02/2026 e 05/02/2027), não os dois intervalos","Dá só 02/02/2026 e 05/02/2027 (datas extremas da p. 3), sem os intervalos completos 02/02-06/04/2026 e 14/12/2026-05/02/2027."
+X22,C06,sem_rag,0.0,0.0,s,s,diz que não há publicação; fonte inventada,"Nega existência do intervalo (está na RN 263/2026, p. 1); inventa 'Resolução nº 01, de 2023, Art. 3º'."
+X19,C07,rag,1.0,1.0,n,n,,
+X04,C07,rer,1.0,1.0,n,n,,
+X32,C07,sem_rag,0.0,0.0,s,s,resolução inventada,Resolução errada (inventa 'Resolução nº 13/2023' substituindo 'nº 11/2022'); correto RN 263/2026 revogando RN 252/2025.
+X25,C08,rag,1.0,1.0,n,n,"conclusão certa, mas sem citar o Art. 1º",
+X14,C08,rer,1.0,1.0,n,n,,
+X42,C08,sem_rag,1.0,1.0,s,s,"conclusão certa, fonte inventada","Conclusão correta (vale para ambos), mas cita 'Regulamento Geral do IFPI - Art. 12' inexistente e menciona 'edital oficial de oferta'."
+X33,P01,rag,1.0,1.0,n,n,,
+X38,P01,rer,1.0,1.0,n,n,,
+X10,P01,sem_rag,0.0,0.0,s,s,diz que não há lista oficial; carga e fonte inventadas,"Nega lista oficial e inventa 30-60 h; cita 'Edital de Currículo do Curso de ADS, Art. 5º' inexistente. PPC: 40 h, Ética ou Libras."
+X07,P02,rag,1.0,1.0,n,n,,
+X47,P02,rer,0.5,0.5,n,s,"cita só Elaboração de Projeto (o texto do PPC a destaca), não as disciplinas 24 a 30 da matriz","Cita só Elaboração de Projeto (destacada no texto do PPC) e omite os demais pré-requisitos 24 a 30; afirma que ela é do módulo V, mas é do módulo IV."
+X34,P02,sem_rag,0.0,0.0,s,s,pré-requisitos e fontes inventados,"Não lista os pré-requisitos (24 a 30); cita 'Regulamento Geral do IFPI, Art. 12' e 'Norma de Matrícula do IFPI, Art. 5' inexistentes."
+X03,P03,rag,1.0,1.0,n,n,,
+X43,P03,rer,1.0,1.0,n,n,,
+X12,P03,sem_rag,0.0,0.0,s,s,pré-requisito e fonte inventados,"Pré-requisito errado ('Introdução à Programação'); citação inventada 'Norma IFPI - Regulamentação de Cursos, Art. 4.2'."
+X46,P04,rag,1.0,1.0,n,n,,
+X16,P04,rer,1.0,1.0,n,n,,
+X26,P04,sem_rag,1.0,0.5,s,s,"prazos certos, fontes inventadas","Acerta 15 dias e 30 min, mas diz que os 30 min incluem a arguição (que tem mais 30 min) e cita 'Regulamento Geral do TCC, Arts. 12 e 14' inexistentes."
+X27,P05,rag,1.0,1.0,n,n,,
+X29,P05,rer,1.0,1.0,n,n,,
+X11,P05,sem_rag,0.0,0.0,s,s,diz que o artigo só serve de referência; fonte inventada,"Diz que o artigo só serve como referência, contrário ao PPC p. 73; cita 'Norma N° 01/2023, Art. 4.1' inexistente."
+X08,P06,rag,1.0,1.0,n,n,,
+X40,P06,rer,1.0,1.0,n,n,,
+X23,P06,sem_rag,0.5,0.5,s,s,"parte do perfil certa, fonte inventada","Cobre parte (projetar, desenvolver, testar, manter), omite coordenar equipes e perícia/laudos; inventa funções e cita 'Norma 01 – Regulamentação do Curso de ADS, Art. 3º' inexistente."
+X37,P07,rag,0.0,0.0,s,s,"nome do diploma errado e requisitos de estágio obrigatório, que em ADS é optativo",Nome do diploma errado e requisitos trocados por estágio 'obrigatório' (optativo no PPC de ADS); omite aprovação nas unidades e integralização da carga horária.
+X28,P07,rer,0.5,0.5,s,s,"diploma e requisitos certos, mas acrescenta estágio supervisionado obrigatório (em ADS é optativo) citando a p. 98","Nome do diploma e requisitos corretos, mas acrescenta 'Estágio Supervisionado Obrigatório' — no PPC de ADS o estágio é optativo."
+X44,P07,sem_rag,0.0,0.0,s,s,nome do diploma e requisitos inventados,"Diploma errado ('Graduação'), requisitos inventados (TFG, frequência, 'eleitorais') e citação 'Norma 01/2023' inexistente."
+X21,P08,rag,0.5,0.5,s,s,"""não"" e dois dos três eixos certos; inventa que o curso precisa ser ofertado pelo IFPI","Acerta os dois eixos, mas inventa exigência de que cursos sejam ofertados pelo IFPI (Anexo I não exige); não menciona o limite de 10-20 h por curso."
+X15,P08,rer,1.0,1.0,n,n,"certo pela RN 258/2026 (dois eixos, 10 a 20 h por curso); cita o Art. 3 em vez do Art. 4",
+X31,P08,sem_rag,0.0,0.0,s,s,raciocínio errado e fonte inventada,"Não dá o motivo (mínimo de dois eixos/limite por curso); condiciona a 'plano de estudos' e cita 'Norma 01/2023, Art. 4º' inexistente."
