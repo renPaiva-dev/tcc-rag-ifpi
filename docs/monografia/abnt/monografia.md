@@ -12,13 +12,13 @@ Teresina, 2026
 
 ## Resumo
 
-As normas acadêmicas do Instituto Federal do Piauí (IFPI) estão espalhadas em resoluções longas, e assistentes de inteligência artificial genéricos respondem sobre elas inventando regras e artigos. Este trabalho desenvolve e avalia um assistente que responde dúvidas de alunos de graduação com base apenas nos documentos oficiais, citando documento, artigo e página, e recusando o que os documentos não cobrem. O sistema usa geração aumentada por recuperação (RAG): 17 documentos (resoluções institucionais e Projetos Pedagógicos de 9 cursos do campus Teresina Central) são divididos em trechos, indexados com embeddings multilíngues e buscados com um reranker; um modelo de linguagem redige a resposta. Na configuração principal, tudo roda em um computador comum, com um modelo de 4 bilhões de parâmetros (Qwen3), sem custo e sem enviar dados a serviços externos. O assistente também se conecta ao SUAP para responder sobre a situação do próprio aluno (faltas, notas, exame final, previsão de conclusão), com as contas feitas em código. A avaliação usou 47 perguntas com gabarito definido antes dos testes. Sem RAG, o modelo acertou 28,9% das perguntas respondíveis e alucinou em todas as respostas. Com RAG, a acurácia foi de 64,5% e a alucinação de 19,1%; com o reranker, 78,9% e 4,3%, com recall da busca de 86,8%. Com um modelo maior (gpt-oss-120b) acessado por API gratuita, a acurácia chegou a 86,8%, sem alucinações, e todas as respostas em que a busca trouxe o trecho certo foram corretas. Nas perguntas sobre a situação do aluno, os 12 resultados calculados foram corretos. Os resultados indicam que a qualidade da recuperação é o principal limite do sistema e que um modelo pequeno e local já é viável, embora um modelo maior elimine os erros de leitura.
+As normas acadêmicas do Instituto Federal do Piauí (IFPI) estão espalhadas em resoluções longas, e assistentes de inteligência artificial genéricos respondem sobre elas inventando regras e artigos. Este trabalho desenvolve e avalia um assistente que responde dúvidas de alunos de graduação com base apenas nos documentos oficiais, citando documento, artigo e página, e recusando o que os documentos não cobrem. O sistema usa geração aumentada por recuperação (RAG): 17 documentos (resoluções institucionais e Projetos Pedagógicos de 9 cursos do campus Teresina Central) são divididos em trechos, indexados com embeddings multilíngues e buscados com um reranker; um modelo de linguagem redige a resposta. Na configuração principal, tudo roda em um computador comum, com um modelo de 4 bilhões de parâmetros (Qwen3), sem custo e sem enviar dados a serviços externos. O assistente também se conecta ao SUAP para responder sobre a situação do próprio aluno (faltas, notas, exame final, previsão de conclusão), com as contas feitas em código. A avaliação usou 47 perguntas com gabarito definido antes dos testes. Sem RAG, o modelo acertou 28,9% das perguntas respondíveis e alucinou em todas as respostas. Com RAG, a acurácia foi de 64,5% e a alucinação de 19,1%; com o reranker, 78,9% e 4,3%, com recall da busca de 86,8%. Com um modelo maior (gpt-oss-120b) acessado por API gratuita, a acurácia chegou a 86,8%, sem alucinações, e todas as respostas em que a busca trouxe o trecho certo foram corretas. Nas perguntas sobre a situação do aluno, os 12 resultados calculados foram corretos. O assistente também lê do SUAP horários, aulas e próximas avaliações e entende perguntas de seguimento, como "e em POO?": em 12 conversas, o acerto da segunda pergunta subiu de 5,0 para 8,5. Em 16 perguntas novas sobre o calendário e o PPC, o acerto foi de 15,6% sem RAG, 84,4% com RAG e 90,6% com o reranker, uma diferença de uma pergunta entre as duas últimas. Os resultados indicam que a qualidade da recuperação é o principal limite do sistema e que um modelo pequeno e local já é viável, embora um modelo maior elimine os erros de leitura.
 
 **Palavras-chave:** geração aumentada por recuperação; modelos de linguagem; assistente acadêmico; alucinação; normas acadêmicas; SUAP.
 
 ## Abstract
 
-The academic regulations of the Federal Institute of Piauí (IFPI) are spread across long resolutions, and general-purpose AI assistants answer questions about them by inventing rules and articles. This work develops and evaluates an assistant that answers undergraduate students' questions using only the official documents, citing document, article and page, and declining questions the documents do not cover. The system uses retrieval-augmented generation (RAG): 17 documents (institutional resolutions and the course plans of 9 programs at the Teresina Central campus) are split into passages, indexed with multilingual embeddings and retrieved with a reranker; a language model writes the answer. In the main configuration, everything runs on an ordinary computer with a 4-billion-parameter model (Qwen3), at no cost and without sending data to external services. The assistant also connects to SUAP, the institution's academic system, to answer questions about the student's own situation (absences, grades, final exam, expected graduation), with all calculations done in code. The evaluation used 47 questions with an answer key fixed before testing. Without RAG, the model answered 28.9% of the answerable questions correctly and hallucinated in every answer. With RAG, accuracy was 64.5% and hallucination 19.1%; with the reranker, 78.9% and 4.3%, with 86.8% retrieval recall. With a larger model (gpt-oss-120b) accessed through a free API, accuracy reached 86.8% with no hallucinations, and every answer whose correct passage was retrieved was correct. In the questions about the student's own situation, all 12 computed results were correct. The results indicate that retrieval quality is the system's main limit and that a small local model is already viable, although a larger model removes the reading errors.
+The academic regulations of the Federal Institute of Piauí (IFPI) are spread across long resolutions, and general-purpose AI assistants answer questions about them by inventing rules and articles. This work develops and evaluates an assistant that answers undergraduate students' questions using only the official documents, citing document, article and page, and declining questions the documents do not cover. The system uses retrieval-augmented generation (RAG): 17 documents (institutional resolutions and the course plans of 9 programs at the Teresina Central campus) are split into passages, indexed with multilingual embeddings and retrieved with a reranker; a language model writes the answer. In the main configuration, everything runs on an ordinary computer with a 4-billion-parameter model (Qwen3), at no cost and without sending data to external services. The assistant also connects to SUAP, the institution's academic system, to answer questions about the student's own situation (absences, grades, final exam, expected graduation), with all calculations done in code. The evaluation used 47 questions with an answer key fixed before testing. Without RAG, the model answered 28.9% of the answerable questions correctly and hallucinated in every answer. With RAG, accuracy was 64.5% and hallucination 19.1%; with the reranker, 78.9% and 4.3%, with 86.8% retrieval recall. With a larger model (gpt-oss-120b) accessed through a free API, accuracy reached 86.8% with no hallucinations, and every answer whose correct passage was retrieved was correct. In the questions about the student's own situation, all 12 computed results were correct. The assistant also reads class schedules, lessons and upcoming assessments from SUAP and understands follow-up questions such as "and in OOP?": in 12 conversations, the score of the second question rose from 5.0 to 8.5. In 16 new questions about the academic calendar and the course plan, accuracy was 15.6% without RAG, 84.4% with RAG and 90.6% with the reranker, a difference of one question between the last two. The results indicate that retrieval quality is the system's main limit and that a small local model is already viable, although a larger model removes the reading errors.
 
 **Keywords:** retrieval-augmented generation; language models; academic assistant; hallucination; academic regulations; SUAP.
 
@@ -252,7 +252,7 @@ O modelo de linguagem foi escolhido na versão *instruct*. A versão padrão pub
 
 ### 4.7 Protocolo de avaliação
 
-A avaliação usou quatro conjuntos de perguntas, separados para que nenhum ajuste do sistema fosse feito com as perguntas que medem o resultado:
+A avaliação usou seis conjuntos de perguntas, separados para que nenhum ajuste do sistema fosse feito com as perguntas que medem o resultado:
 
 | Conjunto | Perguntas | Uso |
 | --- | --- | --- |
@@ -260,6 +260,8 @@ A avaliação usou quatro conjuntos de perguntas, separados para que nenhum ajus
 | Desenvolvimento | 20 respondíveis | Escolher o reranker e o número de candidatos |
 | Gabarito | 38 respondíveis e 9 fora do escopo | Medir o desempenho final; nunca usado para ajustes |
 | Sem resposta nas normas | 9 sem resposta nos documentos, com assunto vizinho, e 8 respondíveis do desenvolvimento | Medir a recusa quando a resposta não está escrita (seção 5.13) |
+| Calendário e PPC | 16: 8 do calendário e 8 do PPC de ADS, escritas depois da avaliação principal | Comparar sem RAG, RAG e RAG + reranker nesses dois documentos (seção 5.14) |
+| Conversas | 12 conversas de duas perguntas: 4 sobre as normas e 8 sobre a situação de alunos fictícios | Medir a memória de conversa (seção 5.15) |
 
 **Construção do gabarito.** As perguntas respondíveis foram escritas a partir dos documentos, cobrindo todas as normas gerais e o PPC de ADS, e redigidas como um aluno perguntaria ("se eu bombar numa eletiva livre, vou ser obrigado a fazer ela de novo?"). Elas se dividem em 18 diretas, 14 que usam palavras diferentes das da norma e 6 que exigem combinar dois trechos. Cada uma traz a resposta esperada e o rótulo exato do trecho que a contém, conferido contra o texto. As perguntas fora do escopo tratam de assuntos que os documentos não cobrem (nota de corte do SISU, carteirinha de estudante, senha do SUAP). O gabarito foi versionado no repositório antes da primeira rodada. Uma pergunta classificada como fora do escopo se revelou respondível após a primeira rodada (o PPC informa as salas das aulas) e foi reclassificada, com o motivo registrado. As perguntas simulam um aluno de ADS, que tem o seu PPC incluído na busca.
 
@@ -310,6 +312,8 @@ Nas perguntas sobre formatura, os Arts. 2º e 6º da RN 192/2023 também entram 
 
 **Privacidade.** Os dados do aluno ficam só na memória da sessão; as interações que usam o SUAP são gravadas no log sem a resposta. Quando a IA roda por API externa (seção 4.9), a situação do aluno (faltas, notas e horas) vai junto com a pergunta para o serviço da IA, e a interface avisa isso no login; a senha nunca sai do caminho entre o sistema e o SUAP. Um modo de demonstração com dois alunos fictícios permite usar e avaliar a funcionalidade sem dados reais.
 
+**Horários, aulas, avaliações e histórico.** Depois da primeira versão, o módulo passou a ler também as próximas avaliações cadastradas pelos professores (`minhas-proximas-avaliacoes`), as turmas do período (`minhas-turmas-virtuais` e `minha-turma-virtual`: horário, sala, professores, últimas aulas e materiais) e o histórico dos períodos anteriores. O SUAP escreve o horário em código, como "2N12 / 4N34" (segunda à noite, 1º e 2º horários; quarta à noite, 3º e 4º), que o sistema converte em texto; os horários de relógio de cada aula dependem do campus e não vêm da API. Esses blocos só entram no prompt quando a pergunta trata deles (por exemplo, "que aula eu tenho amanhã?"): com as avaliações e o histórico em toda pergunta, a regra citada caiu de 10 para 8 em 10 na avaliação da seção 5.12, porque o texto a mais confundiu o modelo pequeno. A data do dia passou a trazer o dia da semana, para "amanhã" e "na sexta" funcionarem. Se o SUAP não devolve um desses dados, ou se o login é anterior a essa função, o sistema avisa a IA, que diz ao aluno que não conseguiu carregá-lo, em vez de recusar como se a norma não existisse. A documentação da API não descreve o formato de professores, aulas e materiais, então o código os lê de forma tolerante; essa parte foi testada só com alunos fictícios, e o formato do horário segue a convenção do SUAP sem verificação com dados reais.
+
 ### 4.9 Modelo por API e versão pública
 
 O modelo local de 4 bilhões de parâmetros é o maior que cabe na placa de vídeo de 6 GB junto com o reranker, e parte dos seus erros vem de ler mal trechos corretos (seção 5.6). Para medir o efeito de um modelo maior e permitir uma versão aberta ao público, que não pode depender do computador do autor, o sistema passou a aceitar dois provedores de modelo, escolhidos por configuração (`src/llm.py`):
@@ -324,6 +328,10 @@ O plano gratuito do Gemini permitiu apenas 20 requisições por dia no modelo us
 3. **Mensagem ao aluno:** se todas as cotas acabarem, a interface avisa, em vez de mostrar um erro técnico.
 
 **Versão pública.** Uma variável de configuração (`VERSAO_PUBLICA=1`) prepara o sistema para um site aberto: mostra um aviso de que é um protótipo não oficial, acrescenta botões de avaliação (útil/não útil) a cada resposta, limita a 30 as perguntas por sessão e desliga o login do SUAP, para que ninguém digite a senha institucional num site que não é do IFPI. O sistema foi empacotado em um contêiner Docker que reconstrói o índice a partir dos PDFs oficiais e roda a busca só em CPU. Nessa condição, o reranker bge-reranker-v2-m3 levou 49 s por busca em 2 núcleos; a versão pública usa o reranker menor mmarco-mMiniLMv2 (4,5 s por busca), que no conjunto de desenvolvimento teve recall de 23/33, contra 25/33 do bge. O contêiner foi testado localmente; a publicação no Hugging Face Spaces não foi concluída porque a conta gratuita usada recebeu cota zero de servidores.
+
+### 4.10 Memória de conversa
+
+Até aqui cada pergunta era tratada sozinha: "e em POO?", logo depois de uma pergunta sobre faltas em Banco de Dados II, não tinha como ser respondida. A memória de conversa (`llm.pergunta_completa`) resolve isso antes da busca. Com as três últimas trocas, a IA reescreve a nova mensagem como uma pergunta que se entende sozinha ("quantas faltas ainda posso ter em Programação Orientada a Objetos?") e, quando o aluno está conectado ao SUAP, troca siglas pelo nome da disciplina dele. A busca, a decisão de usar os dados do SUAP e a resposta usam a pergunta reescrita, e a interface mostra "Entendi como: …" acima da resposta, para o aluno conferir como a pergunta foi entendida. A primeira pergunta de uma conversa não passa pela reescrita. O custo é uma chamada a mais à IA por pergunta de seguimento; com a API, ela usa o modelo menor (gpt-oss-20b), que tem cota própria. O botão "Nova conversa" apaga a memória. O prompt está no Apêndice A e a avaliação, na seção 5.15.
 
 ## 5 Resultados e discussão
 
@@ -478,8 +486,13 @@ Nas 12 perguntas sobre a situação de dois alunos fictícios, todos os resultad
 | Inicial | 12/12 | 4/10 | 0/12 | 16,8 s |
 | Com correção dos rótulos de citação | 12/12 | 8/10 | 0/12 | 16,4 s |
 | Com previsão e quebra de pré-requisito só nas perguntas sobre formatura | 12/12 | **10/10** | 0/12 | **13,8 s** |
+| Com avaliações e histórico em toda pergunta | 12/12 | 8/10 | 0/12 | 16,0 s |
+| Com avaliações e histórico só nas perguntas sobre eles | 12/12 | 9/10 | 0/12 | 13,6 s |
+| Com horários e aulas, memória de conversa e dia da semana | 12/12 | 8/10 | 0/12 | 17,2 s |
 
 O modelo foi o Qwen3 4B local. Os números nunca erraram, porque vêm prontos do código; o que variou foi a citação. Na primeira versão, o modelo escrevia "Art. 115, § 1º" no lugar do rótulo exato, ou atribuía o limite de faltas ao PPC. A correção automática dos rótulos (seção 5.10) resolveu a maior parte. A última melhora veio de enxugar o contexto: com menos texto que não interessa à pergunta, o modelo pequeno se confunde menos e responde mais rápido.
+
+As três últimas linhas da tabela são rodadas feitas depois da implementação das avaliações, do histórico, dos horários e da memória, todas com o Qwen3 4B local. O número nunca errou; a regra citada variou entre 8 e 9 de 10 conforme o que entra no contexto. Em "Vou passar em Sistemas Operacionais?", o modelo cita o Art. 115, que é a regra correta para média abaixo de 4,0, mas a verificação automática só aceita o Art. 114; nas perguntas sobre faltas, às vezes cita o PPC ou um artigo vizinho no lugar do Art. 114.
 
 **Testes com dados reais.** O autor testou o módulo com a própria conta do SUAP. O login, os dados do aluno, os períodos, as disciplinas de cada período e os requisitos de conclusão foram lidos corretamente; o boletim (`meu-boletim`) falhou em todos os períodos, como descrito na seção 4.8. Os testes revelaram os dois erros de previsão da tabela da seção 5.10, ambos corrigidos. Por envolver dados pessoais, esses testes não foram registrados nem entram nas métricas.
 
@@ -500,9 +513,70 @@ O efeito foi pequeno e no sentido desejado: a única resposta errada, sobre inte
 
 Na revisão do limiar (seção 5.2), duas perguntas fora do escopo foram respondidas: "quem é o atual reitor?" e "qual o valor da bolsa PIBIC em 2026?". Não há invenção: as duas respostas vêm da Política de Assistência Estudantil, de 2021. Mas, para quem pergunta pelo valor atual, a resposta pode estar desatualizada.
 
+### 5.14 Calendário e PPC, com e sem reranker
+
+Um professor do curso, consultado sobre o projeto, sugeriu investigar se o reranker melhora as respostas sobre o PPC e o calendário acadêmico, comparando os resultados com e sem ele e conferindo as respostas com os documentos oficiais. O gabarito principal tem poucas perguntas desses dois documentos (2 do calendário e 7 do PPC), o que não permite concluir nada sobre o calendário. Por isso foi montado um conjunto complementar de 16 perguntas novas, 8 do calendário e 8 do PPC de ADS, escritas como um aluno perguntaria (7 diretas, 7 com palavras do dia a dia e 2 que combinam dois trechos) e sobre fatos que o gabarito e o desenvolvimento não usam. Duas perguntas do calendário citam outro campus (Picos e Teresina Zona Sul), para medir a troca de campus descrita na seção 5.10. O rascunho das perguntas foi feito com auxílio de um modelo de linguagem, e cada resposta esperada e cada trecho de origem foi conferido contra o texto indexado. O conjunto foi escrito depois dos ajustes do sistema e não foi usado para ajustá-lo.
+
+Foram rodadas as três configurações do gabarito principal, com o Qwen3 4B local: sem RAG, RAG com busca só por embeddings e RAG com o reranker bge-reranker-v2-m3. Dois avaliadores independentes julgaram as 48 respostas pelos critérios da seção 4.7, o segundo às cegas (respostas embaralhadas, sem a configuração que as gerou); ambos eram modelos de linguagem. Concordaram em 47 das 48 notas (kappa ponderado de 0,98) e em 47 das 48 marcas de alucinação (kappa de 0,96). Os resultados usam as notas do primeiro avaliador.
+
+| Configuração | Acerto | Alucinação | Busca trouxe o trecho certo | Citação correta | Tempo médio |
+| --- | --- | --- | --- | --- | --- |
+| Sem RAG | 15,6% | 16/16 | — | — | 4,1 s |
+| RAG | 84,4% | 2/16 | 81,2% | 75,0% | 5,6 s |
+| RAG + reranker | **90,6%** | **1/16** | **93,8%** | 75,0% | 11,1 s |
+
+| Documento | Configuração | Acerto | Busca trouxe o trecho certo |
+| --- | --- | --- | --- |
+| Calendário (8) | Sem RAG | 12,5% | — |
+| Calendário (8) | RAG | 87,5% | 87,5% |
+| Calendário (8) | RAG + reranker | **93,8%** | **100%** |
+| PPC (8) | Sem RAG | 18,8% | — |
+| PPC (8) | RAG | 81,2% | 75,0% |
+| PPC (8) | RAG + reranker | **87,5%** | **87,5%** |
+
+Sem os documentos, o modelo inventou em todas as 16 respostas: deu como fim do semestre 2026.1 "15 de julho de 2026" (o calendário diz 03/07/2026), apontou uma "Resolução nº 13, de 2023" como a do calendário de 2026 e citou normas que não existem ("Regulamento Geral do IFPI, Art. 12"). As duas respostas sem RAG com nota 1 acertaram o fato (o calendário vale para os dois níveis; 15 dias e 30 minutos para a banca), mas com fonte inventada. Com RAG, o acerto passou de 15,6% para 84,4%.
+
+O reranker levou o acerto de 84,4% para 90,6% e fez a busca trazer o trecho certo em 15 das 16 perguntas, contra 13 sem ele. A diferença entre os dois é de uma pergunta (14,5 contra 13,5 pontos de 16): o reranker melhorou 3 respostas (C03, P07 e P08) e piorou 2, por meia nota cada (C06 e P02). Em C03 a busca trouxe o trecho nas duas configurações, e o modelo só recusou sem o reranker. Com 16 perguntas, isso não permite afirmar um ganho: é coerente com o gabarito principal (de 64,5% para 78,9%), mas reforça a hipótese sem prová-la. O reranker custa tempo: 11,1 s por resposta, contra 5,6 s.
+
+Os erros com RAG têm três origens. Em P07, sobre o diploma, o PPC diz que ele é emitido a quem for aprovado em todas as unidades obrigatórias e cumprir a carga horária total, mas as duas configurações acrescentaram o estágio supervisionado obrigatório, que em ADS é optativo; sem o reranker, a busca nem trouxe a página 98. Em P02, sobre os pré-requisitos do TCC, o reranker levou o modelo a citar só Elaboração de Projeto, que o texto do PPC destaca, e a omitir as disciplinas 24 a 30 da matriz, que o RAG sem reranker listou. Em P08, sobre atividades complementares, a resposta sem reranker inventou que os cursos precisam ser ofertados pelo IFPI, e a com reranker respondeu pela RN 258/2026, que traz limites diferentes dos do PPC (10 a 20 h por curso, contra 15 h/a, até 45 h/a). Os documentos divergem entre si, e o assistente não decide qual prevalece.
+
+Duas ressalvas. A resposta esperada de P08 foi ampliada depois da rodada, para aceitar também a RN 258/2026; pela resposta original, só com o PPC, o acerto com o reranker seria 87,5% em vez de 90,6%. E o conjunto é pequeno, foi redigido com auxílio de um modelo de linguagem e julgado por modelos de linguagem.
+
+### 5.15 Memória de conversa
+
+Para medir a memória de conversa (seção 4.10), foram montadas 12 conversas de duas perguntas em que a segunda só se entende com a primeira: 4 sobre as normas (por exemplo, "posso trancar a matrícula no primeiro período?" seguida de "e se eu já estiver no terceiro?") e 8 sobre a situação dos dois alunos fictícios ("quantas faltas ainda posso ter em Banco de Dados II?" seguida de "e em POO?"). A segunda pergunta foi respondida duas vezes, com o Qwen3 4B local: sozinha, como o sistema fazia antes, e com a primeira troca como memória. Cada resposta recebeu nota 1, 0,5 ou 0, pelos critérios da seção 4.7, de um único avaliador, um modelo de linguagem, sem o segundo avaliador às cegas das outras avaliações.
+
+| Conversas | Sem memória | Com memória |
+| --- | --- | --- |
+| Sobre as normas (4) | 1,0 de 4 | 1,5 de 4 |
+| Sobre a situação do aluno (8) | 4,0 de 8 | **7,0 de 8** |
+| Total (12) | 5,0 de 12 (41,7%) | **8,5 de 12 (70,8%)** |
+
+A memória melhorou a resposta em 8 conversas, piorou em 2 e deixou igual em 2. Sem memória, a pergunta curta foi recusada ("e em POO?", "e a nota mínima?") ou respondida com a situação inteira do aluno, em vez da disciplina pedida (os professores de todas as disciplinas no lugar do professor de uma). Com memória, o assistente respondeu o que foi perguntado: "e em POO?" teve como resposta as 10 faltas restantes, e "quem é o professor?", o professor da aula de sexta.
+
+As duas conversas em que a memória piorou mostram o risco de a reescrita ser feita por um modelo pequeno. Em "e de estágio?", a pergunta virou "quantas horas de estágio eu preciso em ADS?" e a resposta passou a dizer que o aluno precisa de 40 h de estágio, lendo a linha de atividades complementares do PPC, quando em ADS o estágio é optativo; sem memória, a mesma pergunta recebeu a resposta certa. Em "e em Programação Web I?", a reescrita inventou uma premissa ("eu tô com problema de frequência também, não é?") e a resposta falou de outras disciplinas. Numa terceira ("e se eu já estiver no terceiro?"), a reescrita não trouxe o assunto (trancamento) e a resposta falou da matriz curricular; sem memória a pergunta foi recusada, e a nota foi 0 nas duas.
+
+Três das 12 conversas (a do trancamento, a das faltas em POO e a do professor da aula de sexta) repetem exemplos que usei para ajustar o prompt de reescrita. Sem elas, o resultado é 6,5 de 9 com memória e 4,5 de 9 sem.
+
+### 5.16 O que o assistente acrescenta à consulta direta ao SUAP
+
+O SUAP já mostra ao aluno os próprios dados. O que o assistente acrescenta é transformar esses dados em respostas a perguntas, junto com a regra da norma que se aplica, e responder o que o SUAP não tem, que são as normas. A tabela a seguir compara o dado que a API do SUAP entrega com a resposta do assistente.
+
+| O aluno quer saber | O que o SUAP entrega | O que o assistente acrescenta |
+| --- | --- | --- |
+| Quantas faltas ainda pode ter | faltas e carga horária de cada disciplina | o limite (25% da carga horária), quantas faltas restam e a regra (Organização Didática, Art. 114) |
+| Se vai para o exame final e quanto precisa tirar | as notas e a média semestral | com média entre 4,0 e 7,0, a nota mínima no exame (12 menos a média semestral) e a regra (Art. 115); sem média lançada, a regra e o aviso |
+| Quando vai se formar | as horas pendentes dos requisitos de conclusão | simulação semestre a semestre, com pré-requisitos, melhor e pior caso de oferta e quebra de pré-requisito (só para ADS) |
+| Quando é a próxima prova | as avaliações cadastradas pelos professores | a resposta direta, com disciplina e data |
+| Que aula tem amanhã e onde | o horário, em código, e o local | o código em texto (dia, turno e horários), com a data e o dia da semana de hoje |
+| Se pode trancar a matrícula | nada: é uma regra da norma, não um dado do aluno | a regra, com artigo e página |
+| A mesma dúvida, no caso dele ("e se eu já estiver no terceiro?") | nada | a memória das últimas trocas e a norma combinada com a situação do aluno |
+
+O limite está no que a API não entrega: o andamento de pedidos e requerimentos (por exemplo, de atividades complementares), a matrícula e os documentos. Quando o aluno pergunta sobre isso, o assistente diz o que consegue ver no SUAP e manda consultar o próprio SUAP, em vez de recusar como se a norma não existisse.
+
 ## 6 Considerações finais
 
-Este trabalho mostrou que um assistente RAG executado localmente, com modelos abertos e sem custo, responde corretamente à maior parte das dúvidas sobre as normas da graduação do IFPI, citando a fonte e quase sem alucinar: 78,9% de acurácia e 4,3% de alucinação, contra 28,9% e 100% do mesmo modelo sem os documentos. Com um modelo maior acessado por API gratuita, a acurácia chegou a 86,8%, sem alucinações. Integrado ao SUAP, o assistente também responde sobre a situação do próprio aluno, com os 12 resultados calculados corretos na avaliação com alunos fictícios.
+Este trabalho mostrou que um assistente RAG executado localmente, com modelos abertos e sem custo, responde corretamente à maior parte das dúvidas sobre as normas da graduação do IFPI, citando a fonte e quase sem alucinar: 78,9% de acurácia e 4,3% de alucinação, contra 28,9% e 100% do mesmo modelo sem os documentos. Com um modelo maior acessado por API gratuita, a acurácia chegou a 86,8%, sem alucinações. Integrado ao SUAP, o assistente também responde sobre a situação do próprio aluno, com os 12 resultados calculados corretos na avaliação com alunos fictícios. Em 16 perguntas novas sobre o calendário e o PPC, o reranker levou o acerto de 84,4% (RAG) para 90,6%, uma diferença de uma pergunta que, sozinha, não permite afirmar um ganho. A memória de conversa elevou o acerto das perguntas de seguimento de 5,0 para 8,5 em 12, mas em duas conversas a reescrita da pergunta feita pelo modelo pequeno piorou a resposta.
 
 Todos os objetivos específicos foram cumpridos. Os 17 documentos foram preparados, com tratamento dos defeitos de extração dos PDFs e delimitação do escopo à graduação (objetivo 1). A busca separa normas gerais e regras de cada curso, com vagas reservadas para o PPC e reranking (objetivo 2). A geração cita a fonte e recusa o que não está nos documentos, com duas barreiras (objetivo 3). A interface de conversa está disponível (objetivo 4). A avaliação comparou três configurações com um gabarito fechado antes dos testes (objetivo 5). O assistente lê faltas, notas e requisitos do SUAP e calcula em código o que o aluno pergunta (objetivo 6). O modelo local foi comparado com um modelo de 120 bilhões de parâmetros por API, com os ganhos e os limites de uso medidos (objetivo 7).
 
@@ -522,9 +596,12 @@ Cinco conclusões vão além dos números:
 - **Um curso no gabarito.** As perguntas simulam um aluno de ADS; os PPCs dos outros 8 cursos foram testados apenas pontualmente.
 - **Documentos.** Faltam os PPCs de três cursos do campus, não publicados no site do IFPI, e os PPCs usados são as versões publicadas, que podem não ser as vigentes. O próprio PPC de ADS tem inconsistências, como um trecho copiado do PPC de Tecnologia em Alimentos e a menção a um sexto módulo em um curso de cinco.
 - **Sem teste com usuários.** O sistema não foi avaliado por alunos quanto à usabilidade e à utilidade percebida.
-- **Sem memória de conversa.** Cada pergunta é tratada isoladamente; o aluno não pode fazer perguntas de seguimento como "e se eu já tiver concluído?".
+- **Memória de conversa limitada.** A memória usa só as três últimas trocas e reescreve a pergunta com o modelo de linguagem; com o Qwen3 4B, a reescrita piorou 2 de 12 conversas (inventou uma premissa e deixou de trazer o assunto), e a avaliação tem só 12 conversas, 3 delas repetindo exemplos usados para ajustar o prompt, e um único avaliador (seção 5.15). Não foi testada com o modelo maior.
 - **Perguntas sem resposta nas normas.** Quando a resposta não está escrita nos documentos mas o assunto é vizinho, o modelo às vezes conclui a resposta a partir do que a norma permite. Com a regra 6, ele recusou 7 de 9 dessas perguntas (seção 5.13), mas o conjunto é pequeno e não faz parte do gabarito.
 - **Alterações depois da avaliação principal.** O calendário por campus, a data no prompt, a matriz indexada e as regras das perguntas pessoais vieram depois da rodada com o Qwen3 4B. A rodada com o gpt-oss-120b incluía as duas primeiras; o efeito da matriz no gabarito (pergunta R27) não foi medido. A regra 6 do prompt e o limiar 0,82 do modo por API vieram depois das duas rodadas e foram medidos apenas nos conjuntos de calibração, desenvolvimento e sem resposta; os números do gabarito não os incluem. A rodada final com essas mudanças não foi feita porque o plano gratuito da API limita o uso a cerca de 50 respostas por dia por modelo.
+- **Conjuntos complementares pequenos.** O conjunto de calendário e PPC (16 perguntas) foi escrito depois dos ajustes do sistema, com auxílio de um modelo de linguagem, e a resposta esperada de uma pergunta (P08) foi ampliada depois da rodada para aceitar também a RN 258/2026; pela resposta original, o acerto com o reranker seria 87,5% em vez de 90,6%. Diferenças de uma pergunta entre RAG e RAG + reranker não são significativas.
+- **Dados novos do SUAP sem teste com dados reais.** Horários, aulas, materiais e próximas avaliações foram implementados a partir da documentação da API e testados com alunos fictícios; o formato de professores, aulas e materiais não é documentado, o horário em código segue a convenção do SUAP sem verificação, e os horários de relógio não vêm da API.
+- **Documentos que divergem.** O PPC e o regulamento de atividades complementares de 2026 dão limites diferentes para cursos de idiomas e informática, e o assistente não decide qual vale (seção 5.14).
 - **Documentos desatualizados.** O sistema responde com o que está escrito, mesmo que o documento seja antigo. Perguntas sobre o reitor atual e o valor da bolsa PIBIC em 2026 foram respondidas com base na Política de Assistência Estudantil de 2021 (seção 5.13).
 - **Modelo por API.** As perguntas saem do computador; o plano gratuito limita o uso a cerca de 50 respostas por dia por modelo; e os serviços mudam sem aviso: dois modelos planejados (gemini-2.5-flash e llama-3.3-70b-versatile) deixaram de estar disponíveis durante o trabalho, o que dificulta reproduzir os resultados no futuro.
 - **SUAP.** O recurso de boletim da API falhou em todos os períodos; o login usa matrícula e senha, e não o OAuth do SUAP, que exige registro institucional do aplicativo; a avaliação usou alunos fictícios, e os dados reais foram testados apenas pelo autor. A previsão de conclusão só existe para ADS, depende de os nomes das disciplinas no SUAP coincidirem com os da matriz e supõe aprovação em tudo daqui para frente.
@@ -534,11 +611,12 @@ Cinco conclusões vão além dos números:
 
 - **Busca híbrida e expansão da pergunta**, combinando a busca vetorial com busca por palavras-chave e avaliando no gabarito a expansão da pergunta (reescrita + HyDE), que melhorou o desenvolvimento de 25 para 28 de 33, para os casos como "prova de proficiência" e "certificação de conhecimentos".
 - **Mais perguntas sem resposta nas normas**, para medir com mais segurança a regra 6 e testar outras formas de evitar conclusões tiradas do que a norma não diz, e a data de cada documento na resposta, para o aluno saber quando a regra pode estar desatualizada.
+- **Horários de relógio e teste com contas reais**, para que "que horas começa minha aula?" tenha resposta e para verificar o formato dos dados de turmas, aulas e materiais que a API não documenta.
 - **Login do SUAP por OAuth**, com o aplicativo registrado na instituição, para que o aluno autorize o acesso sem digitar a senha em outro sistema, e matrizes curriculares dos demais cursos para a previsão de conclusão.
 - **Publicação da versão pública**, em hospedagem com memória suficiente para a busca, e uso dos botões de avaliação para coletar erros reais.
 - **Mais cursos e campi**, completando os PPCs e acompanhando as novas versões das normas.
 - **Avaliação com alunos**, com perguntas reais e questionário de usabilidade.
-- **Memória de conversa**, para perguntas de seguimento.
+- **Memória de conversa**, reescrevendo a pergunta só quando ela não se entende sozinha e avaliando com o modelo maior, que deve errar menos ao interpretar perguntas curtas.
 - **Perguntas sem resposta nas normas**, com um conjunto de avaliação próprio e uma regra no prompt para responder exatamente o que foi perguntado e dizer quando as normas não tratam do assunto.
 
 ## Referências
@@ -651,7 +729,15 @@ Regras acrescentadas ao prompt quando o aluno está conectado ao SUAP (a regra 1
 8. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os dados mostram e que o sistema não consegue calcular o resto.
 ```
 
-Em toda pergunta, a mensagem enviada ao modelo traz também a data do dia ("Data de hoje: dd/mm/aaaa, para saber o que já passou e o que ainda vem") e o curso escolhido pelo aluno.
+Em toda pergunta, a mensagem enviada ao modelo traz também a data do dia ("Data de hoje: dd/mm/aaaa, dia da semana, para saber o que já passou e o que ainda vem") e o curso escolhido pelo aluno.
+
+Prompt da reescrita das perguntas de seguimento (memória de conversa, seção 4.10); a mensagem do usuário traz a lista de disciplinas do aluno, quando há, as últimas trocas e a nova mensagem:
+
+```text
+Você recebe o começo de uma conversa entre um aluno e o assistente acadêmico do IFPI e a nova mensagem do aluno. A nova mensagem pode depender da conversa ("e em Banco de Dados?", "e se eu já tiver concluído?", "qual o prazo disso?").
+
+Reescreva a nova mensagem como uma pergunta completa, que se entenda sozinha, trazendo da conversa o que ela deixou subentendido (disciplina, assunto, documento). Mantenha a pergunta na voz do aluno ("eu", "minha"). Escreva as disciplinas pelo nome completo (por exemplo, "POO" -> "Programação Orientada a Objetos"), usando a lista de disciplinas do aluno, se houver. Se a mensagem já se entende sozinha, devolva-a igual. Não responda à pergunta e não acrescente fontes, artigos ou documentos. Escreva só a pergunta, em uma linha.
+```
 
 ## Apêndice B — Perguntas do gabarito e resultados
 

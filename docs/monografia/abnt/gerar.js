@@ -159,6 +159,11 @@ const TITULOS_TABELAS = [
   "Erros encontrados no uso e correções",
   "Modelo local e modelo por API nas 47 perguntas",
   "Avaliação das perguntas sobre a situação do aluno",
+  "Perguntas sem resposta nas normas, sem e com a regra 6",
+  "Calendário e PPC nas três configurações",
+  "Calendário e PPC por documento",
+  "Memória de conversa: notas da segunda pergunta",
+  "O que o SUAP entrega e o que o assistente acrescenta",
   "Perguntas do gabarito e notas",
 ];
 const FONTES_TABELAS = { 1: "Elaborado pelo autor a partir dos trabalhos citados (2026).", 2: "Elaborado pelo autor a partir dos documentos do IFPI (2026)." };
