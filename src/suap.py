@@ -20,6 +20,7 @@ Uso:
 
 import argparse
 import csv
+import datetime
 import getpass
 import math
 import re
@@ -143,7 +144,7 @@ def _turmas(token, ano, periodo):
         turma = {"disciplina": t.get("descricao") or t.get("sigla") or "",
                  "horario": t.get("horarios_de_aula") or "",
                  "locais": [str(x) for x in t.get("locais_de_aula") or []],
-                 "professores": [], "aulas": [], "materiais": []}
+                 "professores": [], "aulas": [], "materiais": [], "trabalhos": None}
         try:
             d = _get(token, f"ensino/minha-turma-virtual/{t['id']}/")
             turma["professores"] = [_texto(p, "nome_usual", "nome") for p in d.get("professores") or []]
@@ -155,8 +156,21 @@ def _turmas(token, ano, periodo):
                                   for m in d.get("materiais_de_aula") or []]
         except (ErroSUAP, KeyError):
             pass  # sem os detalhes, o horário e a sala ainda servem
+        try:
+            # Trabalhos que o professor pediu na turma virtual (com prazo de entrega);
+            # não aparecem em minhas-proximas-avaliacoes
+            turma["trabalhos"] = [_trabalho(x) for x in
+                                  _get(token, f"ensino/diarios/{t['id']}/trabalhos/").get("results", [])]
+        except (ErroSUAP, KeyError):
+            pass  # None: o SUAP não devolveu os trabalhos desta turma
         turmas.append(turma)
     return turmas
+
+
+def _trabalho(x):
+    """Trabalho da turma virtual (TrabalhoSchema da API): título, prazo e se já expirou."""
+    return {"titulo": x.get("titulo") or "", "prazo": _data(x.get("data_limite") or ""),
+            "expirado": bool(x.get("expirado")), "etapa": str(x.get("etapa") or "")}
 
 
 def _texto(objeto, *chaves):
@@ -516,7 +530,11 @@ def resumo(aluno, pergunta=""):
     já vêm calculados; a IA só precisa escolher o que responde à pergunta.
     A previsão de conclusão (longa) só entra nas perguntas sobre formatura.
     """
-    partes = [f"Curso: {aluno['curso']}. Período letivo: {aluno['periodo']}."]
+    # "2026.1" é o semestre do calendário; o modelo chegou a lê-lo como "1º período do curso"
+    partes = [f"Curso: {aluno['curso']}. Semestre letivo atual: {aluno['periodo']} (é o "
+              "semestre do calendário, não o período do curso em que o aluno está)."]
+    if aluno.get("qtd_periodos"):
+        partes.append(f"Períodos letivos já cursados no curso: {aluno['qtd_periodos']}.")
     if aluno.get("ira"):
         partes.append(f"IRA: {aluno['ira']}.")
     partes.append("Disciplinas do período:")
@@ -538,7 +556,9 @@ def resumo(aluno, pergunta=""):
     # Dado que não veio do SUAP (falha da API ou login de antes desta função) é
     # dito à IA: sem isso ela só tem a recusa genérica para oferecer
     avaliacoes = aluno.get("avaliacoes")
+    turmas = aluno.get("turmas")
     if any(p in texto for p in PALAVRAS_AVALIACOES):
+        partes += _trabalhos_no_resumo(turmas)
         if avaliacoes is None:
             partes.append(NAO_CARREGADO.format("as próximas avaliações"))
         elif avaliacoes:
@@ -550,7 +570,6 @@ def resumo(aluno, pergunta=""):
                               + (f" ({detalhes})" if detalhes else "") + ".")
         else:
             partes.append("Próximas avaliações: nenhuma cadastrada no SUAP pelos professores.")
-    turmas = aluno.get("turmas")
     if any(p in texto for p in PALAVRAS_TURMAS) and not turmas:
         partes.append(NAO_CARREGADO.format("os horários e as turmas do período")
                       if turmas is None else
@@ -574,12 +593,28 @@ def resumo(aluno, pergunta=""):
     historico = aluno.get("historico") or []
     if historico and any(p in texto for p in PALAVRAS_HISTORICO):
         partes.append("Disciplinas de períodos anteriores: " + "; ".join(
-            f"{d['nome']} ({d['periodo']}, {d['situacao']})" for d in historico) + ".")
+            f"{d['nome']} ({d['periodo']}, {d['situacao']}"
+            + (f", média {_br(d['media'])}" if d.get("media") is not None else "") + ")"
+            for d in historico) + ".")
     sobre_conclusao = any(p in _sem_acento(pergunta) for p in PALAVRAS_CONCLUSAO)
     previsao = previsao_conclusao(aluno) if sobre_conclusao else None
     if previsao:
         partes.append(f"Previsão de conclusão: {previsao}")
     return "\n".join(partes)
+
+
+def _trabalhos_no_resumo(turmas):
+    """Linhas do resumo com os trabalhos das turmas virtuais (prazo aberto ou encerrado)."""
+    if not turmas or all(t.get("trabalhos") is None for t in turmas):
+        # Login de antes desta função, ou o SUAP não respondeu
+        return [NAO_CARREGADO.format("os trabalhos das turmas virtuais")] if turmas is not None else []
+    trabalhos = [(t["disciplina"], x) for t in turmas for x in t.get("trabalhos") or []]
+    if not trabalhos:
+        return ["Trabalhos nas turmas virtuais: nenhum cadastrado no SUAP pelos professores."]
+    return ["Trabalhos cadastrados nas turmas virtuais do SUAP:"] + [
+        f"- {disciplina}: {x['titulo'] or 'sem título'}, prazo de entrega "
+        f"{x['prazo'] or 'não informado'} "
+        f"({'prazo encerrado' if x['expirado'] else 'prazo aberto'})." for disciplina, x in trabalhos]
 
 
 def _sem_acento(texto):
@@ -588,6 +623,8 @@ def _sem_acento(texto):
 
 
 PALAVRAS_HISTORICO = ["historico", "cursei", "ja fiz", "paguei", "reprovei", "reprovacoes",
+                      "desempenho", "melhor nota", "pior nota", "maior nota", "menor nota",
+                      "melhor media", "pior media", "maior media", "menor media",
                       "ja fui aprovad", "ja fui reprovad", "periodos anteriores",
                       "semestre passado", "periodo passado"]
 NAO_CARREGADO = ("O sistema não conseguiu carregar do SUAP {} nesta sessão. Diga isso ao aluno "
@@ -602,7 +639,7 @@ PALAVRAS_PESSOAIS = ["falta", "nota", "media", "exame", "frequencia", "ira", "re
                      "aprov", "minha", "meu ", "meus", "minhas", "horas complementares",
                      "prova", "avaliac", "trabalho", "seminario", "historico", "cursei",
                      "paguei", "pedido", "requeriment", "horario", "aula", "sala",
-                     "professor", "material", "conteudo", "amanha", "hoje"]
+                     "professor", "material", "conteudo", "amanha", "hoje", "desempenho"]
 
 
 def pergunta_pessoal(pergunta, aluno):
@@ -618,6 +655,12 @@ def pergunta_pessoal(pergunta, aluno):
 
 
 # --- Modo demonstração -------------------------------------------------------
+
+def _em(dias):
+    """Data de hoje mais `dias`, como 'dd/mm/aaaa': o aluno fictício sempre tem
+    avaliações pela frente e aulas recentes, seja qual for o dia em que a demonstração roda."""
+    return (datetime.date.today() + datetime.timedelta(days=dias)).strftime("%d/%m/%Y")
+
 
 def _d(nome, ch, faltas, notas, situacao="Cursando"):
     media = round(sum(notas) / len(notas), 1) if len(notas) == 2 else None
@@ -642,21 +685,23 @@ PERFIS_DEMO = {
                                                      "pendent": 36}},
         "avaliacoes": [
             {"disciplina": "Engenharia de Software I", "tipo": "Prova", "descricao": "",
-             "data": "18/06/2026", "etapa": "2"},
+             "data": _em(9), "etapa": "2"},
             {"disciplina": "Banco de Dados II", "tipo": "Trabalho",
-             "descricao": "Projeto final", "data": "25/06/2026", "etapa": "2"},
+             "descricao": "Projeto final", "data": _em(16), "etapa": "2"},
         ],
         "turmas": [
             {"disciplina": "Banco de Dados II", "horario": "2N12 / 4N12", "locais": ["Sala B-12"],
              "professores": ["Professora fictícia A"],
-             "aulas": [{"data": "26/10/2026", "conteudo": "Gatilhos e procedimentos armazenados"}],
-             "materiais": [{"data": "26/10/2026", "descricao": "Slides - Gatilhos"}]},
+             "aulas": [{"data": _em(-2), "conteudo": "Gatilhos e procedimentos armazenados"}],
+             "materiais": [{"data": _em(-2), "descricao": "Slides - Gatilhos"}],
+             "trabalhos": [{"titulo": "Modelagem do banco do projeto final", "prazo": _em(6),
+                            "expirado": False, "etapa": "2"}]},
             {"disciplina": "Engenharia de Software I", "horario": "3N34 / 5N34",
              "locais": ["Laboratório 3"], "professores": ["Professor fictício B"],
              "aulas": [], "materiais": []},
             {"disciplina": "Programação Orientada a Objetos", "horario": "6N1234",
              "locais": ["Laboratório 5"], "professores": ["Professor fictício C"],
-             "aulas": [{"data": "24/10/2026", "conteudo": "Herança e polimorfismo"}],
+             "aulas": [{"data": _em(-4), "conteudo": "Herança e polimorfismo"}],
              "materiais": []},
         ],
         "historico": [
@@ -732,6 +777,7 @@ def diagnosticar(token):
             # O formato do código de horário não é dado pessoal (ex.: "2N12 / 4N34")
             print(f"     horário (formato): {re.sub(r'[0-9]', '9', corpo['results'][0].get('horarios_de_aula') or '')}")
             tentar(f"ensino/minha-turma-virtual/{corpo['results'][0]['id']}/")
+            tentar(f"ensino/diarios/{corpo['results'][0]['id']}/trabalhos/")
 
 
 def main():

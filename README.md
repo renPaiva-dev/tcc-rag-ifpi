@@ -84,6 +84,24 @@ dele nas respostas.
 .venv/bin/python src/inspect_chunks.py                    # confere os trechos indexados
 ```
 
+**Com o SUAP (situação do próprio aluno).** Na barra lateral, o aluno entra com a
+matrícula e a senha do SUAP (a senha só é usada para pedir o acesso e não é
+guardada) ou escolhe um aluno de demonstração. Com isso, o assistente responde
+sobre faltas, notas, exame final, horas complementares, histórico, horários de
+aula, aulas, materiais, próximas avaliações e trabalhos com prazo, com as contas feitas em código e as
+normas citadas ao lado. O que a API do SUAP não fornece (requerimentos, pedidos de
+atividade complementar, matrícula) é dito ao aluno, não inventado. Se o login der
+problema: `.venv/bin/python src/suap.py --usuario SUA_MATRICULA --diagnostico`.
+
+**Memória de conversa.** As três últimas trocas servem para entender perguntas de
+seguimento ("e em POO?"); a tela mostra como a pergunta foi entendida.
+
+**Modelo por API (opcional).** Sem placa de vídeo, ou para um modelo maior, use uma
+API no padrão OpenAI (Groq, gratuita e com limite diário). No `.env`:
+`LLM_PROVEDOR=api` e a chave em `GROQ_API_KEY` (nunca vá para o Git). Com a API,
+o limiar passa a 0,82 e as perguntas, e os dados do SUAP quando a pergunta é
+sobre eles, saem do computador; a interface avisa.
+
 ## Avaliação
 
 ```bash
@@ -92,6 +110,10 @@ dele nas respostas.
 .venv/bin/python eval/avaliar.py --resumo eval/results/<planilha>.csv   # recalcula depois de julgar
 .venv/bin/python eval/dev_busca.py               # compara configurações da busca (conjunto de desenvolvimento)
 .venv/bin/python eval/calibrar_limiar.py         # calibra o limiar de similaridade
+.venv/bin/python eval/avaliar_sem_resposta.py    # perguntas que as normas não respondem
+.venv/bin/python eval/avaliar.py --perguntas eval/perguntas_calendario_ppc.csv   # calendário e PPC
+.venv/bin/python eval/avaliar_conversas.py       # perguntas de seguimento, com e sem memória
+.venv/bin/python eval/avaliar_suap.py            # perguntas sobre o SUAP (alunos fictícios)
 ```
 
 O script gera uma planilha em `eval/results/` com as métricas automáticas (recall
@@ -122,7 +144,12 @@ Os valores podem ser trocados num arquivo `.env` na raiz, sem mexer no código:
 | `RERANKER` | `BAAI/bge-reranker-v2-m3` | Reranker; vazio desliga |
 | `TOP_K` / `TOP_K_PPC` | 4 / 2 | Trechos das normas gerais / do PPC enviados à IA |
 | `CANDIDATOS` / `CANDIDATOS_PPC` | 20 / 10 | Candidatos que o reranker reordena |
-| `LIMIAR_SIMILARIDADE` | 0.85 | Abaixo disso, recusa sem chamar a IA |
+| `LIMIAR_SIMILARIDADE` | 0.85 (0.82 com API) | Abaixo disso, recusa sem chamar a IA |
+| `LLM_PROVEDOR` | `ollama` | `api` usa uma API no padrão OpenAI (Groq) |
+| `GROQ_API_KEY` | (vazio) | Chave da API; só no `.env` |
+| `LLM_MODELOS_RESERVA` | `qwen/qwen3.8-27b,openai/gpt-oss-20b` | Modelos usados quando a cota do principal acaba (só na API) |
+| `SUAP_HABILITADO` | 1 | 0 esconde o login do SUAP (o modo de demonstração continua) |
+| `VERSAO_PUBLICA` | 0 | 1 prepara o site aberto: aviso de protótipo, limite de perguntas, sem login do SUAP |
 | `EMBEDDING_MODEL` | `intfloat/multilingual-e5-small` | Modelo de embeddings |
 | `MAX_TOKENS_CHUNK` / `SOBREPOSICAO_TOKENS` | 450 / 50 | Tamanho e sobreposição dos trechos longos |
 
@@ -133,7 +160,9 @@ src/
   config.py          configurações centrais
   ingest.py          PDF -> texto limpo -> trechos -> ChromaDB
   retrieve.py        busca (embeddings + reranker, filtro por curso)
-  answer.py          monta o prompt, chama o Ollama, aplica as recusas, registra o log
+  answer.py          monta o prompt, aplica as recusas, registra o log
+  llm.py             chama o modelo (Ollama ou API) e reescreve perguntas de seguimento
+  suap.py            login e dados do aluno no SUAP, contas de faltas, notas e previsão
   app.py             interface Streamlit
   inspect_chunks.py  conferência dos trechos
 data/
@@ -143,7 +172,9 @@ data/
 eval/
   perguntas.csv      gabarito da avaliação final (47 perguntas)
   dev.csv            conjunto de desenvolvimento (20 perguntas)
-  avaliar.py, dev_busca.py, calibrar_limiar.py
+  perguntas_sem_resposta.csv, perguntas_calendario_ppc.csv, conversas.csv
+  avaliar.py, avaliar_sem_resposta.py, avaliar_conversas.py, avaliar_suap.py,
+  dev_busca.py, calibrar_limiar.py
   results/           planilhas das rodadas, julgadas
 docs/                arquitetura e requisitos
 ```
@@ -159,4 +190,9 @@ docs/                arquitetura e requisitos
 - A busca ainda falha quando o aluno usa palavras muito diferentes das da norma
   (ex.: "faltas" × "frequência", "prova de proficiência" × "certificação de
   conhecimentos").
-- O assistente não guarda o histórico da conversa: cada pergunta é independente.
+- A memória de conversa usa só as três últimas trocas, e a reescrita feita pelo
+  modelo pequeno piorou 2 de 12 conversas de teste;
+- Os dados de horários, aulas e materiais do SUAP só foram testados com alunos
+  fictícios: a API não documenta o formato real e não traz o horário de relógio;
+- Com a API gratuita (cerca de 50 respostas por dia por modelo), o uso é limitado
+  e os modelos podem mudar sem aviso.

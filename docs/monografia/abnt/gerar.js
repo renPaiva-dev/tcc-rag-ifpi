@@ -176,6 +176,12 @@ const INCORPORADOS = [
   { chave: "47 perguntas", arq: "docs/monografia/figuras/grafico_configuracoes.png", titulo: "Acurácia e taxa de alucinação nas três configurações", fonte: "Elaborado pelo autor a partir das planilhas julgadas (2026)." },
   { chave: "por tipo", arq: "docs/monografia/figuras/grafico_por_tipo.png", titulo: "Acurácia por tipo de pergunta", fonte: "Elaborado pelo autor a partir das planilhas julgadas (2026)." },
 ];
+const FONTE_CAPTURA = "Captura de tela do sistema, elaborada pelo autor (2026).";
+// Capturas do SUAP no modo de demonstração (alunos fictícios), depois da figura 6 (seção 4.8)
+const FIGURAS_SUAP = [
+  ["docs/capturas/8_horario.png", "Pergunta sobre os horários de aula, respondida com os dados do SUAP (aluna fictícia)"],
+  ["docs/capturas/9_avaliacoes.png", "Próximas avaliações da aluna, lidas do SUAP (aluna fictícia)"],
+];
 const CAPTURAS = {
   "Tela inicial do assistente": "docs/capturas/1_tela_inicial.png",
   "Resposta com a fonte numerada": "docs/capturas/2_resposta_com_fontes.png",
@@ -275,7 +281,11 @@ function blocos(linhas, contexto = {}) {
       const leg = linhas[j] && linhas[j].match(/^\*Figura — (.+)\*$/);
       if (leg) { titulo = limpar(leg[1]).replace(/\.$/, ""); i = j; }
       const arq = CAPTURAS[m[1]];
-      if (arq) out.push(...figura(path.join(RAIZ, arq), titulo, "Captura de tela do sistema, elaborada pelo autor (2026)."));
+      if (arq) out.push(...figura(path.join(RAIZ, arq), titulo, FONTE_CAPTURA));
+      // Pergunta sobre o calendário, logo depois da recusa (seção 5.1)
+      if (m[1] === "Recusa de pergunta fora do escopo")
+        out.push(...figura(path.join(RAIZ, "docs/capturas/11_calendario.png"),
+          "Pergunta sobre o calendário acadêmico, respondida com o Calendário 2026 (RN 263/2026)", FONTE_CAPTURA));
       i++; continue;
     }
     if (/^\s*(\d+\.|-) /.test(l)) {
@@ -300,6 +310,12 @@ function blocos(linhas, contexto = {}) {
       out.push(...figura(path.join(RAIZ, "docs/capturas/6_suap_demonstracao.png"),
         "Resposta com dados do SUAP no modo de demonstração (aluno fictício)",
         "Captura de tela do sistema, elaborada pelo autor (2026)."));
+      for (const [arq, titulo] of FIGURAS_SUAP) out.push(...figura(path.join(RAIZ, arq), titulo, FONTE_CAPTURA));
+    }
+    // Figura da memória de conversa, depois do primeiro parágrafo da seção 4.10
+    if (partes[0].startsWith("Até aqui cada pergunta")) {
+      out.push(...figura(path.join(RAIZ, "docs/capturas/10_memoria.png"),
+        "Pergunta de seguimento: o assistente mostra como entendeu a pergunta (aluna fictícia)", FONTE_CAPTURA));
     }
     i++;
   }

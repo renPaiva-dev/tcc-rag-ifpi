@@ -35,7 +35,15 @@ def chamar_llm(prompt_sistema, mensagem, ao_receber=None, modelo=None):
         texto = _chamar_ollama(mensagens, ao_receber, modelo)
     # Garantia extra: remove um eventual raciocínio até o </think> (o <think> de
     # abertura às vezes vem do próprio template do modelo e não aparece no texto)
-    return re.sub(r"^.*?</think>", "", texto, flags=re.DOTALL).strip()
+    texto = re.sub(r"^.*?</think>", "", texto, flags=re.DOTALL).strip()
+    # Alguns modelos por API escrevem a citação com colchetes de largura total
+    # (【Documento, Art. 54】) ou com espaços especiais ("Art.\u202f54"), e o
+    # sistema deixava de reconhecer a fonte
+    return texto.translate(CARACTERES_ESPECIAIS)
+
+
+CARACTERES_ESPECIAIS = str.maketrans({"【": "[", "】": "]", "\u00a0": " ", "\u202f": " ",
+                                      "\u2009": " ", "\u2011": "-"})
 
 
 def _chamar_ollama(mensagens, ao_receber, modelo):

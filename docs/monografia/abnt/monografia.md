@@ -44,7 +44,7 @@ O trabalho se justifica por três motivos:
 
 ### 1.3 Objetivos
 
-**Objetivo geral:** desenvolver e avaliar um assistente acadêmico baseado em RAG, executado localmente, que responda às dúvidas de alunos de graduação do IFPI sobre as normas da instituição, citando a fonte de cada informação.
+**Objetivo geral:** desenvolver e avaliar um assistente acadêmico baseado em RAG, executado localmente ou por uma API de modelo de linguagem, que responda às dúvidas de alunos de graduação do IFPI sobre as normas da instituição, citando a fonte de cada informação.
 
 **Objetivos específicos:**
 
@@ -58,7 +58,7 @@ O trabalho se justifica por três motivos:
 
 ### 1.4 Estrutura do trabalho
 
-O Capítulo 2 apresenta os conceitos de modelos de linguagem, alucinação, RAG, busca vetorial e reranking. O Capítulo 3 discute trabalhos relacionados. O Capítulo 4 descreve a metodologia: documentos, arquitetura, requisitos, modelagem, protocolo de avaliação, integração com o SUAP e uso de um modelo por API. O Capítulo 5 apresenta e discute os resultados, incluindo as tentativas de melhoria da busca, os erros encontrados no uso e a comparação entre modelos. O Capítulo 6 traz as considerações finais, as limitações e os trabalhos futuros.
+O Capítulo 2 apresenta os conceitos de modelos de linguagem, alucinação, RAG, busca vetorial e reranking. O Capítulo 3 discute trabalhos relacionados. O Capítulo 4 descreve a metodologia: documentos, arquitetura, requisitos, modelagem, protocolo de avaliação, integração com o SUAP, uso de um modelo por API e memória de conversa. O Capítulo 5 apresenta e discute os resultados, incluindo as tentativas de melhoria da busca, os erros encontrados no uso e a comparação entre modelos. O Capítulo 6 traz as considerações finais, as limitações e os trabalhos futuros.
 
 ## 2 Fundamentação teórica
 
@@ -172,7 +172,7 @@ A cada etapa, os trechos foram conferidos por amostragem contra os PDFs com um s
 
 &#91;embedded content: Arquitetura do sistema · ingestão e consulta, com as duas barreiras contra a alucinação\]
 
-A ingestão roda uma vez; a consulta, a cada pergunta, e tem duas saídas para a recusa: o limiar, antes do modelo, e a frase de recusa, depois dele.
+A ingestão roda uma vez; a consulta, a cada pergunta: a memória completa a pergunta de seguimento, a busca e o reranker escolhem os trechos e, se o aluno entrou no SUAP, as contas em código preparam os dados dele para o prompt. A consulta tem duas saídas para a recusa: o limiar, antes do modelo, e a frase de recusa, depois dele.
 
 A cada pergunta, o sistema executa quatro passos:
 
@@ -203,11 +203,14 @@ A interface, feita em Streamlit, é uma tela de conversa com as cores institucio
 | RF12 | Comparar configurações da busca em um conjunto de desenvolvimento | Importante |
 | RF13 | Calibrar o limiar de similaridade | Importante |
 | RF14 | Iniciar uma nova conversa | Desejável |
-| RF15 | Consultar a situação do aluno no SUAP (faltas, notas, exame final, horas pendentes), com as contas feitas em código | Importante |
+| RF15 | Consultar a situação do aluno no SUAP (faltas, notas, exame final, horas pendentes, histórico), com as contas feitas em código | Importante |
 | RF16 | Estimar a conclusão do curso a partir do histórico do aluno e da matriz curricular | Desejável |
 | RF17 | Oferecer modo de demonstração com alunos fictícios | Importante |
 | RF18 | Usar modelo de linguagem local ou por API, escolhido por configuração, com modelos de reserva | Importante |
 | RF19 | Coletar a avaliação (útil ou não útil) de cada resposta na versão pública | Desejável |
+| RF20 | Responder sobre horários de aula, aulas dadas, materiais e próximas avaliações do aluno, lidos do SUAP | Importante |
+| RF21 | Entender perguntas de seguimento ("e em POO?") com as últimas trocas da conversa e mostrar como a pergunta foi entendida | Importante |
+| RF22 | Dizer ao aluno, em vez de recusar sem explicar, quando o dado pedido não vem da API do SUAP (requerimentos, pedidos, matrícula) | Importante |
 
 | Código | Requisito não funcional | Categoria |
 | --- | --- | --- |
@@ -227,11 +230,11 @@ A interface, feita em Streamlit, é uma tela de conversa com as cores institucio
 
 &#91;embedded content: Diagrama de casos de uso\]
 
-O aluno usa apenas a interface de conversa; as tarefas de manutenção e avaliação são executadas por scripts de linha de comando.
+O aluno usa apenas a interface de conversa: pergunta, escolhe o curso, entra com o SUAP (ou com um aluno de demonstração) e faz perguntas de seguimento. O SUAP aparece como sistema externo. As tarefas de manutenção e avaliação são executadas por scripts de linha de comando.
 
 &#91;embedded content: Diagrama de sequência de uma pergunta\]
 
-Uma pergunta passa pela busca, pelo reranker e pelo limiar antes de chegar ao modelo de linguagem; quando o limiar não é atingido, o modelo não é chamado.
+Uma pergunta passa pela memória de conversa, pela busca, pelo reranker e pelo limiar antes de chegar ao modelo de linguagem; os dados do SUAP, lidos uma vez no login e guardados só na sessão, entram no prompt quando a pergunta é sobre a situação do aluno. Quando o limiar não é atingido, o modelo não é chamado.
 
 ### 4.6 Tecnologias
 
@@ -343,7 +346,7 @@ O assistente responde pela interface de conversa ou pela linha de comando. Para 
 
 &#91;image: Tela inicial do assistente\]
 
-*Figura — Tela inicial: escolha do curso na barra lateral, apresentação e perguntas de exemplo.*
+*Figura — Tela inicial: escolha do curso e login do SUAP (ou aluno de demonstração) na barra lateral, apresentação e perguntas de exemplo.*
 
 &#91;image: Resposta com a fonte numerada\]
 
@@ -359,7 +362,7 @@ O assistente responde pela interface de conversa ou pela linha de comando. Para 
 
 &#91;image: Recusa de pergunta fora do escopo\]
 
-*Figura — Pergunta fora do escopo recusada pelo limiar, sem chamar o modelo de linguagem (0,9 s).*
+*Figura — Pergunta fora do escopo recusada pelo limiar, sem chamar o modelo de linguagem (0,5 s).*
 
 ### 5.2 Calibração do limiar e escolha do reranker
 
@@ -452,6 +455,7 @@ O uso do assistente com perguntas livres, fora do gabarito, revelou erros que a 
 | Previsão que ignorava uma reprovação | a primeira versão dividia as horas pendentes por uma média por período | simulação semestre a semestre com pré-requisitos e oferta (seção 4.8) |
 | "Banco de Dados II" tratada como "Banco de Dados I" | comparação de nomes por trecho de texto | comparação por nome inteiro |
 | Citação do Art. 114 com página 17 em vez de 27 | o modelo copiou o rótulo com erro | o código troca a citação pelo rótulo exato do trecho com o mesmo documento e artigo |
+| Resposta do modelo por API sem fontes na tela, achada ao tirar as capturas da interface | o gpt-oss-120b escreveu a citação com colchetes de largura total (【Documento, Art. 54, p. 17】), que o código não reconhecia como fonte | os colchetes de largura total viram colchetes comuns na saída do modelo (llm.chamar\_llm); não repeti a avaliação completa depois dessa correção |
 
 No calendário, após a correção, "quando termina o semestre?" passou a responder 22/12/2026, a data correta do campus Teresina Central para 2026.2, e a pergunta sobre o campus Floriano continuou correta.
 
@@ -617,7 +621,6 @@ Cinco conclusões vão além dos números:
 - **Mais cursos e campi**, completando os PPCs e acompanhando as novas versões das normas.
 - **Avaliação com alunos**, com perguntas reais e questionário de usabilidade.
 - **Memória de conversa**, reescrevendo a pergunta só quando ela não se entende sozinha e avaliando com o modelo maior, que deve errar menos ao interpretar perguntas curtas.
-- **Perguntas sem resposta nas normas**, com um conjunto de avaliação próprio e uma regra no prompt para responder exatamente o que foi perguntado e dizer quando as normas não tratam do assunto.
 
 ## Referências
 

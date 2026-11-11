@@ -3,7 +3,9 @@
 O sistema tem duas partes. A **ingestão** roda uma vez (ou quando um documento
 muda): transforma os PDFs em trechos pesquisáveis. A **consulta** roda a cada
 pergunta: busca os trechos relevantes e pede ao modelo de linguagem uma resposta
-baseada só neles. A **avaliação** mede a consulta com perguntas de gabarito.
+baseada só neles. Se o aluno entrou no SUAP, a consulta também usa a situação dele
+(faltas, notas, horários, avaliações), com as contas feitas em código. A
+**avaliação** mede a consulta com perguntas de gabarito.
 
 Os diagramas estão em Mermaid: o GitHub os desenha, e para a monografia podem ser
 exportados como imagem com `npx @mermaid-js/mermaid-cli -i docs/arquitetura.md`.
@@ -20,12 +22,15 @@ flowchart LR
     end
     EMB1 --> DB[(ChromaDB<br/>1.815 trechos)]
     subgraph Consulta["Consulta (retrieve.py + answer.py)"]
-        P[Pergunta + curso] --> EMB2[Embedding<br/>da pergunta]
+        P[Pergunta + curso] --> MEM[Memória de conversa<br/>reescreve o seguimento]
+        MEM --> EMB2[Embedding<br/>da pergunta]
         EMB2 --> BUSCA[Busca por similaridade<br/>20 gerais + 10 do PPC]
         BUSCA --> RR[Reranker<br/>bge-reranker-v2-m3]
-        RR --> LIM{Similaridade<br/>≥ 0,85?}
+        RR --> LIM{Similaridade<br/>≥ limiar?<br/>0,85 local · 0,82 API}
         LIM -- não --> REC[Recusa fixa]
-        LIM -- sim --> LLM[Qwen3 4B via Ollama<br/>4 + 2 trechos no prompt]
+        LIM -- sim --> LLM["Qwen3 4B (Ollama) ou<br/>gpt-oss-120b (API)<br/>4 + 2 trechos no prompt"]
+        SUAP[(SUAP do aluno<br/>dados da sessão)] -.-> CONTAS[Contas em código<br/>faltas, notas, horários]
+        CONTAS -.-> LLM
         LLM --> CHK{IA disse que<br/>não sabe?}
         CHK -- sim --> REC
         CHK -- não --> R[Resposta com citações]
@@ -73,20 +78,28 @@ sequenceDiagram
     participant R as retrieve.py
     participant DB as ChromaDB
     participant RR as Reranker
-    participant LLM as Qwen3 (Ollama)
+    participant L as llm.py
+    participant LLM as Modelo (Ollama ou API)
+    participant S as SUAP
 
+    Aluno->>UI: login no SUAP (uma vez)
+    UI->>S: matrícula e senha
+    S-->>UI: dados do aluno (ficam só na sessão)
     Aluno->>UI: pergunta + curso escolhido
-    UI->>A: responder(pergunta, curso)
-    A->>R: buscar(pergunta, curso)
+    UI->>A: responder(pergunta, curso, aluno, anteriores)
+    A->>L: pergunta_completa(pergunta, anteriores)
+    L->>LLM: reescreve o seguimento
+    LLM-->>A: pergunta que se entende sozinha
+    A->>R: buscar(pergunta completa, curso)
     R->>DB: 20 trechos mais parecidos (normas gerais)
     R->>DB: 10 trechos mais parecidos (PPC do curso)
     R->>RR: reordenar candidatos
     RR-->>R: 4 gerais + 2 do PPC
     R-->>A: trechos com similaridade e relevância
-    alt maior similaridade < 0,85
+    alt maior similaridade < limiar
         A-->>UI: recusa fixa (IA não é chamada)
     else
-        A->>LLM: prompt com regras + trechos rotulados + pergunta
+        A->>LLM: prompt com regras + trechos rotulados + dados da sessão, se a pergunta pede
         LLM-->>UI: resposta aos poucos (streaming)
         LLM-->>A: resposta completa
         A->>A: detecta a frase de recusa e extrai as citações
@@ -108,7 +121,8 @@ lento demais para o banco inteiro. Por isso ele só reordena os candidatos.
 No conjunto de desenvolvimento, o recall da busca subiu de 13/20 para 17/20.
 
 **Duas barreiras contra a alucinação.**
-1. *Limiar:* se nenhum trecho tem similaridade de pelo menos 0,85, o sistema
+1. *Limiar:* se nenhum trecho tem similaridade de pelo menos 0,85 (0,82 com o
+   modelo por API), o sistema
    recusa sem chamar a IA. O valor foi calibrado com 15 perguntas respondíveis e
    12 fora do escopo: não bloqueia nenhuma respondível.
 2. *Prompt:* a IA deve responder só com base nos trechos, citar o rótulo de cada
@@ -116,8 +130,10 @@ No conjunto de desenvolvimento, o recall da busca subiu de 13/20 para 17/20.
    de recusa, que o código detecta.
 
 **Prompt.** Em português, com o curso do aluno, os trechos precedidos do rótulo
-de citação `[Documento, Art. X, p. Y]` e cinco regras (só os trechos, recusa
-fixa, citar a fonte, não inventar números, até 150 palavras). Temperatura 0,
+de citação `[Documento, Art. X, p. Y]` e seis regras (só os trechos, recusa
+fixa, citar a fonte, não inventar números, até 150 palavras e responder exatamente
+o que foi perguntado). Para o aluno logado, mais duas regras sobre os dados do
+SUAP. Temperatura 0,
 para a mesma pergunta gerar sempre a mesma resposta.
 
 ## Casos de uso
@@ -133,12 +149,17 @@ flowchart LR
         UC4([Usar pergunta sugerida])
         UC5([Comparar com e sem RAG])
         UC6([Iniciar nova conversa])
+        UC11([Entrar com o SUAP ou aluno de demonstração])
+        UC12([Perguntar sobre a minha situação])
+        UC13([Fazer pergunta de seguimento])
         UC7([Indexar documentos])
         UC8([Calibrar limiar])
         UC9([Comparar configurações da busca])
         UC10([Avaliar com o gabarito])
     end
-    Aluno --- UC1 & UC2 & UC3 & UC4 & UC6
+    SUAPX(["SUAP, sistema externo"])
+    Aluno --- UC1 & UC2 & UC3 & UC4 & UC6 & UC11 & UC12 & UC13
+    SUAPX -.- UC11 & UC12
     Pesq --- UC5 & UC7 & UC8 & UC9 & UC10
     UC4 -. inclui .-> UC1
 ```
@@ -152,6 +173,7 @@ classDiagram
         CANDIDATOS, CANDIDATOS_PPC
         LIMIAR_SIMILARIDADE
         MODELO_LLM, MODELO_RERANKER
+        LLM_PROVEDOR, MODELOS_RESERVA, SUAP_HABILITADO
         SECOES_FORA_DO_ESCOPO
     }
     class ingest {
@@ -167,10 +189,18 @@ classDiagram
         cursos_disponiveis()
         rotulo_citacao(trecho)
     }
-    class answer {
-        responder(pergunta, curso, ao_receber) Resultado
-        responder_sem_rag(pergunta) Resultado
+    class llm {
         chamar_llm(prompt, mensagem)
+        pergunta_completa(pergunta, anteriores)
+    }
+    class suap {
+        entrar(usuario, senha)
+        carregar_aluno(token)
+        resumo(aluno, pergunta)
+    }
+    class answer {
+        responder(pergunta, curso, aluno, anteriores) Resultado
+        responder_sem_rag(pergunta) Resultado
         registrar(resultado)
     }
     class app {
@@ -183,23 +213,30 @@ classDiagram
         similaridade, relevancia, citacao
     }
     class Resultado {
-        pergunta, curso, modo, modelo
+        pergunta, pergunta_completa, curso, modo, modelo
         resposta, recusou, motivo_recusa
         fontes, citacoes, tempo_ms
     }
     app --> answer
     answer --> retrieve
+    answer --> llm
+    answer --> suap
+    app --> suap
     retrieve ..> Trecho
     answer ..> Resultado
     ingest --> config
     retrieve --> config
     answer --> config
+    llm --> config
 ```
 
 ## Avaliação
 
 ```mermaid
 flowchart LR
+    SR[perguntas_sem_resposta.csv<br/>perguntas sem resposta nas normas] --> AV2[avaliar_sem_resposta.py]
+    CP[perguntas_calendario_ppc.csv<br/>16 perguntas] --> AV
+    CV[conversas.csv<br/>12 conversas] --> AV3[avaliar_conversas.py]
     DEV[dev.csv<br/>20 perguntas] --> DB2[dev_busca.py<br/>escolhe a busca]
     CAL[15 respondíveis +<br/>12 fora do escopo] --> CL[calibrar_limiar.py<br/>escolhe o limiar]
     GAB[perguntas.csv<br/>47 perguntas, fechado antes] --> AV[avaliar.py]
@@ -222,7 +259,8 @@ foram usadas para ajustar o sistema.
 
 | Componente | Escolha | Por quê |
 | --- | --- | --- |
-| Modelo de linguagem | Qwen3 4B Instruct (Q4) via Ollama | Gratuito, roda em 6 GB de VRAM, bom em português |
+| Modelo de linguagem | Qwen3 4B Instruct (Q4) via Ollama; opcionalmente gpt-oss-120b pela Groq | Gratuito, roda em 6 GB de VRAM, bom em português; a API dá um modelo maior, com cota diária |
+| Dados do aluno | API oficial do SUAP | Faltas, notas, horários e avaliações do próprio aluno, com contas feitas em código |
 | Embeddings | intfloat/multilingual-e5-small | Multilíngue, leve, roda offline |
 | Reranker | BAAI/bge-reranker-v2-m3 | Multilíngue; melhor recall no conjunto de desenvolvimento |
 | Banco vetorial | ChromaDB | Local, embutido, sem servidor |

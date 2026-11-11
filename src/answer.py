@@ -33,7 +33,7 @@ DIAS_DA_SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira
 # API do SUAP entrega (ex.: pedidos de atividades complementares, requerimentos)
 ORIENTACAO_RECUSA_SUAP = ("Do SUAP, o assistente recebe as disciplinas do período (faltas, "
                           "notas, horário, sala, professores, aulas e materiais), as próximas "
-                          "avaliações, o histórico e as horas que faltam para concluir o curso. "
+                          "avaliações, os trabalhos das turmas virtuais, o histórico e as horas que faltam para concluir o curso. "
                           "Pedidos, requerimentos e outros dados você consulta direto no SUAP.")
 
 PROMPT_RAG = f"""Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
@@ -62,7 +62,12 @@ estão (não refaça contas), diga que vêm do boletim no SUAP e, se algum trech
 a regra que se aplica, cite-o com o rótulo.
 8. Nunca afirme datas, previsões ou conclusões sobre a situação do aluno que não estejam \
 escritas na "Situação do aluno". Se a pergunta pedir algo que não está lá, diga o que os \
-dados mostram e que o sistema não consegue calcular o resto."""
+dados mostram e que o sistema não consegue calcular o resto.
+9. Se a pergunta for sobre a situação do aluno (notas, faltas, avaliações, trabalhos, \
+horários, histórico), não use a frase da regra 2: responda com o que a "Situação do aluno" \
+mostra. Você pode comparar e ordenar os números que estão lá (por exemplo, dizer em qual \
+disciplina a média é maior). Se o dado pedido não estiver lá, diga isso em uma frase e diga \
+o que os dados mostram."""
 
 PROMPT_SEM_RAG = """Você é o assistente acadêmico do IFPI (Instituto Federal do Piauí) e responde \
 dúvidas de alunos sobre as normas da instituição.
@@ -155,18 +160,25 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         resposta, motivo = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA}", "limiar"
     else:
         contexto = "\n\n".join(f"{t['citacao']}\n{t['texto']}" for t in trechos)
-        situacao = f"Situação do aluno:\n{suap.resumo(aluno, pergunta)}\n\n" if aluno else ""
+        # A situação do aluno só entra nas perguntas sobre ela: numa pergunta geral
+        # ("posso trancar no primeiro período?"), o modelo aplicava os dados do SUAP
+        # sem necessidade e tirava conclusões erradas sobre o aluno
+        situacao = f"Situação do aluno:\n{suap.resumo(aluno, pergunta)}\n\n" if pessoal else ""
         mensagem = (f"Trechos dos documentos:\n\n{contexto}\n\n{situacao}"
                     f"Data de hoje: {datetime.now():%d/%m/%Y}, "
                     f"{DIAS_DA_SEMANA[datetime.now().weekday()]} (para saber o que já "
                     f"passou e o que ainda vem)\n"
                     f"Curso do aluno: {curso or 'não informado'}\n"
                     f"Pergunta do aluno: {pergunta}")
-        resposta = chamar_llm(PROMPT_RAG_ALUNO if aluno else PROMPT_RAG, mensagem, ao_receber)
-        if aluno:
+        resposta = chamar_llm(PROMPT_RAG_ALUNO if pessoal else PROMPT_RAG, mensagem, ao_receber)
+        if pessoal:
             resposta = corrigir_rotulos(resposta, trechos)
         # Segunda barreira: o próprio LLM disse que os trechos não bastam
         motivo = "llm" if FRASE_RECUSA in resposta else None
+        if motivo and pessoal and len(resposta.replace(FRASE_RECUSA, "").strip()) > 40:
+            # Pergunta pessoal: a IA disse que as normas não tratam do assunto, mas
+            # respondeu com os dados do SUAP; fica a resposta, sem a frase de recusa
+            resposta, motivo = resposta.replace(FRASE_RECUSA, "").strip(), None
         if motivo:
             resposta = f"{FRASE_RECUSA} {ORIENTACAO_RECUSA_SUAP if pessoal else ORIENTACAO_RECUSA}"
 
@@ -186,7 +198,7 @@ def responder(pergunta, salvar_log=True, ao_receber=None, curso=None, aluno=None
         "chunks_recuperados": [{"id": t["id"], "similaridade": t["similaridade"]}
                                for t in trechos],
         "tempo_ms": round((time.perf_counter() - inicio) * 1000),
-        "usou_suap": aluno is not None,
+        "usou_suap": pessoal,
     }
     if salvar_log:
         # LGPD: a resposta pode ter faltas e notas do aluno; fica fora do log
