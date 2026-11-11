@@ -150,14 +150,14 @@ def arquitetura():
 
 # --------------------------------------------------------------------------- casos de uso
 def casos_de_uso():
-    d = Svg(1340, 940, "O aluno conversa e consulta o SUAP; indexação e avaliação ficam com o mantenedor")
-    d.bruto(f'<rect x="265" y="110" width="815" height="790" rx="18" fill="none" stroke="{LINHA}" stroke-width="2.4"/>')
-    d.texto(294, 148, "Assistente Acadêmico IFPI", 19, 700, SUAVE, "start")
+    d = Svg(900, 1030, "O aluno é o único usuário do sistema")
+    d.bruto(f'<rect x="300" y="100" width="560" height="900" rx="18" fill="none" stroke="{LINHA}" stroke-width="2.4"/>')
+    d.texto(328, 138, "Assistente Acadêmico IFPI", 19, 700, SUAVE, "start")
 
-    def caso(cx, cy, t, destaque=False, w=370):
+    def caso(cx, cy, t, destaque=False, w=400):
         borda = DESTAQUE if destaque else LINHA
         fundo = DESTAQUE_FUNDO if destaque else FUNDO
-        d.bruto(f'<ellipse cx="{cx}" cy="{cy}" rx="{w / 2}" ry="40" fill="{fundo}" '
+        d.bruto(f'<ellipse cx="{cx}" cy="{cy}" rx="{w / 2}" ry="38" fill="{fundo}" '
                 f'stroke="{borda}" stroke-width="{3 if destaque else 2}"/>')
         d.texto(cx, cy + 6, t, 18, 700 if destaque else 400)
 
@@ -169,34 +169,22 @@ def casos_de_uso():
         d.linha(cx, cy + 18, cx + 24, cy + 58, largura=3)
         d.texto(cx, cy + 92, nome, 20, 700)
 
-    esq = [("Fazer pergunta", True), ("Usar pergunta sugerida", False), ("Escolher curso", False),
-           ("Ver fontes e trechos", False), ("Entrar com o SUAP (ou demonstração)", False),
-           ("Perguntar sobre a minha situação", False), ("Fazer pergunta de seguimento", False),
-           ("Iniciar nova conversa", False)]
-    ys = [225 + i * 88 for i in range(len(esq))]
-    for (t, dest), y in zip(esq, ys):
-        caso(480, y, t, dest, 380)
-    dir_ = ["Indexar documentos", "Calibrar limiar", "Escolher modelo e reranker",
-            "Avaliar com os gabaritos", "Comparar sem RAG"]
-    ysd = [225 + i * 88 for i in range(len(dir_))]
-    for t, y in zip(dir_, ysd):
-        caso(880, y, t, False, 330)
+    casos = [("Fazer pergunta", True), ("Usar pergunta sugerida", False), ("Escolher curso", False),
+             ("Ver fontes e trechos", False), ("Fazer pergunta de seguimento", False),
+             ("Iniciar nova conversa", False), ("Comparar com a resposta sem RAG", False),
+             ("Entrar com o SUAP (ou demonstração)", False),
+             ("Perguntar sobre a minha situação", False)]
+    ys = [205 + i * 95 for i in range(len(casos))]
+    for (t, dest), y in zip(casos, ys):
+        caso(580, y, t, dest)
 
-    ator(130, 520, "Aluno")
-    ator(1215, 450, "Mantenedor")
+    ator(150, 450, "Aluno")
     for y in ys:
-        d.linha(158, 520, 290, y, cor=LINHA, largura=1.6)
-    for y in ysd:
-        d.linha(1187, 450, 1045, y, cor=LINHA, largura=1.6)
-    # «inclui»
-    d.seta([(520, ys[1] - 40), (520, ys[0] + 40)], tracejada=True)
-    d.bruto(f'<text x="540" y="274" font-size="15" fill="{SUAVE}" stroke="#ffffff" stroke-width="5" paint-order="stroke" text-anchor="start">«inclui»</text>')
-    # SUAP (sistema externo)
-    d.bruto(f'<rect x="1135" y="685" width="170" height="70" rx="14" fill="{FUNDO}" stroke="{LINHA}" stroke-width="2.4"/>')
-    d.texto(1220, 716, "SUAP", 20, 700)
-    d.texto(1220, 740, "(sistema externo)", 15, 400, SUAVE)
-    d.seta([(1135, 720), (668, ys[4])], tracejada=True)
-    d.seta([(1135, 730), (668, ys[5])], tracejada=True)
+        d.linha(180, 450, 380, y, largura=1.6)
+    # «inclui»: a única seta do diagrama (o caso de uso de origem inclui o de destino)
+    d.seta([(620, ys[1] - 38), (620, ys[0] + 38)], tracejada=True)
+    d.bruto(f'<text x="640" y="{(ys[0] + ys[1]) // 2 + 5}" font-size="15" fill="{SUAVE}" stroke="#ffffff" '
+            f'stroke-width="5" paint-order="stroke" text-anchor="start">«inclui»</text>')
     salvar(d, "casos_de_uso")
 
 
@@ -248,7 +236,99 @@ def sequencia():
     salvar(d, "sequencia")
 
 
+# --------------------------------------------------------------------------- componentes
+def componentes():
+    d = Svg(1340, 920, "Tudo roda na máquina; só a IA por API e o SUAP ficam fora dela")
+    d.bruto(f'<rect x="20" y="80" width="940" height="800" rx="20" fill="{FAIXA}"/>')
+    d.texto(44, 114, "MÁQUINA LOCAL (notebook com GPU de 6 GB)", 19, 700, SUAVE, "start")
+    W = 270
+    d.caixa(50, 150, W, 86, "Interface", "Streamlit · app.py")
+    d.caixa(340, 150, W, 86, "Núcleo da resposta", "answer.py")
+    d.caixa(50, 300, W, 86, "Busca", "retrieve.py")
+    d.caixa(340, 300, W, 86, "Modelo de linguagem", "llm.py")
+    d.caixa(50, 450, W, 86, "ChromaDB", "chroma_db/ · 1.815 trechos")
+    d.caixa(340, 450, W, 86, "Ollama", "Qwen3 4B (padrão)")
+    d.caixa(630, 450, W, 86, "Dados do aluno", "suap.py · contas")
+    d.caixa(50, 600, W, 86, "Embeddings e reranker", "modelos/ · e5-small, bge")
+    d.caixa(340, 600, W, 86, "Ingestão (uma vez)", "ingest.py · data/pdfs")
+    d.caixa(630, 600, W, 86, "Log das interações", "logs/interacoes.jsonl")
+    d.caixa(340, 750, W, 86, "Avaliação e testes", "eval/ · tests/")
+    d.seta([(320, 193), (340, 193)])
+    d.seta([(400, 236), (400, 266), (185, 266), (185, 300)])
+    d.seta([(475, 236), (475, 300)])
+    d.seta([(610, 193), (765, 193), (765, 450)])
+    d.seta([(610, 215), (920, 215), (920, 643), (900, 643)])
+    d.seta([(185, 386), (185, 450)])
+    d.seta([(80, 386), (80, 418), (36, 418), (36, 643), (50, 643)])
+    d.seta([(475, 386), (475, 450)])
+    d.seta([(340, 643), (332, 643), (332, 493), (320, 493)])
+    d.texto(1000, 114, "FORA DA MÁQUINA (internet)", 19, 700, SUAVE, "start")
+    d.caixa(1000, 300, 300, 86, "API de IA (opcional)", "Groq · gpt-oss-120b")
+    d.caixa(1000, 450, 300, 86, "API do SUAP", "suap.ifpi.edu.br/api")
+    d.seta([(610, 343), (1000, 343)], tracejada=True)
+    d.seta([(900, 493), (1000, 493)], tracejada=True)
+    d.texto(40, 905, "Tracejado: só com LLM_PROVEDOR=api (IA) e com o aluno conectado (SUAP). "
+            "O log não guarda respostas com dados do SUAP.", 15, 400, SUAVE, "start", "italic")
+    salvar(d, "componentes")
+
+
+# --------------------------------------------------------------------------- classes
+def classes():
+    d = Svg(1340, 860, "Módulos do sistema e os dados que passam entre eles")
+
+    def classe(x, y, w, nome, atributos, metodos):
+        h_nome, h_linha = 44, 24
+        h = h_nome + 12 + h_linha * len(atributos) + 12 + h_linha * len(metodos) + 8
+        d.bruto(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{FUNDO}" stroke="{LINHA}" stroke-width="2"/>')
+        d.texto(x + w / 2, y + 29, nome, 19, 700)
+        yy = y + h_nome
+        d.linha(x, yy, x + w, yy)
+        yy += 6
+        for a in atributos:
+            yy += h_linha
+            d.texto(x + 14, yy - 4, a, 15, 400, TEXTO, "start")
+        yy += 12
+        d.linha(x, yy - 6, x + w, yy - 6)
+        for m in metodos:
+            yy += h_linha
+            d.texto(x + 14, yy - 4, m, 15, 400, SUAVE, "start")
+        return (x, y, w, h)
+
+    app = classe(40, 90, 300, "app", ["historico, aluno (sessão)"],
+                 ["mostrar_resposta(resultado)", "conectar_suap()"])
+    ans = classe(470, 90, 400, "answer", ["FRASE_RECUSA, PROMPT_RAG"],
+                 ["responder(pergunta, curso, aluno, anteriores)", "responder_sem_rag(pergunta)",
+                  "corrigir_rotulos(resposta, trechos)", "registrar(resultado)"])
+    llm = classe(980, 90, 320, "llm", ["LLM_PROVEDOR, MODELO_LLM"],
+                 ["chamar_llm(prompt, mensagem)", "pergunta_completa(...)"])
+    ret = classe(470, 400, 400, "retrieve", ["CANDIDATOS, TOP_K, TOP_K_PPC"],
+                 ["buscar(pergunta, curso) → Trecho[]", "reordenar(reranker, versões, trechos)",
+                  "rotulo_citacao(trecho)"])
+    sp = classe(980, 400, 320, "suap", ["PERFIS_DEMO"],
+                ["entrar(usuário, senha)", "carregar_aluno(token)", "resumo(aluno, pergunta)",
+                 "analisar(disciplina)", "previsao_conclusao(aluno)"])
+    ing = classe(40, 400, 300, "ingest", ["SECOES_FORA_DO_ESCOPO"],
+                 ["extrair_paginas(pdf)", "segmentar(linhas)", "processar_documento(...)"])
+    tr = classe(40, 650, 300, "«dado» Trecho", ["texto, documento, artigo", "página, curso, campus",
+                                                "similaridade, citação"], [])
+    rs = classe(470, 650, 400, "«dado» Resultado", ["pergunta, pergunta_completa, resposta",
+                                                    "recusou, motivo_recusa, fontes", "citações, tempo_ms, usou_suap"], [])
+    al = classe(980, 650, 320, "«dado» Aluno", ["curso, período, disciplinas", "turmas, avaliações, histórico"], [])
+    d.seta([(340, 140), (470, 140)])
+    d.seta([(870, 140), (980, 140)])
+    d.seta([(670, ans[1] + ans[3]), (670, 400)])
+    d.seta([(820, ans[1] + ans[3]), (820, 340), (1140, 340), (1140, 400)])
+    d.seta([(190, ing[1] + ing[3]), (190, 650)], tracejada=True)
+    d.seta([(520, ret[1] + ret[3]), (520, 610), (300, 610), (300, 650)], tracejada=True)
+    d.seta([(470, 260), (430, 260), (430, 630), (670, 630), (670, 650)], tracejada=True)
+    d.seta([(1140, sp[1] + sp[3]), (1140, 650)], tracejada=True)
+    d.texto(40, 845, "Seta cheia: chama. Tracejada: produz o dado.", 15, 400, SUAVE, "start", "italic")
+    salvar(d, "classes")
+
+
 if __name__ == "__main__":
     arquitetura()
     casos_de_uso()
     sequencia()
+    componentes()
+    classes()

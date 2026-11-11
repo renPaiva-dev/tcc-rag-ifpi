@@ -124,6 +124,19 @@ Os ajustes do sistema são feitos só com `eval/dev.csv` e com as perguntas da
 calibração. As perguntas de `eval/perguntas.csv` nunca são usadas para ajustar
 nada; senão o resultado deixa de valer.
 
+## Testes
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.txt   # ou: uv pip install pytest
+.venv/bin/python -m pytest tests
+```
+
+Os 66 testes cobrem as partes que não dependem do modelo de linguagem: contas do
+SUAP, leitura das respostas da API, correção das citações, limpeza dos PDFs e o
+fluxo de uma pergunta com a busca e o modelo falsos (as duas barreiras contra a
+alucinação). Rodam em segundos, sem GPU, sem banco e sem internet, e também no
+GitHub Actions a cada push. As decisões de arquitetura estão em [docs/adr/](docs/adr/README.md).
+
 ## Adicionar um documento ou curso
 
 1. Coloque o PDF em `data/pdfs/`.
@@ -176,7 +189,8 @@ eval/
   avaliar.py, avaliar_sem_resposta.py, avaliar_conversas.py, avaliar_suap.py,
   dev_busca.py, calibrar_limiar.py
   results/           planilhas das rodadas, julgadas
-docs/                arquitetura e requisitos
+tests/               testes automatizados (pytest)
+docs/                arquitetura, requisitos, decisões (adr/) e monografia
 ```
 
 ## Limitações conhecidas

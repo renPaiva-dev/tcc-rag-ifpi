@@ -138,29 +138,25 @@ para a mesma pergunta gerar sempre a mesma resposta.
 
 ## Casos de uso
 
+O único usuário é o aluno. Indexar documentos, calibrar o limiar e avaliar o
+sistema são scripts de linha de comando do desenvolvedor, e não casos de uso. O SUAP
+também não: é um serviço que o sistema consulta (ver Visão geral e Consulta).
+
 ```mermaid
 flowchart LR
     Aluno(["👤 Aluno"])
-    Pesq(["👤 Pesquisador / mantenedor"])
     subgraph Sistema
         UC1([Fazer pergunta])
         UC2([Escolher curso])
         UC3([Ver fontes e trechos])
         UC4([Usar pergunta sugerida])
-        UC5([Comparar com e sem RAG])
+        UC5([Comparar com a resposta sem RAG])
         UC6([Iniciar nova conversa])
         UC11([Entrar com o SUAP ou aluno de demonstração])
         UC12([Perguntar sobre a minha situação])
         UC13([Fazer pergunta de seguimento])
-        UC7([Indexar documentos])
-        UC8([Calibrar limiar])
-        UC9([Comparar configurações da busca])
-        UC10([Avaliar com o gabarito])
     end
-    SUAPX(["SUAP, sistema externo"])
-    Aluno --- UC1 & UC2 & UC3 & UC4 & UC6 & UC11 & UC12 & UC13
-    SUAPX -.- UC11 & UC12
-    Pesq --- UC5 & UC7 & UC8 & UC9 & UC10
+    Aluno --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC11 & UC12 & UC13
     UC4 -. inclui .-> UC1
 ```
 

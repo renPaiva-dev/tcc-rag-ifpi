@@ -80,6 +80,8 @@ function figura(arquivo, titulo, fonte = "Elaborado pelo autor (2026).", largura
   nFig += 1;
   figuras.push({ n: nFig, titulo });
   const [w, h] = dimensoesPng(arquivo);
+  // Capturas de tela ficam menores que os diagramas: o texto delas é grande
+  if (fonte.startsWith("Captura de tela")) larguraCm = Math.min(larguraCm, 12);
   let largura = larguraCm / 2.54 * 96;
   let altura = largura * h / w;
   const maxAlt = 17 / 2.54 * 96;
@@ -155,9 +157,8 @@ const TITULOS_TABELAS = [
   "Recursos da API do SUAP utilizados",
   "Configurações da busca no conjunto de desenvolvimento",
   "Resultados gerais das três configurações",
-  "Tentativas de melhorar a busca",
-  "Erros encontrados no uso e correções",
   "Modelo local e modelo por API nas 47 perguntas",
+  "Erros encontrados no uso e correções",
   "Avaliação das perguntas sobre a situação do aluno",
   "Perguntas sem resposta nas normas, sem e com a regra 6",
   "Calendário e PPC nas três configurações",
@@ -311,6 +312,13 @@ function blocos(linhas, contexto = {}) {
         "Resposta com dados do SUAP no modo de demonstração (aluno fictício)",
         "Captura de tela do sistema, elaborada pelo autor (2026)."));
       for (const [arq, titulo] of FIGURAS_SUAP) out.push(...figura(path.join(RAIZ, arq), titulo, FONTE_CAPTURA));
+    }
+    // Diagramas de componentes e de classes, depois do parágrafo sobre eles (Modelagem, 4.5)
+    if (partes[0].startsWith("**Componentes, módulos e testes.**")) {
+      out.push(...figura(path.join(RAIZ, "docs/monografia/figuras/componentes.png"),
+        "Diagrama de componentes e implantação"));
+      out.push(...figura(path.join(RAIZ, "docs/monografia/figuras/classes.png"),
+        "Diagrama de classes dos módulos"));
     }
     // Figura da memória de conversa, depois do primeiro parágrafo da seção 4.10
     if (partes[0].startsWith("Até aqui cada pergunta")) {

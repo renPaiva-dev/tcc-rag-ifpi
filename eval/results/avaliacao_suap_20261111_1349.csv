@@ -1,0 +1,41 @@
+perfil,pergunta,esperado,regra_esperada,numero_certo,cita_regra,recusou,tempo_ms,resposta
+Aluna regular,Quantas faltas ainda posso ter em Banco de Dados II?,\b7 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,n,n,12831,"Conforme o boletim no SUAP, você já tem 8 faltas em Banco de Dados II. O limite permitido (25 % da carga horária de 60 h) é 15 faltas. Assim, ainda pode acumular até 7 faltas sem ser reprovado por frequência."
+Aluna regular,Quantas vezes ainda posso faltar em Programação Orientada a Objetos?,\b10 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",n,n,n,23781,Você ainda pode faltar 10 vezes em **Programação Orientada a Objetos** antes de ser reprovado por falta.
+Aluna regular,Vou precisar fazer exame final em Programação Orientada a Objetos? Quanto preciso tirar?,"5,5","Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,31436,"Sim, você precisará fazer o Exame Final em **Programação Orientada a Objetos**, porque sua média semestral é 6,5 (entre 4,0 e 7,0) e sua frequência está acima de 75 % (faltou 10 aulas, ainda pode ter até 10 aulas sem reprovar).  
+
+Pela regra de cálculo da média final (Art. 115, § 1 da RN 253/2025), a Média Final será:
+
+\
+
+Para ser aprovado, a MF deve ser ≥ 6,0 (Art. 115, § 2). Assim:
+
+\
+
+Portanto, basta tirar **pelo menos 5,5** no Exame Final para ser aprovado.  
+
+[Organização Didática (RN 253/2025), Art. 115, p. 27]  
+[Organização Didática (RN 253/2025), Art. 115, p. 27]"
+Aluna regular,Já estou aprovada em Redes de Computadores?,aprovad,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,27900,"Sim, pelos dados do seu boletim você já cumpre os requisitos para ser considerada aprovada em **Redes de Computadores**: a média semestral é 9,0 (≥ 7,0) e a frequência está acima de 75 % (2 faltas de 60 h, limite 15). Conforme o regulamento, isso caracteriza aprovação por média [Organização Didática (RN 253/2025), Art. 114, p. 27]. No entanto, o SUAP ainda registra a situação como “Cursando”. Quando o sistema for atualizado, a situação deverá mudar para “Aprovado”."
+Aluna regular,Quantas horas complementares ainda me faltam?,\b36\b,,s,,n,37882,"Você ainda precisa cumprir **36 horas** de atividades complementares para atingir as 100 horas exigidas pelo curso. Essa informação está no seu boletim do SUAP, que indica que você já completou 64 horas e ainda tem 36 horas pendentes."
+Aluna regular,Preciso fazer exame final de Banco de Dados II?,\bn[ãa]o\b,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,27087,"Não. Sua média semestral em Banco de Dados II é 7,8, que é igual ou superior a 7,0, e sua frequência está dentro do limite (8 faltas ≤ 15). Conforme a norma, quem tem média semestral ≥ 7,0 e frequência ≥ 75 % é aprovado diretamente, não precisando de exame final[Organização Didática (RN 253/2025), Art. 114, p. 27]. O exame final só é exigido quando a média está entre 4,0 e 7,0 com frequência mínima, o que não é o seu caso[Organização Didática (RN 253/2025), Art. 115, p. 27]. Portanto, no SUAP sua situação permanece “Cursando” e você já está aprovado nessa disciplina."
+Aluno em risco,Quantas faltas ainda posso ter em Banco de Dados I?,\b1 falta\b,"Organização Didática (RN 253/2025), Art. 114, p. 27",n,s,n,29472,"Você ainda pode faltar **1 vez** em Banco de Dados I antes de ultrapassar o limite de 25 % da carga horária (15 faltas) e ser reprovado por frequência. 
+
+A regra de aprovação por frequência exige frequência ≥ 75 % da carga horária da disciplina. [Organização Didática (RN 253/2025), Art. 114, p. 27]"
+Aluno em risco,Quanto preciso tirar no exame final de Banco de Dados I?,"6,5","Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,22835,"Para o Banco de Dados I a sua média semestral (MS) é 5,5. O regulamento estabelece que a média final (MF) será:
+
+\
+
+e que, para aprovação, MF deve ser ≥ 6,0[Organização Didática (RN 253/2025), Art. 115, p. 27].  
+
+Então:
+
+\
+
+Portanto, você precisa tirar **pelo menos 6,5** no exame final de Banco de Dados I."
+Aluno em risco,Ainda posso fazer o exame final de Estrutura de Dados?,\bn[ãa]o\b,"Organização Didática (RN 253/2025), Art. 115, p. 27",s,s,n,25609,"Não. Como a sua média semestral em **Estrutura de Dados** foi 3,5, que é inferior a 4,0, a norma indica que o discente é considerado reprovado e **não tem direito ao Exame Final**[Organização Didática (RN 253/2025), Art. 115, p. 27]. Além disso, você já ultrapassou o limite de faltas (21 faltas > 20), sendo reprovado por frequência. Portanto, não há possibilidade de realizar o exame final dessa disciplina."
+Aluno em risco,Vou passar em Sistemas Operacionais?,reprovad,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,25844,"Não. Em Sistemas Operacionais você está abaixo dos requisitos de aprovação: a frequência está menor que 75 % (16 faltas > 25 % da carga horária) e a média semestral é 2,5, inferior a 4,0. Conforme o Art. 114, a aprovação exige média ≥ 7,0 **e** frequência ≥ 75 % da carga horária; e o Art. 115 estabelece que média semestral < 4,0 resulta em reprovação sem direito a exame final. No SUAP a situação da disciplina continua “Cursando”, mas, pelos critérios normativos, você está reprovado tanto por falta quanto por nota. [Organização Didática (RN 253/2025), Art. 114, p. 27] [Organização Didática (RN 253/2025), Art. 115, p. 27]"
+Aluno em risco,Quantas faltas ainda posso ter em Programação Web I?,\b14 faltas,"Organização Didática (RN 253/2025), Art. 114, p. 27",s,s,n,31948,"Você ainda pode faltar 14 vezes em **Programação Web I**. A disciplina tem 80 h/a; para ser aprovado a frequência deve ser ≥ 75 % da carga horária, ou seja, o limite de faltas é 25 % × 80 h = 20 faltas. No seu boletim do SUAP constam 6 faltas já registradas, portanto ainda restam 20 – 6 = 14 faltas antes de ultrapassar o limite.  
+
+[Organização Didática (RN 253/2025), Art. 114, p. 27]  
+"
+Aluno em risco,Quantas horas complementares ainda me faltam?,\b80\b,,s,,n,36822,"Ainda faltam **80 horas** de atividades complementares para você completar as 100 horas exigidas pelo curso. Essa informação vem do seu boletim no SUAP, que indica que você já cumpriu 20 horas e ainda tem 80 horas pendentes. O PPC do curso estabelece que as atividades complementares totalizam 100 horas obrigatórias[PPC do Curso de Análise e Desenvolvimento de Sistemas (Resolução 70/2022), p. 31]."
