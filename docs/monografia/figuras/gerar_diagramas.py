@@ -1,20 +1,27 @@
 """
-Gera os três diagramas da monografia (arquitetura, casos de uso e sequência)
-como SVG e os converte em PNG com o Chrome (modo headless).
+Gera os diagramas da monografia no estilo do diagrama de arquitetura feito no
+diagrams.net (fundo escuro quadriculado, caixas de borda clara e cantos
+arredondados, setas finas): casos de uso, sequência, componentes e classes.
+
+A arquitetura é a imagem feita no diagrams.net (arquitetura_drawio.png); aqui
+ela só é recortada e perde a linha tracejada de quebra de página do editor.
 
 Uso: python docs/monografia/figuras/gerar_diagramas.py
 """
 
+import math
 import subprocess
 import tempfile
 from pathlib import Path
 
+from PIL import Image
+
 PASTA = Path(__file__).resolve().parent
 CHROME = "/usr/bin/google-chrome"
+ESCALA = 2  # PNG com o dobro da resolução, para a impressão
 
-LINHA, FUNDO, TEXTO, SUAVE, DESTAQUE, DESTAQUE_FUNDO = (
-    "#c9c7ba", "#ffffff", "#1f1e1b", "#5f5d55", "#2a6fdb", "#dbe6f4")
-FAIXA = "#ececea"
+FUNDO, GRADE_FINA, GRADE_GROSSA = "#161616", "#1a1a1a", "#2c2c2c"
+CAIXA, BORDA, TEXTO, SUAVE = "#121212", "#e6e6e6", "#f2f2f2", "#a8a8a8"
 FONTE = "Helvetica, Arial, 'Liberation Sans', sans-serif"
 
 
@@ -23,61 +30,66 @@ def esc(t):
 
 
 class Svg:
-    def __init__(self, w, h, titulo):
+    def __init__(self, w, h):
         self.w, self.h, self.p = w, h, []
-        self.texto(40, 42, titulo, 26, peso=700, ancora="start")
 
-    def texto(self, x, y, t, tam=18, peso=400, cor=TEXTO, ancora="middle", estilo="normal"):
+    def texto(self, x, y, t, tam=11, cor=TEXTO, ancora="middle", peso=400, estilo="normal"):
         self.p.append(f'<text x="{x}" y="{y}" font-size="{tam}" font-weight="{peso}" '
                       f'fill="{cor}" text-anchor="{ancora}" font-style="{estilo}">{esc(t)}</text>')
 
-    def caixa(self, x, y, w, h, titulo, sub="", destaque=False, raio=16, tam=20):
-        borda = DESTAQUE if destaque else LINHA
-        fundo = DESTAQUE_FUNDO if destaque else FUNDO
-        larg = 3 if destaque else 2
-        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{raio}" '
-                      f'fill="{fundo}" stroke="{borda}" stroke-width="{larg}"/>')
+    def linhas_centradas(self, cx, cy, linhas, tam=11, cor=TEXTO, peso=400):
+        topo = cy - (len(linhas) - 1) * (tam + 3) / 2 + tam * 0.35
+        for i, t in enumerate(linhas):
+            self.texto(cx, topo + i * (tam + 3), t, tam, cor, peso=peso)
+
+    def caixa(self, x, y, w, h, titulo, sub=""):
+        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{CAIXA}" '
+                      f'stroke="{BORDA}" stroke-width="1"/>')
         if sub:
-            self.texto(x + w / 2, y + h / 2 - 4, titulo, tam, 700)
-            self.texto(x + w / 2, y + h / 2 + 20, sub, 16, 400, SUAVE)
+            self.texto(x + w / 2, y + h / 2 - 2, titulo, 11)
+            self.texto(x + w / 2, y + h / 2 + 13, sub, 9.5, SUAVE)
         else:
-            self.texto(x + w / 2, y + h / 2 + 7, titulo, tam, 700)
+            self.linhas_centradas(x + w / 2, y + h / 2, titulo.split("\n"))
 
-    def faixa(self, x, y, w, h, titulo):
-        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="{FAIXA}"/>')
-        self.texto(x + 18, y + 34, titulo, 19, 700, SUAVE, "start")
+    def moldura(self, x, y, w, h, rotulo, tracejada=True):
+        trac = ' stroke-dasharray="5 4"' if tracejada else ""
+        self.p.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" '
+                      f'stroke="{SUAVE}" stroke-width="1"{trac}/>')
+        self.texto(x + 12, y + 20, rotulo, 12, ancora="start")
 
-    def losango(self, cx, cy, w, h, l1, l2=""):
-        pts = f"{cx},{cy - h / 2} {cx + w / 2},{cy} {cx},{cy + h / 2} {cx - w / 2},{cy}"
-        self.p.append(f'<polygon points="{pts}" fill="{FUNDO}" stroke="{LINHA}" stroke-width="2"/>')
-        if l2:
-            self.texto(cx, cy - 2, l1, 18)
-            self.texto(cx, cy + 20, l2, 18)
-        else:
-            self.texto(cx, cy + 6, l1, 18)
+    def elipse(self, cx, cy, rx, ry, t):
+        self.p.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{CAIXA}" '
+                      f'stroke="{BORDA}" stroke-width="1"/>')
+        self.linhas_centradas(cx, cy, t.split("\n"), 11)
 
-    def seta(self, pontos, tracejada=False, rotulo=None, rx=0, ry=0):
+    def linha(self, pontos, tracejada=False, ponta=None, cor=BORDA):
+        """ponta: None (associação), "cheia" (chamada) ou "aberta" (dependência/retorno)."""
         d = "M " + " L ".join(f"{x},{y}" for x, y in pontos)
-        trac = ' stroke-dasharray="7 6"' if tracejada else ""
-        self.p.append(f'<path d="{d}" fill="none" stroke="{LINHA}" stroke-width="2.4" '
-                      f'marker-end="url(#ponta)"{trac}/>')
-        if rotulo:
-            self.texto(pontos[-1][0] + rx, pontos[-1][1] + ry, rotulo, 17, 400, SUAVE)
-
-    def linha(self, x1, y1, x2, y2, tracejada=False, largura=2, cor=LINHA):
-        trac = ' stroke-dasharray="7 6"' if tracejada else ""
-        self.p.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{cor}" '
-                      f'stroke-width="{largura}"{trac}/>')
+        trac = ' stroke-dasharray="5 4"' if tracejada else ""
+        marca = f' marker-end="url(#{ponta})"' if ponta else ""
+        self.p.append(f'<path d="{d}" fill="none" stroke="{cor}" stroke-width="1"{trac}{marca}/>')
 
     def bruto(self, trecho):
         self.p.append(trecho)
 
     def svg(self):
-        defs = (f'<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="9" refY="5" '
-                f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{LINHA}"/></marker></defs>')
+        defs = (
+            f'<defs>'
+            f'<pattern id="fina" width="7" height="7" patternUnits="userSpaceOnUse">'
+            f'<path d="M7,0 L0,0 0,7" fill="none" stroke="{GRADE_FINA}" stroke-width="1"/></pattern>'
+            f'<pattern id="grade" width="28" height="28" patternUnits="userSpaceOnUse">'
+            f'<rect width="28" height="28" fill="url(#fina)"/>'
+            f'<path d="M28,0 L0,0 0,28" fill="none" stroke="{GRADE_GROSSA}" stroke-width="1"/></pattern>'
+            f'<marker id="cheia" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" '
+            f'markerUnits="userSpaceOnUse"><path d="M0,0.5 L8,4 L0,7.5 z" fill="{BORDA}"/></marker>'
+            f'<marker id="aberta" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" '
+            f'markerUnits="userSpaceOnUse"><path d="M0,0.5 L9,5 L0,9.5" fill="none" '
+            f'stroke="{BORDA}" stroke-width="1"/></marker>'
+            f'</defs>')
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-                f'viewBox="0 0 {self.w} {self.h}" font-family="{FONTE}">'
-                f'<rect width="100%" height="100%" fill="#ffffff"/>{defs}{"".join(self.p)}</svg>')
+                f'viewBox="0 0 {self.w} {self.h}" font-family="{FONTE}">{defs}'
+                f'<rect width="100%" height="100%" fill="{FUNDO}"/>'
+                f'<rect width="100%" height="100%" fill="url(#grade)"/>{"".join(self.p)}</svg>')
 
 
 def salvar(diagrama, nome):
@@ -86,243 +98,311 @@ def salvar(diagrama, nome):
         arq.write_text(diagrama.svg(), encoding="utf-8")
         destino = PASTA / f"{nome}.png"
         subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu",
-                        "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--hide-scrollbars", f"--force-device-scale-factor={ESCALA}",
                         f"--window-size={diagrama.w},{diagrama.h}",
                         f"--screenshot={destino}", f"file://{arq}"],
                        check=True, capture_output=True)
     print("ok", destino.name)
 
 
+def borda_elipse(cx, cy, rx, ry, x, y):
+    """Ponto da borda da elipse na direção de (x, y)."""
+    a = math.atan2((y - cy) / ry, (x - cx) / rx)
+    return cx + rx * math.cos(a), cy + ry * math.sin(a)
+
+
 # --------------------------------------------------------------------------- arquitetura
 def arquitetura():
-    d = Svg(1340, 1180, "Só chega ao aluno uma resposta apoiada nas fontes; o resto vira recusa")
-    # Ingestão
-    d.faixa(28, 85, 1286, 185, "INGESTÃO (uma vez por versão dos documentos)")
-    xs = [52, 371, 690, 1009]
-    caixas = [("17 PDFs oficiais", "+ catálogo de cursos"), ("Extração e limpeza", "ligaduras, tabelas, rodapés"),
-              ("Trechos", "por artigo; curso nos PPCs"), ("Embeddings", "multilingual-e5-small")]
-    for x, (t, s) in zip(xs, caixas):
-        d.caixa(x, 130, 266, 86, t, s)
-    for x in xs[:3]:
-        d.seta([(x + 266, 173), (x + 319, 173)])
-    d.caixa(1009, 300, 266, 86, "ChromaDB", "1.815 trechos")
-    d.seta([(1142, 216), (1142, 300)])
-
-    # Consulta
-    d.faixa(28, 420, 1286, 740, "CONSULTA (a cada pergunta)")
-    # Entradas do aluno
-    d.caixa(52, 470, 266, 86, "Pergunta", "+ curso escolhido")
-    d.caixa(371, 470, 266, 86, "Memória de conversa", "reescreve o seguimento")
-    d.caixa(690, 470, 266, 86, "Busca vetorial", "20 gerais + 10 do PPC")
-    d.caixa(1009, 470, 266, 86, "Reranker", "fica 4 + 2 trechos")
-    d.seta([(318, 513), (371, 513)])
-    d.seta([(637, 513), (690, 513)])
-    d.seta([(956, 513), (1009, 513)])
-    d.seta([(1142, 386), (1142, 440), (823, 440), (823, 470)])
-
-    # Similaridade
-    d.seta([(1142, 556), (1142, 595)])
-    d.losango(1142, 660, 300, 130, "Similaridade", "≥ limiar?")
-    d.texto(985, 704, "0,85 local · 0,82 API", 15, 400, SUAVE, "end")
-
-    # SUAP (dados da sessão do login)
-    d.caixa(52, 610, 266, 96, "SUAP do aluno", "dados da sessão (login)")
-    d.caixa(371, 610, 266, 96, "Contas em código", "faltas, notas, horários")
-    d.seta([(318, 658), (371, 658)])
-    d.seta([(504, 706), (504, 752), (1230, 752), (1230, 790)], tracejada=True)
-
-    # Modelo de linguagem e verificação
-    d.caixa(1009, 790, 266, 96, "Modelo de linguagem", "Qwen3 4B local ou API")
-    d.seta([(1142, 725), (1142, 790)], rotulo="sim", rx=26, ry=-14)
-    d.losango(823, 838, 250, 120, "Disse que", "não sabe?")
-    d.seta([(1009, 838), (948, 838)])
-    d.caixa(371, 790, 266, 96, "Resposta", "com citações", destaque=True)
-    d.seta([(698, 838), (637, 838)], rotulo="não", rx=30, ry=-12)
-    d.caixa(1009, 980, 266, 96, "Recusa fixa", "orienta a Coordenação")
-    d.seta([(823, 898), (823, 1028), (1009, 1028)])
-    d.texto(845, 940, "sim", 17, 400, SUAVE, "start")
-    d.seta([(1292, 660), (1300, 660), (1300, 1028), (1275, 1028)])
-    d.texto(1288, 690, "não", 17, 400, SUAVE, "end")
-    d.texto(40, 1150, "Linha tracejada: os dados do SUAP vão ao prompt só quando a pergunta é sobre a situação do aluno.",
-            15, 400, SUAVE, "start", "italic")
-    salvar(d, "arquitetura")
+    """Recorta a imagem do diagrams.net e apaga a quebra de página do editor (x = 601)."""
+    im = Image.open(PASTA / "arquitetura_drawio.png").convert("RGB")
+    px = im.load()
+    for y in range(im.height):
+        # só onde a linha passa no fundo; onde cruza texto ou borda, fica como está
+        if max(px[600, y]) < 60 and max(px[602, y]) < 60:
+            px[601, y] = px[600, y]
+    im.crop((78, 56, 706, 616)).save(PASTA / "arquitetura.png")
+    print("ok arquitetura.png")
 
 
 # --------------------------------------------------------------------------- casos de uso
 def casos_de_uso():
-    d = Svg(900, 1030, "O aluno é o único usuário do sistema")
-    d.bruto(f'<rect x="300" y="100" width="560" height="900" rx="18" fill="none" stroke="{LINHA}" stroke-width="2.4"/>')
-    d.texto(328, 138, "Assistente Acadêmico IFPI", 19, 700, SUAVE, "start")
+    d = Svg(860, 600)
+    d.moldura(180, 16, 664, 568, "ASSISTENTE ACADÊMICO IFPI", tracejada=False)
 
-    def caso(cx, cy, t, destaque=False, w=400):
-        borda = DESTAQUE if destaque else LINHA
-        fundo = DESTAQUE_FUNDO if destaque else FUNDO
-        d.bruto(f'<ellipse cx="{cx}" cy="{cy}" rx="{w / 2}" ry="38" fill="{fundo}" '
-                f'stroke="{borda}" stroke-width="{3 if destaque else 2}"/>')
-        d.texto(cx, cy + 6, t, 18, 700 if destaque else 400)
+    # Ator
+    ax, ay = 78, 280
+    d.bruto(f'<circle cx="{ax}" cy="{ay - 40}" r="11" fill="none" stroke="{BORDA}"/>')
+    d.linha([(ax, ay - 29), (ax, ay + 6)])
+    d.linha([(ax - 20, ay - 16), (ax + 20, ay - 16)])
+    d.linha([(ax, ay + 6), (ax - 16, ay + 32)])
+    d.linha([(ax, ay + 6), (ax + 16, ay + 32)])
+    d.texto(ax, ay + 52, "ALUNO", 12)
 
-    def ator(cx, cy, nome):
-        d.bruto(f'<circle cx="{cx}" cy="{cy - 52}" r="17" fill="none" stroke="{LINHA}" stroke-width="3"/>')
-        d.linha(cx, cy - 35, cx, cy + 18, largura=3)
-        d.linha(cx - 28, cy - 14, cx + 28, cy - 14, largura=3)
-        d.linha(cx, cy + 18, cx - 24, cy + 58, largura=3)
-        d.linha(cx, cy + 18, cx + 24, cy + 58, largura=3)
-        d.texto(cx, cy + 92, nome, 20, 700)
+    rx, ry = 118, 25
+    esquerda = {
+        "curso": (330, 70, "Escolher curso"),
+        "suap": (330, 155, "Entrar com o SUAP\n(ou aluno de demonstração)"),
+        "pergunta": (330, 280, "Fazer pergunta"),
+        "fontes": (330, 375, "Ver fontes e trechos"),
+        "nova": (330, 455, "Iniciar nova conversa"),
+        "sem_rag": (330, 535, "Comparar com a\nresposta sem RAG"),
+    }
+    for cx, cy, t in esquerda.values():
+        d.elipse(cx, cy, rx, ry, t)
+        d.linha([(ax + 22, ay - 8), (cx - rx, cy)])
 
-    casos = [("Fazer pergunta", True), ("Usar pergunta sugerida", False), ("Escolher curso", False),
-             ("Ver fontes e trechos", False), ("Fazer pergunta de seguimento", False),
-             ("Iniciar nova conversa", False), ("Comparar com a resposta sem RAG", False),
-             ("Entrar com o SUAP (ou demonstração)", False),
-             ("Perguntar sobre a minha situação", False)]
-    ys = [205 + i * 95 for i in range(len(casos))]
-    for (t, dest), y in zip(casos, ys):
-        caso(580, y, t, dest)
-
-    ator(150, 450, "Aluno")
-    for y in ys:
-        d.linha(180, 450, 380, y, largura=1.6)
-    # «inclui»: a única seta do diagrama (o caso de uso de origem inclui o de destino)
-    d.seta([(620, ys[1] - 38), (620, ys[0] + 38)], tracejada=True)
-    d.bruto(f'<text x="640" y="{(ys[0] + ys[1]) // 2 + 5}" font-size="15" fill="{SUAVE}" stroke="#ffffff" '
-            f'stroke-width="5" paint-order="stroke" text-anchor="start">«inclui»</text>')
+    direita = {
+        "sugerida": (680, 95, "Usar pergunta sugerida", "extend"),
+        "seguimento": (680, 185, "Fazer pergunta\nde seguimento", "extend"),
+        "situacao": (680, 280, "Perguntar sobre a\nminha situação", "extend"),
+        "busca": (680, 395, "Buscar nas normas\ne no PPC do curso", "include"),
+    }
+    pcx, pcy, _ = esquerda["pergunta"]
+    for cx, cy, t, tipo in direita.values():
+        d.elipse(cx, cy, 130, ry, t)
+        ponto_dir = borda_elipse(cx, cy, 130, ry, pcx, pcy)
+        ponto_perg = borda_elipse(pcx, pcy, rx, ry, cx, cy)
+        # «extend»: do caso que estende para o caso base; «include»: do base para o incluído
+        pontos = [ponto_dir, ponto_perg] if tipo == "extend" else [ponto_perg, ponto_dir]
+        d.linha(pontos, tracejada=True, ponta="aberta")
+        mx, my = (ponto_dir[0] + ponto_perg[0]) / 2, (ponto_dir[1] + ponto_perg[1]) / 2
+        d.bruto(f'<rect x="{mx - 26}" y="{my - 8}" width="52" height="14" fill="{FUNDO}"/>')
+        d.texto(mx, my + 3, f"«{tipo}»", 10, SUAVE)
+    sx, sy, _, _ = direita["situacao"]
+    d.texto(sx, sy + 40, "condição: aluno conectado ao SUAP", 9.5, SUAVE, estilo="italic")
     salvar(d, "casos_de_uso")
 
 
 # --------------------------------------------------------------------------- sequência
 def sequencia():
-    d = Svg(1480, 1340, "Memória, busca e limiar acontecem antes de o modelo ser chamado")
-    atores = ["Aluno", "Interface", "answer.py", "llm.py", "retrieve.py", "ChromaDB", "Reranker", "SUAP", "Modelo"]
-    x0, dx = 100, 160
-    xs = {a: x0 + i * dx for i, a in enumerate(atores)}
-    for a, x in xs.items():
-        d.bruto(f'<rect x="{x - 66}" y="72" width="132" height="58" rx="14" fill="{FUNDO}" stroke="{LINHA}" stroke-width="2"/>')
-        d.texto(x, 108, a, 18, 700)
-        d.linha(x, 130, x, 1310, tracejada=True, largura=1.6)
-    y = [150]
+    nomes = ["ALUNO", "INTERFACE\napp.py", "answer.py", "llm.py", "MODELO\nQwen3 / API",
+             "retrieve.py", "CHROMADB", "RERANKER", "suap.py", "API DO SUAP"]
+    passo_x, x0 = 96, 56
+    xs = {n.split("\n")[0]: x0 + i * passo_x for i, n in enumerate(nomes)}
+    A, I, R, L, M = xs["ALUNO"], xs["INTERFACE"], xs["answer.py"], xs["llm.py"], xs["MODELO"]
+    B, C, K, S, P = xs["retrieve.py"], xs["CHROMADB"], xs["RERANKER"], xs["suap.py"], xs["API DO SUAP"]
+    w = x0 * 2 + passo_x * (len(nomes) - 1)
+    d = Svg(w, 1060)
+    fim = 1045
+    for n in nomes:
+        x = xs[n.split("\n")[0]]
+        d.linha([(x, 54), (x, fim)], tracejada=True, cor="#6a6a6a")
+        d.caixa(x - 44, 14, 88, 40, n)
 
-    def msg(de, para, t, tracejada=False, passo=52):
+    y = [78]
+
+    def msg(de, para, t, retorno=False, passo=26):
+        yy = y[0]
+        if de == para:  # mensagem para si mesmo
+            d.linha([(de, yy), (de + 26, yy), (de + 26, yy + 12), (de + 3, yy + 12)], ponta="cheia")
+            d.texto(de + 32, yy + 9, t, 9.5, ancora="start")
+            y[0] += passo + 8
+            return
+        fim_x = para - 3 if para > de else para + 3
+        d.linha([(de, yy), (fim_x, yy)], tracejada=retorno, ponta="aberta" if retorno else "cheia")
+        d.texto((de + para) / 2, yy - 5, t, 9.5)
         y[0] += passo
-        a, b = xs[de], xs[para]
-        d.seta([(a, y[0]), (b - (8 if b > a else -8), y[0])], tracejada=tracejada)
-        d.texto((a + b) / 2, y[0] - 9, t, 16)
 
-    msg("Aluno", "Interface", "login no SUAP (uma vez)", passo=48)
-    msg("Interface", "SUAP", "matrícula e senha", passo=44)
-    msg("SUAP", "Interface", "dados do aluno (ficam só na sessão)", True, 44)
-    msg("Aluno", "Interface", "pergunta + curso", passo=56)
-    msg("Interface", "answer.py", "responder(pergunta, aluno, anteriores)")
-    msg("answer.py", "llm.py", "pergunta_completa()", passo=48)
-    msg("llm.py", "Modelo", "reescreve o seguimento", passo=48)
-    msg("llm.py", "answer.py", "pergunta completa", True, 48)
-    msg("answer.py", "retrieve.py", "buscar()")
-    msg("retrieve.py", "ChromaDB", "20 gerais + 10 do PPC", passo=48)
-    msg("ChromaDB", "retrieve.py", "candidatos", True, 48)
-    msg("retrieve.py", "Reranker", "reordenar", passo=48)
-    msg("Reranker", "retrieve.py", "4 + 2 trechos", True, 48)
-    msg("retrieve.py", "answer.py", "trechos", True, 48)
-    topo = y[0] + 34
-    d.bruto(f'<rect x="{xs["Interface"] - 40}" y="{topo}" width="{xs["Modelo"] - xs["Interface"] + 90}" height="238" rx="14" '
-            f'fill="#f3f3f1" stroke="{LINHA}" stroke-width="2"/>')
-    d.texto(xs["Modelo"] + 40, topo + 28, "[maior similaridade ≥ limiar]", 17, 700, SUAVE, "end")
-    y[0] = topo + 34
-    msg("answer.py", "Modelo", "prompt com regras + trechos rotulados + dados da sessão, se a pergunta pede", passo=34)
-    msg("Modelo", "Interface", "resposta aos poucos (streaming)", True, 52)
-    d.linha(xs["Interface"] - 40, y[0] + 28, xs["Modelo"] + 50, y[0] + 28, tracejada=True)
-    d.texto(xs["Modelo"] + 40, y[0] + 52, "[senão]", 17, 700, SUAVE, "end")
-    msg("answer.py", "Interface", "recusa fixa", True, 70)
-    y[0] += 40
-    msg("answer.py", "Interface", "resposta + fontes + pergunta completa", True, 64)
-    msg("Interface", "Aluno", "citações numeradas e «Entendi como…»", True, 52)
+    def fragmento(x1, x2, y_ini, y_fim, op, guarda):
+        d.bruto(f'<rect x="{x1}" y="{y_ini}" width="{x2 - x1}" height="{y_fim - y_ini}" fill="none" '
+                f'stroke="{SUAVE}" stroke-width="1"/>')
+        d.bruto(f'<path d="M{x1},{y_ini + 16} L{x1 + 30},{y_ini + 16} L{x1 + 36},{y_ini + 10} '
+                f'L{x1 + 36},{y_ini}" fill="none" stroke="{SUAVE}" stroke-width="1"/>')
+        d.texto(x1 + 5, y_ini + 12, op, 10, ancora="start", peso=700)
+        d.texto(x1 + 42, y_ini + 12, guarda, 9.5, SUAVE, ancora="start")
+
+    # Login (uma vez por sessão)
+    ini = y[0]
+    y[0] += 26
+    msg(A, I, "matrícula e senha")
+    msg(I, S, "entrar(); carregar_aluno()")
+    msg(S, P, "token; dados, turmas, avaliações")
+    msg(P, S, "JSON", retorno=True)
+    msg(S, I, "aluno (fica só na sessão)", retorno=True)
+    fragmento(A - 40, P + 46, ini - 10, y[0] - 12, "opt", "[o aluno entra com o SUAP, uma vez]")
+
+    y[0] += 6
+    msg(A, I, "pergunta + curso")
+    msg(I, R, "responder(pergunta, curso, aluno, anteriores)")
+    msg(R, L, "pergunta_completa()")
+    ini = y[0]
+    y[0] += 26
+    msg(L, M, "reescreve o seguimento")
+    msg(M, L, "pergunta que se entende sozinha", retorno=True)
+    fragmento(L - 40, M + 50, ini - 10, y[0] - 12, "opt", "[há conversa anterior]")
+    msg(L, R, "pergunta completa", retorno=True)
+    msg(R, B, "buscar(pergunta, curso)")
+    msg(B, C, "20 gerais + 10 do PPC")
+    msg(C, B, "candidatos", retorno=True)
+    msg(B, K, "reordenar")
+    msg(K, B, "4 + 2 trechos", retorno=True)
+    msg(B, R, "trechos e similaridade", retorno=True)
+
+    ini = y[0]
+    y[0] += 26
+    msg(R, B, "trechos_dos_artigos() (regras usadas nas contas)")
+    msg(B, R, "artigos", retorno=True)
+    msg(R, S, "resumo(aluno, pergunta)")
+    msg(S, R, "situação do aluno (sem chamar o SUAP)", retorno=True)
+    fragmento(R - 40, S + 46, ini - 10, y[0] - 12, "opt", "[pergunta sobre a situação do aluno]")
+
+    ini = y[0]
+    y[0] += 26
+    msg(R, L, "chamar_llm(prompt, trechos, situação)")
+    msg(L, M, "prompt")
+    msg(M, L, "texto aos poucos", retorno=True)
+    msg(L, I, "ao_receber(texto parcial)", retorno=True)
+    msg(L, R, "resposta", retorno=True)
+    msg(R, R, "se veio a frase de recusa: recusa fixa")
+    meio = y[0] - 4
+    y[0] += 22
+    msg(R, R, "recusa fixa, sem chamar o modelo")
+    fragmento(A + 20, S + 46, ini - 10, y[0] - 12, "alt",
+              "[maior similaridade ≥ limiar, ou pergunta pessoal]")
+    d.linha([(A + 20, meio), (S + 46, meio)], tracejada=True, cor=SUAVE)
+    d.texto(A + 26, meio + 13, "[senão]", 9.5, SUAVE, ancora="start")
+
+    y[0] += 4
+    msg(R, R, "registrar(resultado) (log sem dados do SUAP)")
+    msg(R, I, "resultado", retorno=True)
+    msg(I, A, "resposta com citações e fontes", retorno=True)
     salvar(d, "sequencia")
 
 
 # --------------------------------------------------------------------------- componentes
 def componentes():
-    d = Svg(1340, 920, "Tudo roda na máquina; só a IA por API e o SUAP ficam fora dela")
-    d.bruto(f'<rect x="20" y="80" width="940" height="800" rx="20" fill="{FAIXA}"/>')
-    d.texto(44, 114, "MÁQUINA LOCAL (notebook com GPU de 6 GB)", 19, 700, SUAVE, "start")
-    W = 270
-    d.caixa(50, 150, W, 86, "Interface", "Streamlit · app.py")
-    d.caixa(340, 150, W, 86, "Núcleo da resposta", "answer.py")
-    d.caixa(50, 300, W, 86, "Busca", "retrieve.py")
-    d.caixa(340, 300, W, 86, "Modelo de linguagem", "llm.py")
-    d.caixa(50, 450, W, 86, "ChromaDB", "chroma_db/ · 1.815 trechos")
-    d.caixa(340, 450, W, 86, "Ollama", "Qwen3 4B (padrão)")
-    d.caixa(630, 450, W, 86, "Dados do aluno", "suap.py · contas")
-    d.caixa(50, 600, W, 86, "Embeddings e reranker", "modelos/ · e5-small, bge")
-    d.caixa(340, 600, W, 86, "Ingestão (uma vez)", "ingest.py · data/pdfs")
-    d.caixa(630, 600, W, 86, "Log das interações", "logs/interacoes.jsonl")
-    d.caixa(340, 750, W, 86, "Avaliação e testes", "eval/ · tests/")
-    d.seta([(320, 193), (340, 193)])
-    d.seta([(400, 236), (400, 266), (185, 266), (185, 300)])
-    d.seta([(475, 236), (475, 300)])
-    d.seta([(610, 193), (765, 193), (765, 450)])
-    d.seta([(610, 215), (920, 215), (920, 643), (900, 643)])
-    d.seta([(185, 386), (185, 450)])
-    d.seta([(80, 386), (80, 418), (36, 418), (36, 643), (50, 643)])
-    d.seta([(475, 386), (475, 450)])
-    d.seta([(340, 643), (332, 643), (332, 493), (320, 493)])
-    d.texto(1000, 114, "FORA DA MÁQUINA (internet)", 19, 700, SUAVE, "start")
-    d.caixa(1000, 300, 300, 86, "API de IA (opcional)", "Groq · gpt-oss-120b")
-    d.caixa(1000, 450, 300, 86, "API do SUAP", "suap.ifpi.edu.br/api")
-    d.seta([(610, 343), (1000, 343)], tracejada=True)
-    d.seta([(900, 493), (1000, 493)], tracejada=True)
-    d.texto(40, 905, "Tracejado: só com LLM_PROVEDOR=api (IA) e com o aluno conectado (SUAP). "
-            "O log não guarda respostas com dados do SUAP.", 15, 400, SUAVE, "start", "italic")
+    d = Svg(900, 720)
+    c = [30, 240, 450, 690]
+    lin = {"A": 60, "B": 170, "C": 280, "D": 390, "E": 500, "F": 610}
+    W, H = 180, 56
+    d.moldura(14, 26, 640, 662, "MÁQUINA LOCAL (notebook com GPU de 6 GB)")
+    d.moldura(672, 26, 214, 662, "INTERNET")
+
+    def cx(col):
+        return c[col] + W / 2
+
+    caixas = [
+        (1, "A", "INTERFACE", "app.py · Streamlit"),
+        (0, "B", "AVALIAÇÃO E TESTES", "eval/ · tests/"),
+        (1, "B", "NÚCLEO DA RESPOSTA", "answer.py"),
+        (2, "B", "DADOS DO ALUNO", "suap.py · contas em código"),
+        (3, "B", "API DO SUAP", "suap.ifpi.edu.br/api"),
+        (0, "C", "BUSCA", "retrieve.py"),
+        (1, "C", "MODELO DE LINGUAGEM", "llm.py · memória de conversa"),
+        (2, "C", "LOG DAS INTERAÇÕES", "logs/interacoes.jsonl"),
+        (0, "D", "CHROMADB", "chroma_db/ · 1.815 trechos"),
+        (1, "D", "OLLAMA", "Qwen3 4B (padrão)"),
+        (3, "D", "API DE IA (opcional)", "Groq · gpt-oss-120b"),
+        (0, "E", "INGESTÃO (uma vez)", "ingest.py"),
+        (1, "E", "EMBEDDINGS E RERANKER", "modelos/ · e5-small, bge"),
+        (0, "F", "PDFS OFICIAIS + CATÁLOGO", "data/"),
+    ]
+    for col, l, t, s in caixas:
+        d.caixa(c[col], lin[l], W, H, t, s)
+
+    A, B, C, D, E, F = (lin[k] for k in "ABCDEF")
+    seta = lambda pts, **kw: d.linha(pts, ponta="cheia", **kw)
+    seta([(cx(1), A + H), (cx(1), B)])                                   # interface → núcleo
+    seta([(c[1] + W, A + 28), (cx(2), A + 28), (cx(2), B)])               # interface → suap (login)
+    d.texto(cx(2) + 6, A + 22, "entrar()", 9.5, SUAVE, ancora="start")
+    seta([(c[0] + W, B + 28), (c[1], B + 28)])                            # avaliação → núcleo
+    seta([(c[1] + W, B + 28), (c[2], B + 28)])                            # núcleo → suap (resumo)
+    seta([(cx(1), B + H), (cx(1), C)])                                   # núcleo → llm
+    seta([(c[1] + 30, B + H), (c[1] + 30, C - 26), (cx(0), C - 26), (cx(0), C)])   # núcleo → busca
+    seta([(c[1] + W - 30, B + H), (c[1] + W - 30, C - 26), (cx(2), C - 26), (cx(2), C)])  # → log
+    d.linha([(c[2] + W, B + 28), (c[3], B + 28)], tracejada=True, ponta="cheia")  # suap → API
+    seta([(cx(0), C + H), (cx(0), D)])                                   # busca → chroma
+    seta([(c[0] + W, C + 20), (225, C + 20), (225, E + 16), (c[1], E + 16)])  # busca → modelos
+    seta([(cx(1), C + H), (cx(1), D)])                                   # llm → ollama
+    d.linha([(c[1] + W, C + 40), (435, C + 40), (435, D + 28), (c[3], D + 28)],
+            tracejada=True, ponta="cheia")                               # llm → API de IA
+    seta([(cx(0), E), (cx(0), D + H)])                                   # ingestão → chroma
+    seta([(c[0] + W, E + 40), (c[1], E + 40)])                            # ingestão → modelos
+    seta([(cx(0), E + H), (cx(0), F)])                                   # ingestão → pdfs
+    d.texto(30, 708, "Tracejado: só com LLM_PROVEDOR=api (IA) e com o aluno conectado (SUAP).",
+            10, SUAVE, ancora="start", estilo="italic")
     salvar(d, "componentes")
 
 
 # --------------------------------------------------------------------------- classes
 def classes():
-    d = Svg(1340, 860, "Módulos do sistema e os dados que passam entre eles")
+    d = Svg(1000, 720)
+    h_tit, h_lin = 34, 17
 
-    def classe(x, y, w, nome, atributos, metodos):
-        h_nome, h_linha = 44, 24
-        h = h_nome + 12 + h_linha * len(atributos) + 12 + h_linha * len(metodos) + 8
-        d.bruto(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{FUNDO}" stroke="{LINHA}" stroke-width="2"/>')
-        d.texto(x + w / 2, y + 29, nome, 19, 700)
-        yy = y + h_nome
-        d.linha(x, yy, x + w, yy)
-        yy += 6
+    def classe(x, y, w, estereotipo, nome, atributos, metodos):
+        h = h_tit + 10 + h_lin * len(atributos) + 10 + h_lin * len(metodos) + 6
+        d.bruto(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{CAIXA}" '
+                f'stroke="{BORDA}" stroke-width="1"/>')
+        d.texto(x + w / 2, y + 13, f"«{estereotipo}»", 9, SUAVE)
+        d.texto(x + w / 2, y + 27, nome, 12, peso=700)
+        yy = y + h_tit
+        d.linha([(x, yy), (x + w, yy)])
+        yy += 4
         for a in atributos:
-            yy += h_linha
-            d.texto(x + 14, yy - 4, a, 15, 400, TEXTO, "start")
-        yy += 12
-        d.linha(x, yy - 6, x + w, yy - 6)
+            yy += h_lin
+            d.texto(x + 10, yy - 4, a, 10, ancora="start")
+        yy += 6
+        d.linha([(x, yy), (x + w, yy)])
+        yy += 2
         for m in metodos:
-            yy += h_linha
-            d.texto(x + 14, yy - 4, m, 15, 400, SUAVE, "start")
-        return (x, y, w, h)
+            yy += h_lin
+            d.texto(x + 10, yy - 4, m, 10, ancora="start")
+        return x, y, w, h
 
-    app = classe(40, 90, 300, "app", ["historico, aluno (sessão)"],
-                 ["mostrar_resposta(resultado)", "conectar_suap()"])
-    ans = classe(470, 90, 400, "answer", ["FRASE_RECUSA, PROMPT_RAG"],
-                 ["responder(pergunta, curso, aluno, anteriores)", "responder_sem_rag(pergunta)",
+    app = classe(20, 30, 280, "módulo", "app",
+                 ["session_state: historico, aluno"],
+                 ["conectar_suap()", "mostrar_resposta(resultado, n)",
+                  "mostrar_fontes(resultado, citacoes)"])
+    ans = classe(350, 30, 330, "módulo", "answer",
+                 ["FRASE_RECUSA", "PROMPT_RAG, PROMPT_RAG_ALUNO"],
+                 ["responder(pergunta, curso, aluno, anteriores): Resultado",
+                  "responder_sem_rag(pergunta): Resultado",
                   "corrigir_rotulos(resposta, trechos)", "registrar(resultado)"])
-    llm = classe(980, 90, 320, "llm", ["LLM_PROVEDOR, MODELO_LLM"],
-                 ["chamar_llm(prompt, mensagem)", "pergunta_completa(...)"])
-    ret = classe(470, 400, 400, "retrieve", ["CANDIDATOS, TOP_K, TOP_K_PPC"],
-                 ["buscar(pergunta, curso) → Trecho[]", "reordenar(reranker, versões, trechos)",
-                  "rotulo_citacao(trecho)"])
-    sp = classe(980, 400, 320, "suap", ["PERFIS_DEMO"],
-                ["entrar(usuário, senha)", "carregar_aluno(token)", "resumo(aluno, pergunta)",
+    llm = classe(730, 30, 250, "módulo", "llm",
+                 ["PROMPT_SEGUIMENTO"],
+                 ["chamar_llm(prompt_sistema, mensagem,", "    ao_receber, modelo): str",
+                  "pergunta_completa(pergunta,", "    anteriores, disciplinas): str"])
+    ing = classe(20, 290, 280, "módulo", "ingest",
+                 ["RE_ARTIGO, RE_ANEXO"],
+                 ["extrair_paginas(caminho_pdf)", "segmentar(linhas, contar_tokens)",
+                  "processar_documento(arquivo, linhas, ...)"])
+    ret = classe(350, 290, 280, "módulo", "retrieve",
+                 ["usa config: CANDIDATOS, TOP_K, TOP_K_PPC"],
+                 ["buscar(pergunta, k, curso): Trecho[]", "trechos_dos_artigos(arquivo, artigos)",
+                  "reordenar(reranker, versoes, trechos)", "rotulo_citacao(trecho): str"])
+    sp = classe(730, 290, 250, "módulo", "suap",
+                ["PERFIS_DEMO", "FREQUENCIA_MINIMA, MEDIA_APROVACAO"],
+                ["entrar(usuario, senha): token", "carregar_aluno(token): Aluno",
+                 "pergunta_pessoal(pergunta, aluno)", "resumo(aluno, pergunta): str",
                  "analisar(disciplina)", "previsao_conclusao(aluno)"])
-    ing = classe(40, 400, 300, "ingest", ["SECOES_FORA_DO_ESCOPO"],
-                 ["extrair_paginas(pdf)", "segmentar(linhas)", "processar_documento(...)"])
-    tr = classe(40, 650, 300, "«dado» Trecho", ["texto, documento, artigo", "página, curso, campus",
-                                                "similaridade, citação"], [])
-    rs = classe(470, 650, 400, "«dado» Resultado", ["pergunta, pergunta_completa, resposta",
-                                                    "recusou, motivo_recusa, fontes", "citações, tempo_ms, usou_suap"], [])
-    al = classe(980, 650, 320, "«dado» Aluno", ["curso, período, disciplinas", "turmas, avaliações, histórico"], [])
-    d.seta([(340, 140), (470, 140)])
-    d.seta([(870, 140), (980, 140)])
-    d.seta([(670, ans[1] + ans[3]), (670, 400)])
-    d.seta([(820, ans[1] + ans[3]), (820, 340), (1140, 340), (1140, 400)])
-    d.seta([(190, ing[1] + ing[3]), (190, 650)], tracejada=True)
-    d.seta([(520, ret[1] + ret[3]), (520, 610), (300, 610), (300, 650)], tracejada=True)
-    d.seta([(470, 260), (430, 260), (430, 630), (670, 630), (670, 650)], tracejada=True)
-    d.seta([(1140, sp[1] + sp[3]), (1140, 650)], tracejada=True)
-    d.texto(40, 845, "Seta cheia: chama. Tracejada: produz o dado.", 15, 400, SUAVE, "start", "italic")
+    tr = classe(20, 560, 280, "dicionário", "Trecho",
+                ["id, texto, documento, arquivo", "artigo, pagina, curso, campus",
+                 "similaridade, relevancia, citacao"], [])
+    rs = classe(350, 560, 330, "dicionário", "Resultado",
+                ["pergunta, pergunta_completa, curso, modo", "modelo, resposta, recusou, motivo_recusa",
+                 "fontes, citacoes, tempo_ms, usou_suap"], [])
+    al = classe(730, 560, 250, "dicionário", "Aluno",
+                ["nome, curso, periodo, ira", "disciplinas, historico, requisitos",
+                 "avaliacoes, turmas"], [])
+
+    def fundo(c):
+        return c[1] + c[3]
+
+    usa = lambda pts, rot="«usa»", rx=0, ry=-5: (
+        d.linha(pts, tracejada=True, ponta="aberta"),
+        d.texto((pts[-2][0] + pts[-1][0]) / 2 + rx, (pts[-2][1] + pts[-1][1]) / 2 + ry, rot, 9.5, SUAVE))
+    usa([(300, 70), (350, 70)])                                        # app → answer
+    usa([(680, 70), (730, 70)])                                        # answer → llm
+    usa([(490, fundo(ans)), (490, 290)], rx=26, ry=0)                   # answer → retrieve
+    usa([(680, fundo(ans) - 10), (855, fundo(ans) - 10), (855, 290)], rx=24, ry=0)  # answer → suap
+    usa([(160, 30), (160, 14), (990, 14), (990, 320), (980, 320)], rx=-15, ry=-80)  # app → suap
+    cria = "«cria»"
+    usa([(160, fundo(ing)), (160, 560)], cria, rx=24, ry=0)            # ingest → Trecho
+    usa([(400, fundo(ret)), (400, 535), (240, 535), (240, 560)], cria, rx=80, ry=-20)  # retrieve → Trecho
+    usa([(665, fundo(ans)), (665, 560)], cria, rx=-28, ry=150)          # answer → Resultado
+    usa([(855, fundo(sp)), (855, 560)], cria, rx=24, ry=0)             # suap → Aluno
+    d.texto(20, 708, "Seta tracejada: dependência («usa» chama funções; «cria» monta o dicionário). "
+            "app → suap: login.", 10, SUAVE, ancora="start", estilo="italic")
     salvar(d, "classes")
 
 
